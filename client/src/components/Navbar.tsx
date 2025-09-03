@@ -149,11 +149,11 @@ export default function Navbar() {
               <Button 
                 variant="outline" 
                 size="sm" 
-                className="md:hidden bg-white/90 backdrop-blur-sm border-slate-200 text-slate-700 hover:bg-white hover:text-slate-900 shadow-sm z-50" 
+                className="md:hidden bg-white/90 backdrop-blur-sm border-slate-200 text-slate-700 hover:bg-white hover:text-slate-900 shadow-sm z-50 p-2" 
                 data-testid="nav-mobile-menu"
+                aria-label="Open menu"
               >
                 <Menu className="h-5 w-5" />
-                <span className="sr-only">Open menu</span>
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-white border-l border-slate-200">
