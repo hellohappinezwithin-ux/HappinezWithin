@@ -52,7 +52,7 @@ export default function AdminDashboard() {
     maxAttendees: 50,
     duration: 120,
     zoomLink: '',
-    eventImage: ''
+    imagePath: ''
   });
 
   const [editEvent, setEditEvent] = useState({
@@ -64,7 +64,7 @@ export default function AdminDashboard() {
     maxAttendees: 50,
     duration: 120,
     zoomLink: '',
-    eventImage: ''
+    imagePath: ''
   });
 
   // Data queries
@@ -252,7 +252,7 @@ export default function AdminDashboard() {
       
       toast({ title: "Event created successfully" });
       setShowCreateEventDialog(false);
-      setNewEvent({ title: '', description: '', date: '', time: '', price: '', maxAttendees: 50, duration: 120, zoomLink: '', eventImage: '' });
+      setNewEvent({ title: '', description: '', date: '', time: '', price: '', maxAttendees: 50, duration: 120, zoomLink: '', imagePath: '' });
       queryClient.invalidateQueries({ queryKey: ["/api/webinars"] });
       
       // Also refresh the cache immediately
@@ -277,7 +277,7 @@ export default function AdminDashboard() {
       maxAttendees: webinar.maxAttendees || 50,
       duration: webinar.duration || 120,
       zoomLink: webinar.zoomLink || '',
-      eventImage: webinar.imagePath || ''
+      imagePath: webinar.imagePath || ''
     });
     setShowEditEventDialog(true);
   };
@@ -294,7 +294,7 @@ export default function AdminDashboard() {
       toast({ title: "Event updated successfully" });
       setShowEditEventDialog(false);
       setEditingEventId(null);
-      setEditEvent({ title: '', description: '', date: '', time: '', price: '', maxAttendees: 50, duration: 120, zoomLink: '', eventImage: '' });
+      setEditEvent({ title: '', description: '', date: '', time: '', price: '', maxAttendees: 50, duration: 120, zoomLink: '', imagePath: '' });
       queryClient.invalidateQueries({ queryKey: ["/api/webinars"] });
       
       // Also refresh the cache immediately
@@ -1104,12 +1104,12 @@ export default function AdminDashboard() {
                 <label className="block text-sm font-medium mb-2">Event Image</label>
                 <ObjectUploader
                   onUploadComplete={(fileUrl: string) => {
-                    setEditEvent(prev => ({ ...prev, eventImage: fileUrl }));
+                    setEditEvent(prev => ({ ...prev, imagePath: fileUrl }));
                   }}
                   maxFileSizeMB={5}
                   className="w-full"
                 />
-                {editEvent.eventImage && (
+                {editEvent.imagePath && (
                   <p className="text-xs text-gray-500 mt-1">Image uploaded successfully</p>
                 )}
               </div>
@@ -1230,12 +1230,12 @@ export default function AdminDashboard() {
               <div className="col-span-2">
                 <label className="block text-sm font-medium mb-2">Event Image</label>
                 <ObjectUploader
-                  onUploadComplete={(imageUrl) => setNewEvent(prev => ({ ...prev, eventImage: imageUrl }))}
+                  onUploadComplete={(imageUrl) => setNewEvent(prev => ({ ...prev, imagePath: imageUrl }))}
                   acceptedFileTypes={["image/jpeg", "image/png", "image/webp"]}
                   maxFileSizeMB={5}
                   className="w-full"
                 />
-                {newEvent.eventImage && (
+                {newEvent.imagePath && (
                   <p className="text-sm text-green-600 mt-1">✓ Event image uploaded successfully</p>
                 )}
               </div>
