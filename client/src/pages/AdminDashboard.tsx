@@ -60,7 +60,8 @@ export default function AdminDashboard() {
   // Handle bulk reply functionality
   const handleBulkReply = async () => {
     try {
-      const contacts = await apiRequest("GET", "/api/contact");
+      const response = await apiRequest("GET", "/api/contact");
+      const contacts = Array.isArray(response) ? response : [];
       const unrespondedContacts = contacts.filter((contact: any) => !contact.responded);
       
       if (unrespondedContacts.length === 0) {
@@ -74,8 +75,10 @@ export default function AdminDashboard() {
 
       const contactIds = unrespondedContacts.map((contact: any) => contact.id);
       const result = await apiRequest("POST", "/api/admin/contacts/bulk-reply", {
-        contactIds,
-        message: "Thank you for reaching out to Happinez Within. We have received your inquiry and will respond personally within 24 hours."
+        body: {
+          contactIds,
+          message: "Thank you for reaching out to Happinez Within. We have received your inquiry and will respond personally within 24 hours."
+        }
       });
 
       toast({
@@ -112,7 +115,7 @@ export default function AdminDashboard() {
         id: `webinar-${Date.now()}`
       };
 
-      await apiRequest("POST", "/api/webinars", webinarData);
+      await apiRequest("POST", "/api/webinars", { body: webinarData });
       
       toast({
         title: "Webinar created",
@@ -172,7 +175,15 @@ export default function AdminDashboard() {
 
   const { data: formResponses = [], isLoading: responsesLoading } = useQuery({
     queryKey: ["/api/responses"],
-    queryFn: () => apiRequest("GET", "/api/responses"),
+    queryFn: async () => {
+      try {
+        const response = await apiRequest("GET", "/api/responses");
+        return Array.isArray(response) ? response : [];
+      } catch (error) {
+        console.error("Error fetching responses:", error);
+        return [];
+      }
+    },
   });
 
   const { data: webinars = [], isLoading: webinarsLoading } = useQuery({
@@ -182,7 +193,15 @@ export default function AdminDashboard() {
 
   const { data: webinarRegistrations = [], isLoading: registrationsLoading } = useQuery({
     queryKey: ["/api/webinar-registrations"],
-    queryFn: () => apiRequest("GET", "/api/webinar-registrations"),
+    queryFn: async () => {
+      try {
+        const response = await apiRequest("GET", "/api/webinar-registrations");
+        return Array.isArray(response) ? response : [];
+      } catch (error) {
+        console.error("Error fetching registrations:", error);
+        return [];
+      }
+    },
   });
 
   const { data: contacts = [], isLoading: contactsLoading } = useQuery({

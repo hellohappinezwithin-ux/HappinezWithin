@@ -108,7 +108,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Convert to CSV format
       const csvHeader = 'ID,Email,Name,Admin,Created Date,Status\n';
       const csvData = users.map(user => 
-        `${user.id},${user.email || ''},"${(user.firstName || '') + ' ' + (user.lastName || '')}",${user.isAdmin ? 'Yes' : 'No'},${user.createdAt.toISOString().split('T')[0]},Active`
+        `${user.id},${user.email || ''},"${(user.firstName || '') + ' ' + (user.lastName || '')}",${user.isAdmin ? 'Yes' : 'No'},${user.createdAt ? user.createdAt.toISOString().split('T')[0] : ''},Active`
       ).join('\n');
       
       res.setHeader('Content-Type', 'text/csv');
@@ -128,8 +128,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Convert to CSV format
       const csvHeader = 'ID,Type,Name,Email,Phone,City,Date,Status\n';
       const csvData = responses.map(response => {
-        const data = response.formData || {};
-        return `${response.id},${response.type},"${data.fullName || ''}",${data.email || ''},${data.phone || ''},${data.city || ''},${response.createdAt.toISOString().split('T')[0]},${response.status}`;
+        const data = (response.responses as any) || {};
+        return `${response.id},form_response,"${data.fullName || ''}",${data.email || ''},${data.phone || ''},${data.city || ''},${response.submittedAt ? response.submittedAt.toISOString().split('T')[0] : ''},submitted`;
       }).join('\n');
       
       res.setHeader('Content-Type', 'text/csv');
@@ -149,7 +149,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Convert to CSV format
       const csvHeader = 'ID,Name,Email,Message,Responded,Date\n';
       const csvData = contacts.map(contact => 
-        `${contact.id},"${contact.name}",${contact.email},"${contact.message.replace(/"/g, '""')}",${contact.responded ? 'Yes' : 'No'},${contact.submittedAt.toISOString().split('T')[0]}`
+        `${contact.id},"${contact.name}",${contact.email},"${contact.message.replace(/"/g, '""')}",${contact.responded ? 'Yes' : 'No'},${contact.submittedAt ? contact.submittedAt.toISOString().split('T')[0] : ''}`
       ).join('\n');
       
       res.setHeader('Content-Type', 'text/csv');
@@ -223,7 +223,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           // For now, we'll just track the action
           results.push({ contactId, status: 'sent' });
         } catch (error) {
-          results.push({ contactId, status: 'failed', error: error.message });
+          results.push({ contactId, status: 'failed', error: error instanceof Error ? error.message : String(error) });
         }
       }
       
