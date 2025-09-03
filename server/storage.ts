@@ -61,6 +61,9 @@ export interface IStorage {
   getAllContactSubmissions(): Promise<ContactSubmission[]>;
   markContactResponded(id: string): Promise<ContactSubmission>;
   
+  // User management
+  getAllUsers(): Promise<User[]>;
+  
   // MongoDB Unified Registration operations (legacy)
   createUnifiedRegistration(registration: UnifiedRegistrationData): Promise<any>;
   getUnifiedRegistration(id: string): Promise<any>;
@@ -500,6 +503,11 @@ export class MemStorage implements IStorage {
       firstName: userData.firstName || null,
       lastName: userData.lastName || null,
       profileImageUrl: userData.profileImageUrl || null,
+      phone: userData.phone || null,
+      gender: userData.gender || null,
+      age: userData.age || null,
+      location: userData.location || null,
+      preferences: userData.preferences || {},
       isAdmin: userData.isAdmin || false,
       createdAt: existingUser?.createdAt || new Date(),
       updatedAt: new Date(),
@@ -674,6 +682,7 @@ export class MemStorage implements IStorage {
       id,
       name: contactData.name,
       email: contactData.email,
+      phone: contactData.phone || null,
       message: contactData.message,
       responded: contactData.responded || false,
       submittedAt: new Date(),
@@ -697,6 +706,27 @@ export class MemStorage implements IStorage {
     
     this.contactSubmissions.set(id, updatedContact);
     return updatedContact;
+  }
+
+  // User management operations
+  async getAllUsers(): Promise<User[]> {
+    return Array.from(this.users.values());
+  }
+
+  // MongoDB Unified Registration operations (legacy)
+  async createUnifiedRegistration(registration: UnifiedRegistrationData): Promise<any> {
+    // Legacy method - not used in current implementation
+    return {};
+  }
+
+  async getUnifiedRegistration(id: string): Promise<any> {
+    // Legacy method - not used in current implementation
+    return null;
+  }
+
+  async getAllUnifiedRegistrations(): Promise<any[]> {
+    // Legacy method - not used in current implementation
+    return [];
   }
 
   private generateId(): string {
@@ -1011,15 +1041,8 @@ class DatabaseStorage implements IStorage {
       formId: `${registration.type}-form`,
       userId: undefined,
       responses: {
-        fullName: registration.fullName,
-        email: registration.email,
-        phone: registration.phone,
-        city: registration.city,
-        dateOfBirth: registration.dateOfBirth,
-        timeOfBirth: registration.timeOfBirth,
-        placeOfBirth: registration.placeOfBirth,
-        gender: registration.gender,
-        ...registration
+        ...registration,
+        registrationType: registration.type
       }
     };
     return await this.submitFormResponse(formResponse);
