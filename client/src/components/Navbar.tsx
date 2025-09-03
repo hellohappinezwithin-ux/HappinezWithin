@@ -31,7 +31,6 @@ export default function Navbar() {
     { name: t('nav.about'), href: "/about" },
     { name: t('nav.services'), href: "/services" },
     { name: t('nav.events'), href: "/events" },
-    { name: "Certificates", href: "/certificates" },
     { name: t('nav.contact'), href: "/contact" },
   ];
 

@@ -88,11 +88,6 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/certificates" className="hover:text-primary transition-colors" data-testid="footer-certificates">
-                  Certificates
-                </Link>
-              </li>
-              <li>
                 <Link href="/contact" className="hover:text-primary transition-colors" data-testid="footer-contact">
                   Contact
                 </Link>

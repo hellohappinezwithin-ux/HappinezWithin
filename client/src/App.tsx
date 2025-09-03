@@ -10,7 +10,6 @@ import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Services from "@/pages/Services";
 import Events from "@/pages/Events";
-import Certificates from "@/pages/Certificates";
 import Contact from "@/pages/Contact";
 import PersonalConsultancy from "@/pages/PersonalConsultancy";
 import WebinarRegistration from "@/pages/WebinarRegistration";
@@ -49,7 +48,7 @@ function Router() {
               <Route path="/about" component={About} />
               <Route path="/services" component={Services} />
               <Route path="/events" component={Events} />
-              <Route path="/certificates" component={Certificates} />
+
               <Route path="/contact" component={Contact} />
               <Route path="/personal-consultancy" component={PersonalConsultancy} />
               <Route path="/webinar-registration" component={WebinarRegistration} />
@@ -66,7 +65,7 @@ function Router() {
               <Route path="/about" component={About} />
               <Route path="/services" component={Services} />
               <Route path="/events" component={Events} />
-              <Route path="/certificates" component={Certificates} />
+
               <Route path="/contact" component={Contact} />
               <Route path="/personal-consultancy" component={PersonalConsultancy} />
               <Route path="/webinar-registration" component={WebinarRegistration} />
