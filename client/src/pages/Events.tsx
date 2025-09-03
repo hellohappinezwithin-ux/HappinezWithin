@@ -87,7 +87,7 @@ export default function Events() {
                   <div className="relative h-48 bg-gradient-to-br from-primary/10 to-secondary/10">
                     {webinar.imagePath ? (
                       <img 
-                        src={webinar.imagePath} 
+                        src={`/api/serve${webinar.imagePath}`} 
                         alt={webinar.title}
                         className="w-full h-full object-cover"
                       />

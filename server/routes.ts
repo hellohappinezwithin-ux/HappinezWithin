@@ -888,13 +888,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Serve uploaded objects
-  app.get('/api/objects/:objectPath(*)', async (req, res) => {
+  // Serve uploaded objects via API route
+  app.get('/api/serve/objects/:objectPath(*)', async (req, res) => {
+    console.log('🖼️ Object route hit:', req.path, req.params.objectPath);
     try {
-      const objectFile = await objectStorageService.getObjectEntityFile(req.path);
+      // Reconstruct the path for the object storage service
+      const objectPath = `/objects/${req.params.objectPath}`;
+      const objectFile = await objectStorageService.getObjectEntityFile(objectPath);
+      console.log('✅ Object file found, serving...');
       objectStorageService.downloadObject(objectFile, res);
     } catch (error) {
-      console.error("Error accessing object:", error);
+      console.error("❌ Error accessing object:", error);
       if (error instanceof ObjectNotFoundError) {
         return res.sendStatus(404);
       }
