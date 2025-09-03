@@ -16,6 +16,8 @@ import {
   Target
 } from "lucide-react";
 
+import _61AfwCaSXfL__SY466_ from "@assets/61AfwCaSXfL._SY466_.jpg";
+
 export default function About() {
   return (
     <div className="min-h-screen py-12">
@@ -327,7 +329,7 @@ export default function About() {
               <CardContent className="p-8">
                 <div className="flex items-center gap-4 mb-6">
                   <img 
-                    src="@assets/image_1756916307231.png"
+                    src={_61AfwCaSXfL__SY466_}
                     alt="Somebody Understands Me - Inner Voice of Heart"
                     className="w-20 h-28 object-cover rounded-lg shadow-md"
                   />
