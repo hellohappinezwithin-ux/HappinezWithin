@@ -27,6 +27,42 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin promotion endpoint (for initial setup)
+  app.post("/api/promote-to-admin", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const userEmail = req.user.claims.email;
+      
+      console.log('🔧 Admin promotion request for user:', userId, userEmail);
+      
+      // Get current user
+      const currentUser = await storage.getUser(userId);
+      if (!currentUser) {
+        return res.status(404).json({ message: "User not found" });
+      }
+
+      // Update user to admin status
+      const updatedUser = await storage.upsertUser({
+        ...currentUser,
+        isAdmin: true,
+      });
+
+      console.log('✅ User promoted to admin:', updatedUser.email);
+      
+      res.json({ 
+        message: "Successfully promoted to admin", 
+        user: {
+          id: updatedUser.id,
+          email: updatedUser.email,
+          isAdmin: updatedUser.isAdmin
+        }
+      });
+    } catch (error) {
+      console.error("Error promoting user to admin:", error);
+      res.status(500).json({ message: "Failed to promote user to admin" });
+    }
+  });
+
   // Form routes
   app.get('/api/forms', async (req, res) => {
     try {
