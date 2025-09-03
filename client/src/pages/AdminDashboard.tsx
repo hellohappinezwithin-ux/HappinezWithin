@@ -146,6 +146,19 @@ export default function AdminDashboard() {
     queryFn: () => servicesApi.getAll(),
   });
 
+  const { data: users = [] } = useQuery({
+    queryKey: ["/api/users"],
+    queryFn: async () => {
+      try {
+        const response = await apiRequest("/api/users");
+        const data = await response.json();
+        return Array.isArray(data) ? data : [];
+      } catch (error) {
+        return [];
+      }
+    },
+  });
+
   // Filter form responses
   const filteredResponses = formResponses.filter((response: any) => {
     const formData = JSON.parse(response.formData || '{}');
@@ -261,6 +274,9 @@ export default function AdminDashboard() {
       setShowCreateUserDialog(false);
       setNewUser({ name: '', email: '', password: '', type: 'Free' });
       queryClient.invalidateQueries({ queryKey: ["/api/users"] });
+      
+      // Also refresh the cache immediately
+      await queryClient.refetchQueries({ queryKey: ["/api/users"] });
     } catch (error: any) {
       toast({ 
         title: "Error creating user", 
@@ -584,26 +600,25 @@ export default function AdminDashboard() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  {[
-                    { name: "John Doe", email: "john@example.com", type: "Premium", status: "Active" },
-                    { name: "Jane Smith", email: "jane@example.com", type: "Free", status: "Active" },
-                    { name: "Bob Johnson", email: "bob@example.com", type: "Premium", status: "Inactive" }
-                  ].map((user, index) => (
-                    <div key={index} className="flex items-center justify-between p-4 border rounded-lg">
+                  {Array.isArray(users) ? users.map((user: any, index: number) => (
+                    <div key={user.id || index} className="flex items-center justify-between p-4 border rounded-lg">
                       <div>
-                        <h3 className="font-medium">{user.name}</h3>
+                        <h3 className="font-medium">{user.firstName || user.name || 'N/A'} {user.lastName || ''}</h3>
                         <p className="text-sm text-gray-600">{user.email}</p>
+                        {user.createdAt && (
+                          <p className="text-xs text-gray-500">Joined: {new Date(user.createdAt).toLocaleDateString()}</p>
+                        )}
                       </div>
                       <div className="flex items-center gap-2">
-                        <Badge variant={user.type === 'Premium' ? 'default' : 'secondary'}>
-                          {user.type}
+                        <Badge variant={user.isAdmin ? 'default' : 'secondary'}>
+                          {user.isAdmin ? 'Admin' : 'User'}
                         </Badge>
-                        <Badge variant={user.status === 'Active' ? 'default' : 'secondary'}>
-                          {user.status}
+                        <Badge variant="outline">
+                          Active
                         </Badge>
                       </div>
                     </div>
-                  ))}
+                  )) : <div className="text-gray-500 text-center py-8">No users found</div>}
                 </div>
               </CardContent>
             </Card>
