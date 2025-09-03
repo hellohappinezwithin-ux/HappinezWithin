@@ -448,89 +448,85 @@ export default function AdminDashboard() {
                 </CardContent>
               </Card>
 
-              {/* Recent Form Submissions */}
+              {/* Excel-like Form Responses Table */}
               <Card>
                 <CardHeader>
-                  <CardTitle>Recent Form Submissions</CardTitle>
+                  <CardTitle>Form Responses (Excel View)</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-4">
-                    {Array.isArray(formResponses) ? formResponses.slice(0, 10).map((response: any) => {
-                      const formData = response.responses || {};
-                      const formTitle = forms.find((f: any) => f.id === response.formId)?.title || response.formId;
-                      
-                      return (
-                        <div key={response.id} className="border rounded-lg p-4 space-y-3">
-                          <div className="flex items-center justify-between">
-                            <div>
-                              <h4 className="font-medium text-gray-900">{formData.fullName || 'Anonymous'}</h4>
-                              <p className="text-sm text-gray-600">{formData.email || 'No email'}</p>
-                            </div>
-                            <div className="text-right">
-                              <Badge variant="outline" className="mb-1">
-                                {formTitle}
-                              </Badge>
-                              <div className="text-xs text-gray-500">
-                                {new Date(response.submittedAt).toLocaleString()}
-                              </div>
-                            </div>
-                          </div>
-                          
-                          <div className="grid md:grid-cols-2 gap-4 text-sm">
-                            {formData.phone && (
-                              <div>
-                                <span className="font-medium">Phone:</span> {formData.phone}
-                              </div>
-                            )}
-                            {formData.city && (
-                              <div>
-                                <span className="font-medium">City:</span> {formData.city}
-                              </div>
-                            )}
-                            {formData.age && (
-                              <div>
-                                <span className="font-medium">Age:</span> {formData.age}
-                              </div>
-                            )}
-                            {formData.occupation && (
-                              <div>
-                                <span className="font-medium">Occupation:</span> {formData.occupation}
-                              </div>
-                            )}
-                          </div>
-                          
-                          {formData.challenges && (
-                            <div className="text-sm">
-                              <span className="font-medium">Challenges:</span>
-                              <p className="text-gray-600 mt-1">{formData.challenges}</p>
-                            </div>
-                          )}
-                          
-                          {formData.goals && (
-                            <div className="text-sm">
-                              <span className="font-medium">Goals:</span>
-                              <p className="text-gray-600 mt-1">{formData.goals}</p>
-                            </div>
-                          )}
-                          
-                          {formData.motivation && (
-                            <div className="text-sm">
-                              <span className="font-medium">Motivation:</span> {formData.motivation}
-                            </div>
-                          )}
-                          
-                          <div className="flex justify-between items-center pt-2 border-t">
-                            <div className="text-xs text-gray-500">
-                              Response ID: {response.id}
-                            </div>
-                            <Button variant="outline" size="sm">
-                              <Eye className="h-4 w-4 mr-1" />
-                              View Details
-                            </Button>
-                          </div>
-                        </div>
-                      );
-                    }) : <div className="text-gray-500">No form submissions found</div>}
+                  <div className="overflow-x-auto">
+                    {Array.isArray(formResponses) && formResponses.length > 0 ? (
+                      <table className="w-full border-collapse border border-gray-300">
+                        <thead>
+                          <tr className="bg-gray-50">
+                            <th className="border border-gray-300 px-3 py-2 text-left font-semibold">Form Type</th>
+                            <th className="border border-gray-300 px-3 py-2 text-left font-semibold">Name</th>
+                            <th className="border border-gray-300 px-3 py-2 text-left font-semibold">Email</th>
+                            <th className="border border-gray-300 px-3 py-2 text-left font-semibold">Phone</th>
+                            <th className="border border-gray-300 px-3 py-2 text-left font-semibold">Age</th>
+                            <th className="border border-gray-300 px-3 py-2 text-left font-semibold">Gender</th>
+                            <th className="border border-gray-300 px-3 py-2 text-left font-semibold">Occupation</th>
+                            <th className="border border-gray-300 px-3 py-2 text-left font-semibold">Challenges</th>
+                            <th className="border border-gray-300 px-3 py-2 text-left font-semibold">Goals/Motivation</th>
+                            <th className="border border-gray-300 px-3 py-2 text-left font-semibold">Submitted</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {formResponses.map((response: any) => {
+                            const formData = response.responses || {};
+                            const formTitle = forms.find((f: any) => f.id === response.formId)?.title || response.formId;
+                            
+                            return (
+                              <tr key={response.id} className="hover:bg-gray-50">
+                                <td className="border border-gray-300 px-3 py-2 text-sm">
+                                  <Badge variant="outline" className="text-xs">
+                                    {formTitle.includes('Personal') ? 'Consultancy' : 
+                                     formTitle.includes('Stage') ? 'Webinar' : 'Other'}
+                                  </Badge>
+                                </td>
+                                <td className="border border-gray-300 px-3 py-2 text-sm font-medium">
+                                  {formData.fullName || 'N/A'}
+                                </td>
+                                <td className="border border-gray-300 px-3 py-2 text-sm">
+                                  {formData.email || 'N/A'}
+                                </td>
+                                <td className="border border-gray-300 px-3 py-2 text-sm">
+                                  {formData.phone || formData.whatsappNumber || 'N/A'}
+                                </td>
+                                <td className="border border-gray-300 px-3 py-2 text-sm">
+                                  {formData.age || formData.ageGroup || 'N/A'}
+                                </td>
+                                <td className="border border-gray-300 px-3 py-2 text-sm">
+                                  {formData.gender || 'N/A'}
+                                </td>
+                                <td className="border border-gray-300 px-3 py-2 text-sm">
+                                  {formData.occupation || 'N/A'}
+                                </td>
+                                <td className="border border-gray-300 px-3 py-2 text-sm max-w-xs">
+                                  <div className="truncate">
+                                    {Array.isArray(formData.challenges) ? 
+                                      formData.challenges.join(', ') : 
+                                      formData.challenges || formData.biggestChallenge || 'N/A'}
+                                  </div>
+                                </td>
+                                <td className="border border-gray-300 px-3 py-2 text-sm max-w-xs">
+                                  <div className="truncate">
+                                    {formData.goals || formData.goalAchievement || formData.motivation || 'N/A'}
+                                  </div>
+                                </td>
+                                <td className="border border-gray-300 px-3 py-2 text-sm">
+                                  {new Date(response.submittedAt).toLocaleDateString()}
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    ) : (
+                      <div className="text-center py-8 text-gray-500">
+                        No form submissions found
+                      </div>
+                    )}
                   </div>
                 </CardContent>
               </Card>
