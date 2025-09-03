@@ -359,6 +359,96 @@ export default function About() {
           </div>
         </section>
 
+        {/* Moments that Mark the Beginning of a Transformational Journey */}
+        <section className="mb-16">
+          <h2 className="text-3xl font-bold text-center mb-12 gradient-text">
+            Moments that Mark the Beginning of a Transformational Journey
+          </h2>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <Card className="shadow-card card-hover">
+              <CardContent className="p-6">
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="text-3xl">📚</div>
+                  <div>
+                    <h3 className="text-xl font-bold mb-2">Book Launches & Literary Contributions</h3>
+                    <p className="text-muted-foreground text-sm">
+                      Released Echoes of Being Understood and Gujarati edition કોઈ તો સમજો મને — exploring emotional healing and self-awareness.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-card card-hover">
+              <CardContent className="p-6">
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="text-3xl">🎤</div>
+                  <div>
+                    <h3 className="text-xl font-bold mb-2">Podcast Appearances</h3>
+                    <p className="text-muted-foreground text-sm">
+                      Featured on Jalso Gujarati Podcast and other platforms to share insights on relationships, healing, and self-transformation.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-card card-hover">
+              <CardContent className="p-6">
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="text-3xl">🎨</div>
+                  <div>
+                    <h3 className="text-xl font-bold mb-2">Content Creation & Awareness</h3>
+                    <p className="text-muted-foreground text-sm">
+                      Shared healing messages, emotional insights, and lifestyle wisdom through poems, blogs, and social media posts under the Happinez Within banner.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-card card-hover">
+              <CardContent className="p-6">
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="text-3xl">🎓</div>
+                  <div>
+                    <h3 className="text-xl font-bold mb-2">Certification Milestones</h3>
+                    <p className="text-muted-foreground text-sm">
+                      Completed certified courses in Chakra Healing, Aura Scanning, NLP, and Relationship Coaching as foundational pillars for our offerings.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-card card-hover">
+              <CardContent className="p-6">
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="text-3xl">🧘‍♂️</div>
+                  <div>
+                    <h3 className="text-xl font-bold mb-2">One-on-One Healing Trials</h3>
+                    <p className="text-muted-foreground text-sm">
+                      Successfully conducted personalized healing sessions for select individuals using our six-science life report approach.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="text-center mt-12">
+            <div className="max-w-3xl mx-auto">
+              <p className="text-lg text-muted-foreground mb-4">
+                Every step we take is rooted in purpose—to serve, heal, and inspire.
+              </p>
+              <p className="text-muted-foreground">
+                Stay tuned for upcoming workshops, group sessions, and community healing events.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Who Benefits Section */}
         <section className="mb-16">
           <h2 className="text-3xl font-bold text-center mb-12 gradient-text">Who Benefits from Tushar's Guidance?</h2>
