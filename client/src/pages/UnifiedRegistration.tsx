@@ -73,6 +73,11 @@ export default function UnifiedRegistration() {
   const [, setLocation] = useLocation();
   const [registrationType, setRegistrationType] = useState<"consultancy" | "webinar" | "course">("webinar");
 
+  // Scroll to top when component mounts
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   const form = useForm<UnifiedFormData>({
     resolver: zodResolver(unifiedSchema),
     defaultValues: {
@@ -89,20 +94,30 @@ export default function UnifiedRegistration() {
       return await apiRequest("POST", "/api/unified-registration", data);
     },
     onSuccess: (response: any) => {
-      toast({
-        title: "Registration Successful!",
-        description: "Redirecting to payment...",
-      });
-      
-      // Route to payment based on registration type
-      const paymentData = {
-        registrationType: registrationType,
-        userDetails: form.getValues(),
-        registrationId: response.id || 'temp-id'
-      };
-      
-      localStorage.setItem('pendingPayment', JSON.stringify(paymentData));
-      setLocation('/payment');
+      // Check if it's a free webinar or paid service
+      if (registrationType === 'webinar') {
+        // Free webinar - show success message
+        toast({
+          title: "Registration Successful!",
+          description: "Welcome to the free webinar! Check your email for details.",
+        });
+        
+        // Navigate to success page for free webinar
+        setLocation('/registration-success?type=webinar&free=true');
+      } else {
+        // Paid service - redirect to payment page
+        toast({
+          title: "Registration Received!",
+          description: "Please complete payment to confirm your booking.",
+        });
+        
+        // Navigate to payment page with registration details
+        const searchParams = new URLSearchParams({
+          service: registrationType,
+          registrationId: response.id || 'unknown'
+        });
+        setLocation(`/payment?${searchParams.toString()}`);
+      }
     },
     onError: (error: any) => {
       toast({

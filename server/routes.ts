@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
+import { sendEmail, generateWebinarWelcomeEmail, generatePersonalizedConsultancyEmail } from "./sendgrid-service";
 import {
   insertFormSchema,
   insertFormResponseSchema,
@@ -354,6 +355,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
         const mongoRegistration = await storage.createUnifiedRegistration(unifiedRegistration);
         console.log(`New ${registrationType} registration saved to MongoDB:`, mongoRegistration.id);
         
+        // Send personalized emails based on registration type
+        if (registrationType === 'webinar') {
+          try {
+            const emailContent = generateWebinarWelcomeEmail(userData.fullName, userData.email);
+            await sendEmail({
+              to: userData.email,
+              from: 'noreply@happinezwithin.com', // This should be verified in SendGrid
+              subject: emailContent.subject,
+              html: emailContent.html,
+              text: emailContent.text
+            });
+            console.log('Welcome email sent successfully to:', userData.email);
+          } catch (emailError) {
+            console.error('Failed to send welcome email:', emailError);
+          }
+        } else if (registrationType === 'consultancy') {
+          try {
+            const emailContent = generatePersonalizedConsultancyEmail(
+              userData.fullName, 
+              userData.email, 
+              userData.concernCategory || 'self-growth'
+            );
+            await sendEmail({
+              to: userData.email,
+              from: 'noreply@happinezwithin.com', // This should be verified in SendGrid
+              subject: emailContent.subject,
+              html: emailContent.html,
+              text: emailContent.text
+            });
+            console.log('Personalized consultancy email sent successfully to:', userData.email);
+          } catch (emailError) {
+            console.error('Failed to send consultancy email:', emailError);
+          }
+        }
+        
         res.status(201).json({ 
           id: registrationId,
           type: registrationType,
@@ -365,6 +401,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
         
         // Fallback: Log the registration
         console.log(`New ${registrationType} registration (logged):`, unifiedRegistration);
+        
+        // Still try to send personalized emails even if MongoDB fails
+        if (registrationType === 'webinar') {
+          try {
+            const emailContent = generateWebinarWelcomeEmail(userData.fullName, userData.email);
+            await sendEmail({
+              to: userData.email,
+              from: 'noreply@happinezwithin.com', // This should be verified in SendGrid
+              subject: emailContent.subject,
+              html: emailContent.html,
+              text: emailContent.text
+            });
+            console.log('Welcome email sent successfully to:', userData.email);
+          } catch (emailError) {
+            console.error('Failed to send welcome email:', emailError);
+          }
+        } else if (registrationType === 'consultancy') {
+          try {
+            const emailContent = generatePersonalizedConsultancyEmail(
+              userData.fullName, 
+              userData.email, 
+              userData.concernCategory || 'self-growth'
+            );
+            await sendEmail({
+              to: userData.email,
+              from: 'noreply@happinezwithin.com', // This should be verified in SendGrid
+              subject: emailContent.subject,
+              html: emailContent.html,
+              text: emailContent.text
+            });
+            console.log('Personalized consultancy email sent successfully to:', userData.email);
+          } catch (emailError) {
+            console.error('Failed to send consultancy email:', emailError);
+          }
+        }
         
         res.status(201).json({ 
           id: registrationId,
