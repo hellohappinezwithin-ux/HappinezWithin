@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@100;200;300;400;500;600;700;800;900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@100;200;300;400;500;600;700;800;900&display=swap');
 @tailwind base;
@@ -22,9 +22,9 @@
   --input: hsl(310, 25%, 95%);
   --ring: hsl(262, 80%, 60%);
   --radius: 16px;
-  --font-sans: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Gujarati', system-ui, sans-serif;
+  --font-sans: 'Montserrat', 'Open Sans', 'Noto Sans Devanagari', 'Noto Sans Gujarati', system-ui, sans-serif;
   --font-serif: 'Playfair Display', 'Noto Sans Devanagari', 'Noto Sans Gujarati', serif;
-  --font-mono: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Gujarati', system-ui, sans-serif;
+  --font-mono: 'Montserrat', 'Open Sans', 'Noto Sans Devanagari', 'Noto Sans Gujarati', system-ui, sans-serif;
   
   /* Happinez Within Brand Colors - matching reference site */
   --gradient-logo: linear-gradient(90deg, #ff4757 0%, #ff6348 16%, #ffa502 32%, #2ed573 48%, #3742fa 64%, #a55eea 80%, #fd79a8 100%);

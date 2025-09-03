@@ -37,7 +37,7 @@ export default function Navbar() {
   const isActive = (path: string) => location === path;
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border/30 shadow-sm">
+    <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
@@ -118,13 +118,27 @@ export default function Navbar() {
                 </DropdownMenu>
               </div>
             ) : (
-              <Button 
-                asChild 
-                className="btn-cta-orange px-6 py-2 rounded-full font-semibold text-sm"
-                data-testid="nav-login"
-              >
-                <a href="/api/login">Register for Free Webinar</a>
-              </Button>
+              <div className="flex items-center gap-3">
+                <Button 
+                  asChild 
+                  className="btn-cta-orange px-6 py-2 rounded-full font-semibold text-sm"
+                  data-testid="nav-register-webinar"
+                >
+                  <a href="/api/login">Register for Webinar</a>
+                </Button>
+                <Button 
+                  asChild 
+                  variant="ghost"
+                  size="sm"
+                  className="flex items-center gap-2"
+                  data-testid="nav-login"
+                >
+                  <a href="/api/login" className="flex items-center gap-2">
+                    <User className="h-4 w-4" />
+                    Login
+                  </a>
+                </Button>
+              </div>
             )}
             
           </div>
@@ -203,13 +217,26 @@ export default function Navbar() {
                   </div>
                 ) : (
                   <div className="pt-4 border-t border-border">
-                    <Button 
-                      asChild 
-                      className="w-full btn-cta-orange text-white"
-                      data-testid="nav-mobile-login"
-                    >
-                      <a href="/api/login">Register for Free Webinar</a>
-                    </Button>
+                    <div className="space-y-2">
+                      <Button 
+                        asChild 
+                        className="w-full btn-cta-orange text-white"
+                        data-testid="nav-mobile-register-webinar"
+                      >
+                        <a href="/api/login">Register for Webinar</a>
+                      </Button>
+                      <Button 
+                        asChild 
+                        variant="ghost"
+                        className="w-full"
+                        data-testid="nav-mobile-login"
+                      >
+                        <a href="/api/login" className="flex items-center justify-center gap-2">
+                          <User className="h-4 w-4" />
+                          Login
+                        </a>
+                      </Button>
+                    </div>
                   </div>
                 )}
               </div>
