@@ -25,63 +25,7 @@ export default function Events() {
     staleTime: 0, // Always refetch fresh data
   });
 
-  // Debug log to see what webinars we're getting
-  console.log('Webinars data:', webinars, 'Loading:', isLoading);
 
-  const upcomingEvents = [
-    {
-      id: 1,
-      title: "Healing Hearts Workshop",
-      description: "Transform your relationships and find inner peace through guided healing sessions.",
-      date: "Thursday, August 14, 2025",
-      time: "10:00 AM • 3 hours",
-      location: "Mumbai Community Center",
-      image: "https://images.unsplash.com/photo-1544027993-37dbfe43562a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
-      featured: true,
-      seatsLeft: 7,
-      price: "₹2,500",
-      category: "Workshop"
-    },
-    {
-      id: 2,
-      title: "Monthly Meditation Circle",
-      description: "Join our regular meditation practice for deeper spiritual connection and inner clarity.",
-      date: "Thursday, August 21, 2025",
-      time: "6:00 PM • 1.5 hours",
-      location: "Online",
-      image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
-      featured: false,
-      seatsLeft: 18,
-      price: "Free",
-      category: "Group Session"
-    },
-    {
-      id: 3,
-      title: "Chakra Healing Intensive",
-      description: "Deep chakra healing and energy balancing workshop for complete mind-body wellness.",
-      date: "Thursday, September 4, 2025",
-      time: "11:00 AM • 4 hours",
-      location: "Delhi Wellness Center",
-      image: "https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
-      featured: true,
-      seatsLeft: 12,
-      price: "₹3,500",
-      category: "Intensive"
-    },
-    {
-      id: 4,
-      title: "Aura Reading & Guidance Session",
-      description: "Personal aura scanning with detailed life guidance and healing recommendations.",
-      date: "Thursday, September 11, 2025",
-      time: "2:00 PM • 2 hours",
-      location: "Bangalore Holistic Center",
-      image: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
-      featured: false,
-      seatsLeft: 10,
-      price: "₹1,800",
-      category: "Reading"
-    }
-  ];
 
   const recentActivities = [
     {
@@ -149,105 +93,96 @@ export default function Events() {
           </div>
         </section>
 
-        {/* Upcoming Events */}
+        {/* Moments that Mark the Beginning of a Transformational Journey */}
         <section className="mb-16">
-          <h2 className="text-3xl font-bold text-center mb-12 gradient-text">Upcoming Events</h2>
+          <h2 className="text-3xl font-bold text-center mb-12 gradient-text">
+            Moments that Mark the Beginning of a Transformational Journey
+          </h2>
           
-          <div className="grid md:grid-cols-2 gap-8">
-            {upcomingEvents.map((event) => (
-              <Card key={event.id} className="shadow-card overflow-hidden card-hover" data-testid={`upcoming-event-${event.id}`}>
-                <img 
-                  src={event.image} 
-                  alt={event.title}
-                  className="w-full h-48 object-cover"
-                />
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-2 mb-4">
-                    {event.featured && (
-                      <Badge className="bg-primary text-primary-foreground">⭐ Featured</Badge>
-                    )}
-                    <Badge variant="secondary">{event.category}</Badge>
-                    <span className="text-sm text-muted-foreground">{event.seatsLeft} seats left</span>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <Card className="shadow-card card-hover">
+              <CardContent className="p-6">
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="text-3xl">📚</div>
+                  <div>
+                    <h3 className="text-xl font-bold mb-2">Book Launches & Literary Contributions</h3>
+                    <p className="text-muted-foreground text-sm">
+                      Released Echoes of Being Understood and Gujarati edition કોઈ તો સમજો મને — exploring emotional healing and self-awareness.
+                    </p>
                   </div>
-                  
-                  <h3 className="text-xl font-bold mb-3">{event.title}</h3>
-                  <p className="text-muted-foreground mb-4 text-sm leading-relaxed">{event.description}</p>
-                  
-                  <div className="space-y-2 mb-6">
-                    <div className="flex items-center gap-2 text-sm">
-                      <Calendar className="h-4 w-4 text-primary" />
-                      <span>{event.date}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-sm">
-                      <Clock className="h-4 w-4 text-primary" />
-                      <span>{event.time}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-sm">
-                      <MapPin className="h-4 w-4 text-primary" />
-                      <span>{event.location}</span>
-                    </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-card card-hover">
+              <CardContent className="p-6">
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="text-3xl">🎤</div>
+                  <div>
+                    <h3 className="text-xl font-bold mb-2">Podcast Appearances</h3>
+                    <p className="text-muted-foreground text-sm">
+                      Featured on Jalso Gujarati Podcast and other platforms to share insights on relationships, healing, and self-transformation.
+                    </p>
                   </div>
-                  
-                  <div className="flex items-center justify-between">
-                    <div className="text-lg font-bold text-primary">{event.price}</div>
-                    <Link href="/webinar-registration">
-                      <Button className="gradient-bg text-white">
-                        Register Now
-                      </Button>
-                    </Link>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-card card-hover">
+              <CardContent className="p-6">
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="text-3xl">🎨</div>
+                  <div>
+                    <h3 className="text-xl font-bold mb-2">Content Creation & Awareness</h3>
+                    <p className="text-muted-foreground text-sm">
+                      Shared healing messages, emotional insights, and lifestyle wisdom through poems, blogs, and social media posts under the Happinez Within banner.
+                    </p>
                   </div>
-                </CardContent>
-              </Card>
-            ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-card card-hover">
+              <CardContent className="p-6">
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="text-3xl">🎓</div>
+                  <div>
+                    <h3 className="text-xl font-bold mb-2">Certification Milestones</h3>
+                    <p className="text-muted-foreground text-sm">
+                      Completed certified courses in Chakra Healing, Aura Scanning, NLP, and Relationship Coaching as foundational pillars for our offerings.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-card card-hover">
+              <CardContent className="p-6">
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="text-3xl">🧘‍♂️</div>
+                  <div>
+                    <h3 className="text-xl font-bold mb-2">One-on-One Healing Trials</h3>
+                    <p className="text-muted-foreground text-sm">
+                      Successfully conducted personalized healing sessions for select individuals using our six-science life report approach.
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="text-center mt-12">
+            <div className="max-w-3xl mx-auto">
+              <p className="text-lg text-muted-foreground mb-4">
+                Every step we take is rooted in purpose—to serve, heal, and inspire.
+              </p>
+              <p className="text-muted-foreground">
+                Stay tuned for upcoming workshops, group sessions, and community healing events.
+              </p>
+            </div>
           </div>
         </section>
 
-        {/* Webinars from API */}
-        {Array.isArray(webinars) && webinars.length > 0 && (
-          <section className="mb-16">
-            <h2 className="text-3xl font-bold text-center mb-12 gradient-text">Available Webinars</h2>
-            
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {webinars.map((webinar: Webinar) => (
-                <Card key={webinar.id} className="shadow-card card-hover" data-testid={`webinar-${webinar.id}`}>
-                  <CardContent className="p-6">
-                    <div className="flex items-center gap-2 mb-4">
-                      <Video className="h-5 w-5 text-primary" />
-                      <Badge variant="outline">Webinar</Badge>
-                      <Badge className="bg-green-100 text-green-700">{webinar.price}</Badge>
-                    </div>
-                    
-                    <h3 className="text-lg font-bold mb-3">{webinar.title}</h3>
-                    <p className="text-muted-foreground mb-4 text-sm leading-relaxed">{webinar.description}</p>
-                    
-                    <div className="space-y-2 mb-6">
-                      <div className="flex items-center gap-2 text-sm">
-                        <Calendar className="h-4 w-4 text-primary" />
-                        <span>{new Date(webinar.date).toLocaleDateString()}</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-sm">
-                        <Clock className="h-4 w-4 text-primary" />
-                        <span>{webinar.duration} minutes</span>
-                      </div>
-                      {webinar.maxAttendees && (
-                        <div className="flex items-center gap-2 text-sm">
-                          <Users className="h-4 w-4 text-primary" />
-                          <span>Max {webinar.maxAttendees} attendees</span>
-                        </div>
-                      )}
-                    </div>
-                    
-                    <Link href="/webinar-registration">
-                      <Button className="w-full gradient-bg text-white">
-                        Register for Webinar
-                      </Button>
-                    </Link>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </section>
-        )}
 
         {/* Recent Activities */}
         <section className="mb-16">
