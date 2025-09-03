@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import { useEffect } from "react";
 import { 
   Mic, 
   Heart, 
@@ -17,6 +18,10 @@ import {
 } from "lucide-react";
 
 export default function Services() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   const services = [
     {
       icon: BarChart3,

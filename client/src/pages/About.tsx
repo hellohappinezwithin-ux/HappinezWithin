@@ -24,41 +24,22 @@ export default function About() {
       <div className="container mx-auto px-4">
         
         {/* Hero Section */}
-        <section className="text-center mb-16">
-          <h1 className="text-5xl font-bold mb-6 gradient-text" data-testid="about-hero-title">
+        <section className="text-center mb-20">
+          <h1 className="text-5xl font-bold mb-8 gradient-text" data-testid="about-hero-title">
             About Tushar Mehta
           </h1>
-          <p className="text-2xl text-muted-foreground mb-4">
+          <p className="text-2xl text-muted-foreground mb-6">
             Transforming Hearts, Healing Lives
           </p>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
             A compassionate guide, mentor, and healer dedicated to helping people rediscover peace, love, and harmony within themselves and their relationships.
           </p>
           
-          {/* Stats */}
-          <div className="flex flex-wrap justify-center gap-8 mt-12">
-            <div className="text-center">
-              <div className="text-3xl font-bold text-primary">10,000+</div>
-              <div className="text-sm text-muted-foreground">Lives Transformed</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-primary">15+</div>
-              <div className="text-sm text-muted-foreground">Years Experience</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-primary">500+</div>
-              <div className="text-sm text-muted-foreground">Workshops Conducted</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-primary">50+</div>
-              <div className="text-sm text-muted-foreground">Corporate Programs</div>
-            </div>
-          </div>
         </section>
 
         {/* Main Content */}
-        <div className="grid lg:grid-cols-2 gap-12 items-start mb-16">
-          <div className="space-y-6">
+        <div className="grid lg:grid-cols-2 gap-16 items-start mb-20">
+          <div className="space-y-8">
             <Card className="shadow-card">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold mb-4 gradient-text">Compassionate Guide and Healer</h2>
@@ -100,7 +81,7 @@ export default function About() {
             </Card>
           </div>
           
-          <div className="space-y-6">
+          <div className="space-y-8">
             <div className="text-center">
               <img 
                 src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2001_00_13%20PM_1753947298609-CgsfP7ak.png" 

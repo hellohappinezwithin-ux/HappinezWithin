@@ -387,7 +387,7 @@ export default function AdminDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-amber-50 to-purple-50 p-6">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-gray-900">Admin Dashboard</h1>
@@ -406,10 +406,10 @@ export default function AdminDashboard() {
 
           <TabsContent value="overview">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <Card>
+              <Card className="glass-card">
                 <CardContent className="p-6">
                   <div className="flex items-center">
-                    <Users className="h-8 w-8 text-blue-600" />
+                    <Users className="h-8 w-8 text-orange-600" />
                     <div className="ml-4">
                       <p className="text-sm text-gray-600">Total Users</p>
                       <p className="text-2xl font-bold">{stats.totalUsers}</p>
@@ -418,10 +418,10 @@ export default function AdminDashboard() {
                 </CardContent>
               </Card>
               
-              <Card>
+              <Card className="glass-card">
                 <CardContent className="p-6">
                   <div className="flex items-center">
-                    <Video className="h-8 w-8 text-green-600" />
+                    <Video className="h-8 w-8 text-purple-600" />
                     <div className="ml-4">
                       <p className="text-sm text-gray-600">Events</p>
                       <p className="text-2xl font-bold">{stats.totalWebinars}</p>
@@ -430,10 +430,10 @@ export default function AdminDashboard() {
                 </CardContent>
               </Card>
               
-              <Card>
+              <Card className="glass-card">
                 <CardContent className="p-6">
                   <div className="flex items-center">
-                    <FileText className="h-8 w-8 text-purple-600" />
+                    <FileText className="h-8 w-8 text-amber-600" />
                     <div className="ml-4">
                       <p className="text-sm text-gray-600">Form Responses</p>
                       <p className="text-2xl font-bold">{stats.totalResponses}</p>
@@ -442,10 +442,10 @@ export default function AdminDashboard() {
                 </CardContent>
               </Card>
               
-              <Card>
+              <Card className="glass-card">
                 <CardContent className="p-6">
                   <div className="flex items-center">
-                    <DollarSign className="h-8 w-8 text-orange-600" />
+                    <DollarSign className="h-8 w-8 text-green-600" />
                     <div className="ml-4">
                       <p className="text-sm text-gray-600">Revenue</p>
                       <p className="text-2xl font-bold">₹{stats.totalRevenue.toLocaleString()}</p>
