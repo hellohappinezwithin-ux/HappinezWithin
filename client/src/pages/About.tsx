@@ -158,43 +158,133 @@ export default function About() {
           </div>
         </div>
 
-        {/* Signature Offerings */}
+        {/* Our Services */}
         <section className="mb-16">
-          <h2 className="text-3xl font-bold text-center mb-12 gradient-text">Signature Offerings</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <Card className="shadow-card text-center">
-              <CardContent className="p-8">
-                <div className="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6">
-                  <span className="text-white text-2xl">📊</span>
+          <h2 className="text-3xl font-bold text-center mb-12 gradient-text">Our Services</h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <Card className="shadow-card">
+              <CardContent className="p-6">
+                <div className="flex items-start gap-3">
+                  <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
+                  <div>
+                    <h3 className="font-bold mb-2">Full Life Report</h3>
+                    <p className="text-sm text-muted-foreground">
+                      Based on six transformative sciences: Aura Scanning, Chakra Analysis, Astrology, Palmistry, Face Reading, and NLP
+                    </p>
+                  </div>
                 </div>
-                <h3 className="text-xl font-bold mb-4">Full Life Report</h3>
-                <p className="text-muted-foreground text-sm">
-                  Integrated 6-science assessment with personalized action plan
-                </p>
               </CardContent>
             </Card>
-            
-            <Card className="shadow-card text-center">
-              <CardContent className="p-8">
-                <div className="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6">
-                  <span className="text-white text-2xl">🔮</span>
+
+            <Card className="shadow-card">
+              <CardContent className="p-6">
+                <div className="flex items-start gap-3">
+                  <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
+                  <div>
+                    <h3 className="font-bold mb-2">Chakra Healing & Aura Cleansing</h3>
+                    <p className="text-sm text-muted-foreground">
+                      Through guided meditation
+                    </p>
+                  </div>
                 </div>
-                <h3 className="text-xl font-bold mb-4">Chakra & Aura Healing</h3>
-                <p className="text-muted-foreground text-sm">
-                  Guided meditations and energy hygiene practices
-                </p>
               </CardContent>
             </Card>
-            
-            <Card className="shadow-card text-center">
-              <CardContent className="p-8">
-                <div className="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6">
-                  <span className="text-white text-2xl">💫</span>
+
+            <Card className="shadow-card">
+              <CardContent className="p-6">
+                <div className="flex items-start gap-3">
+                  <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
+                  <div>
+                    <h3 className="font-bold mb-2">Life & Relationship Coaching</h3>
+                    <p className="text-sm text-muted-foreground">
+                      For students, couples, parents, retired individuals, housewives, and professionals
+                    </p>
+                  </div>
                 </div>
-                <h3 className="text-xl font-bold mb-4">Relationship & Life Coaching</h3>
-                <p className="text-muted-foreground text-sm">
-                  Clarity, communication, and alignment guidance
-                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-card">
+              <CardContent className="p-6">
+                <div className="flex items-start gap-3">
+                  <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
+                  <div>
+                    <h3 className="font-bold mb-2">Emotional Healing</h3>
+                    <p className="text-sm text-muted-foreground">
+                      For stress, anxiety, overthinking, and trauma
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-card">
+              <CardContent className="p-6">
+                <div className="flex items-start gap-3">
+                  <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
+                  <div>
+                    <h3 className="font-bold mb-2">Self-Love & Self-Worth Coaching</h3>
+                    <p className="text-sm text-muted-foreground">
+                      Using NLP and inner healing techniques
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-card">
+              <CardContent className="p-6">
+                <div className="flex items-start gap-3">
+                  <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
+                  <div>
+                    <h3 className="font-bold mb-2">Career & Life Path Guidance</h3>
+                    <p className="text-sm text-muted-foreground">
+                      Aligned with your energy and astrological profile
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-card">
+              <CardContent className="p-6">
+                <div className="flex items-start gap-3">
+                  <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
+                  <div>
+                    <h3 className="font-bold mb-2">Conflict Resolution Sessions</h3>
+                    <p className="text-sm text-muted-foreground">
+                      For family, relationship, and workplace issues
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-card">
+              <CardContent className="p-6">
+                <div className="flex items-start gap-3">
+                  <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
+                  <div>
+                    <h3 className="font-bold mb-2">Energy Balancing Sessions</h3>
+                    <p className="text-sm text-muted-foreground">
+                      To improve focus, emotional stability, and overall wellbeing
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-card">
+              <CardContent className="p-6">
+                <div className="flex items-start gap-3">
+                  <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
+                  <div>
+                    <h3 className="font-bold mb-2">Spiritual Growth & Mindset Transformation</h3>
+                    <p className="text-sm text-muted-foreground">
+                      Through practical and intuitive guidance
+                    </p>
+                  </div>
+                </div>
               </CardContent>
             </Card>
           </div>
