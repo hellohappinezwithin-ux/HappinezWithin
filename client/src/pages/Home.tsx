@@ -38,12 +38,12 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 py-8">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 py-4">
       <div className="container mx-auto px-4">
         
         {/* Welcome Header */}
-        <div className="mb-8">
-          <div className="flex items-center gap-6 mb-6">
+        <div className="mb-6">
+          <div className="flex items-center gap-6 mb-4">
             <div className="w-16 h-16 gradient-bg rounded-full flex items-center justify-center">
               <span className="text-white font-bold text-2xl">
                 {user?.firstName?.[0] || user?.email?.[0]?.toUpperCase() || "U"}
@@ -58,7 +58,7 @@ export default function Home() {
           </div>
 
           {/* Quick Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
             <Card className="shadow-card">
               <CardContent className="p-4 text-center">
                 <TrendingUp className="h-8 w-8 text-primary mx-auto mb-2" />
@@ -91,10 +91,10 @@ export default function Home() {
         </div>
 
         {/* Main Content Grid */}
-        <div className="grid lg:grid-cols-3 gap-8">
+        <div className="grid lg:grid-cols-3 gap-6">
           
           {/* Main Content */}
-          <div className="lg:col-span-2 space-y-8">
+          <div className="lg:col-span-2 space-y-6">
             
             {/* Quick Actions */}
             <Card className="shadow-card">
@@ -229,7 +229,7 @@ export default function Home() {
           </div>
 
           {/* Sidebar */}
-          <div className="space-y-6">
+          <div className="space-y-4">
             
             {/* Recent Activity */}
             <Card className="shadow-card">

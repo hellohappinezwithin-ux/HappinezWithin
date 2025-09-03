@@ -53,12 +53,12 @@ export default function Contact() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 py-16">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 py-6">
       <div className="container mx-auto px-6">
         
         {/* Hero Section */}
-        <section className="text-center mb-20">
-          <h1 className="text-5xl font-bold mb-8 gradient-text" data-testid="contact-hero-title">
+        <section className="text-center mb-12">
+          <h1 className="text-5xl font-bold mb-6 gradient-text" data-testid="contact-hero-title">
             Get in Touch
           </h1>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
@@ -67,7 +67,7 @@ export default function Contact() {
         </section>
 
         {/* Main Content */}
-        <div className="grid lg:grid-cols-2 gap-16 mb-20">
+        <div className="grid lg:grid-cols-2 gap-12 mb-12">
           
           {/* Contact Information */}
           <div className="space-y-6">
@@ -269,8 +269,8 @@ export default function Contact() {
         </div>
 
         {/* FAQ Section */}
-        <section className="mb-20">
-          <h2 className="text-3xl font-bold text-center mb-16 gradient-text">Frequently Asked Questions</h2>
+        <section className="mb-10">
+          <h2 className="text-3xl font-bold text-center mb-8 gradient-text">Frequently Asked Questions</h2>
           <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
             <Card className="shadow-card">
               <CardContent className="p-6">
