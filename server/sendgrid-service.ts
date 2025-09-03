@@ -24,7 +24,7 @@ export async function sendEmail(params: EmailParams): Promise<boolean> {
 
     const msg: any = {
       to: params.to,
-      from: params.from, // This should be verified in SendGrid
+      from: params.from,
       subject: params.subject,
     };
 
@@ -37,7 +37,7 @@ export async function sendEmail(params: EmailParams): Promise<boolean> {
 
     // Ensure we use the verified Gmail sender address
     if (params.from.includes('happinezwithin') && !params.from.includes('gmail.com')) {
-      msg.from = 'noreply.happinezwithin@gmail.com'; // Use verified Gmail address
+      msg.from = 'noreply.happinezwithin@gmail.com';
     }
     
     console.log('📧 Attempting to send email:');
@@ -45,13 +45,30 @@ export async function sendEmail(params: EmailParams): Promise<boolean> {
     console.log('  From:', msg.from);
     console.log('  Subject:', params.subject);
     
-    const result = await sgMail.send(msg);
-    console.log('✅ SendGrid response:', result[0].statusCode);
-    console.log('📬 Email accepted for delivery to:', params.to);
+    // For debugging delivery issues, let's try with minimal content first
+    const testMsg = {
+      to: params.to,
+      from: msg.from,
+      subject: `Test: ${params.subject}`,
+      text: `This is a test email to verify delivery.\n\nOriginal subject: ${params.subject}\nTo: ${params.to}\nFrom: ${msg.from}`,
+      html: `<p>This is a test email to verify delivery.</p><p><strong>Original subject:</strong> ${params.subject}</p><p><strong>To:</strong> ${params.to}</p><p><strong>From:</strong> ${msg.from}</p>`
+    };
     
-    // Check if we have additional delivery info
+    console.log('🧪 Sending simplified test email first...');
+    const testResult = await sgMail.send(testMsg);
+    console.log('✅ Test email SendGrid response:', testResult[0].statusCode);
+    
+    // Also send the original email
+    const result = await sgMail.send(msg);
+    console.log('✅ Original email SendGrid response:', result[0].statusCode);
+    console.log('📬 Emails sent to:', params.to);
+    
+    // Log message IDs for tracking
+    if (testResult[0].headers && testResult[0].headers['x-message-id']) {
+      console.log('📨 Test Message ID:', testResult[0].headers['x-message-id']);
+    }
     if (result[0].headers && result[0].headers['x-message-id']) {
-      console.log('📨 Message ID:', result[0].headers['x-message-id']);
+      console.log('📨 Original Message ID:', result[0].headers['x-message-id']);
     }
 
     return true;
