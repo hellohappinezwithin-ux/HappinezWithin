@@ -5,18 +5,18 @@ import logoUrl from '../assets/logo.png';
 
 export default function Footer() {
   return (
-    <footer className="bg-card border-t border-border py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-4 gap-8">
+    <footer className="glass-footer py-16 mt-20">
+      <div className="max-w-7xl mx-auto px-8 lg:px-12">
+        <div className="grid md:grid-cols-4 gap-12">
           <div className="md:col-span-2">
-            <div className="flex items-center space-x-3 mb-4">
+            <div className="flex items-center space-x-3 mb-6">
               <img 
                 src={logoUrl} 
                 alt="Happinez Within Logo" 
-                className="h-12 w-auto"
+                className="h-12 w-auto floating"
               />
             </div>
-            <p className="text-muted-foreground mb-6 max-w-md">
+            <p className="text-body text-slate-300 mb-8 max-w-md leading-relaxed">
               Transform your life with personalized coaching, healing sessions, and spiritual guidance. 
               Discover inner peace, strengthen relationships, and unlock your true potential.
             </p>
@@ -70,25 +70,25 @@ export default function Footer() {
           </div>
           
           <div>
-            <h4 className="font-bold mb-4">Quick Links</h4>
-            <ul className="space-y-2 text-muted-foreground">
+            <h4 className="heading-secondary text-white mb-6">Quick Links</h4>
+            <ul className="space-y-3">
               <li>
-                <Link href="/about" className="hover:text-primary transition-colors" data-testid="footer-about">
+                <Link href="/about" className="text-body text-slate-300 hover:text-white transition-colors" data-testid="footer-about">
                   About Tushar
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-primary transition-colors" data-testid="footer-services">
+                <Link href="/services" className="text-body text-slate-300 hover:text-white transition-colors" data-testid="footer-services">
                   Services
                 </Link>
               </li>
               <li>
-                <Link href="/events" className="hover:text-primary transition-colors" data-testid="footer-events">
+                <Link href="/events" className="text-body text-slate-300 hover:text-white transition-colors" data-testid="footer-events">
                   Events
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-primary transition-colors" data-testid="footer-contact">
+                <Link href="/contact" className="text-body text-slate-300 hover:text-white transition-colors" data-testid="footer-contact">
                   Contact
                 </Link>
               </li>
@@ -96,23 +96,23 @@ export default function Footer() {
           </div>
           
           <div>
-            <h4 className="font-bold mb-4">Contact Info</h4>
-            <ul className="space-y-3 text-muted-foreground">
+            <h4 className="heading-secondary text-white mb-6">Contact Info</h4>
+            <ul className="space-y-4">
               <li>
-                <a href="mailto:happinezwithin@gmail.com" className="flex items-center hover:text-primary transition-colors" data-testid="footer-email">
-                  <FaEnvelope className="h-4 w-4 mr-3" />
+                <a href="mailto:happinezwithin@gmail.com" className="text-body flex items-center text-slate-300 hover:text-white transition-colors" data-testid="footer-email">
+                  <FaEnvelope className="h-4 w-4 mr-4" />
                   happinezwithin@gmail.com
                 </a>
               </li>
               <li>
-                <a href="tel:+919876543210" className="flex items-center hover:text-primary transition-colors" data-testid="footer-phone">
-                  <FaPhone className="h-4 w-4 mr-3" />
+                <a href="tel:+919876543210" className="text-body flex items-center text-slate-300 hover:text-white transition-colors" data-testid="footer-phone">
+                  <FaPhone className="h-4 w-4 mr-4" />
                   +91 98765 43210
                 </a>
               </li>
               <li>
-                <a href="tel:+14705018240" className="flex items-center hover:text-primary transition-colors" data-testid="footer-phone-us">
-                  <FaPhone className="h-4 w-4 mr-3" />
+                <a href="tel:+14705018240" className="text-body flex items-center text-slate-300 hover:text-white transition-colors" data-testid="footer-phone-us">
+                  <FaPhone className="h-4 w-4 mr-4" />
                   +1 (470) 501-8240
                 </a>
               </li>
@@ -120,17 +120,17 @@ export default function Footer() {
           </div>
         </div>
         
-        <div className="border-t border-border mt-12 pt-8 text-center text-muted-foreground">
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-4">
-            <Link href="/privacy-policy" className="hover:text-primary transition-colors" data-testid="footer-privacy">
+        <div className="border-t border-slate-700 mt-12 pt-8 text-center">
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-6 mb-6">
+            <Link href="/privacy-policy" className="text-body text-slate-300 hover:text-white transition-colors" data-testid="footer-privacy">
               Privacy Policy
             </Link>
-            <span className="hidden sm:inline">|</span>
-            <Link href="/refund-policy" className="hover:text-primary transition-colors" data-testid="footer-refund">
+            <span className="hidden sm:inline text-slate-500">|</span>
+            <Link href="/refund-policy" className="text-body text-slate-300 hover:text-white transition-colors" data-testid="footer-refund">
               Refund Policy
             </Link>
           </div>
-          <p>&copy; 2025 Happinez Within. All rights reserved. | Designed with ❤️ for transformation and healing.</p>
+          <p className="text-body text-slate-400">&copy; 2025 Happinez Within. All rights reserved. | Designed with ❤️ for transformation and healing.</p>
         </div>
       </div>
     </footer>

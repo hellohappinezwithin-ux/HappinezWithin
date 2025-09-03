@@ -37,7 +37,7 @@ export default function Navbar() {
   const isActive = (path: string) => location === path;
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-lg">
+    <nav className="sticky top-0 z-50 glass-nav">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
@@ -45,7 +45,7 @@ export default function Navbar() {
             <img 
               src={logoUrl} 
               alt="Happinez Within Logo" 
-              className="h-10 w-auto"
+              className="h-10 w-auto floating"
             />
           </Link>
           
@@ -55,10 +55,10 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`transition-colors ${
+                className={`heading-secondary transition-colors ${
                   isActive(item.href)
-                    ? "text-primary font-semibold"
-                    : "text-foreground hover:text-primary"
+                    ? "text-indigo-600 font-semibold"
+                    : "text-slate-700 hover:text-indigo-600"
                 }`}
                 data-testid={`nav-${item.href.replace('/', '')}`}
               >
@@ -121,7 +121,7 @@ export default function Navbar() {
               <div className="flex items-center gap-3">
                 <Button 
                   asChild 
-                  className="btn-cta-orange px-6 py-2 rounded-full font-semibold text-sm"
+                  className="glass-button px-6 py-2 rounded-2xl text-sm"
                   data-testid="nav-register-webinar"
                 >
                   <a href="/api/login">Register for Webinar</a>
@@ -130,12 +130,12 @@ export default function Navbar() {
                   asChild 
                   variant="ghost"
                   size="sm"
-                  className="flex items-center gap-2"
+                  className="flex items-center gap-2 text-slate-700 hover:text-indigo-600"
                   data-testid="nav-login"
                 >
                   <a href="/api/login" className="flex items-center gap-2">
                     <User className="h-4 w-4" />
-                    Login
+                    <span className="heading-secondary">Login</span>
                   </a>
                 </Button>
               </div>
