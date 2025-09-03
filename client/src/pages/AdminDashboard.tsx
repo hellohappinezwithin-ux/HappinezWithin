@@ -60,8 +60,9 @@ export default function AdminDashboard() {
   // Handle bulk reply functionality
   const handleBulkReply = async () => {
     try {
-      const response = await apiRequest("GET", "/api/contact");
-      const contacts = Array.isArray(response) ? response : [];
+      const response = await apiRequest("/api/contact");
+      const data = await response.json();
+      const contacts = Array.isArray(data) ? data : [];
       const unrespondedContacts = contacts.filter((contact: any) => !contact.responded);
       
       if (unrespondedContacts.length === 0) {
@@ -74,7 +75,8 @@ export default function AdminDashboard() {
       }
 
       const contactIds = unrespondedContacts.map((contact: any) => contact.id);
-      const result = await apiRequest("POST", "/api/admin/contacts/bulk-reply", {
+      const result = await apiRequest("/api/admin/contacts/bulk-reply", {
+        method: "POST",
         body: {
           contactIds,
           message: "Thank you for reaching out to Happinez Within. We have received your inquiry and will respond personally within 24 hours."
@@ -115,7 +117,7 @@ export default function AdminDashboard() {
         id: `webinar-${Date.now()}`
       };
 
-      await apiRequest("POST", "/api/webinars", { body: webinarData });
+      await apiRequest("/api/webinars", { method: "POST", body: webinarData });
       
       toast({
         title: "Webinar created",
@@ -177,8 +179,9 @@ export default function AdminDashboard() {
     queryKey: ["/api/responses"],
     queryFn: async () => {
       try {
-        const response = await apiRequest("GET", "/api/responses");
-        return Array.isArray(response) ? response : [];
+        const response = await apiRequest("/api/responses");
+        const data = await response.json();
+        return Array.isArray(data) ? data : [];
       } catch (error) {
         console.error("Error fetching responses:", error);
         return [];
@@ -195,8 +198,9 @@ export default function AdminDashboard() {
     queryKey: ["/api/webinar-registrations"],
     queryFn: async () => {
       try {
-        const response = await apiRequest("GET", "/api/webinar-registrations");
-        return Array.isArray(response) ? response : [];
+        const response = await apiRequest("/api/webinar-registrations");
+        const data = await response.json();
+        return Array.isArray(data) ? data : [];
       } catch (error) {
         console.error("Error fetching registrations:", error);
         return [];

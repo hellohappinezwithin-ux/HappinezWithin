@@ -142,7 +142,7 @@ export const contactSubmissions = pgTable("contact_submissions", {
   phone: varchar("phone"), // Added missing phone field
   message: text("message").notNull(),
   responded: boolean("responded").default(false),
-  submittedAt: timestamp("created_at").defaultNow(),
+  submittedAt: timestamp("submitted_at").defaultNow(),
 });
 
 // Payments table (completely missing - adding now)
