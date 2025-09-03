@@ -600,7 +600,7 @@ export default function AdminDashboard() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  {Array.isArray(users) ? users.map((user: any, index: number) => (
+                  {Array.isArray(users) && users.length > 0 ? users.map((user: any, index: number) => (
                     <div key={user.id || index} className="flex items-center justify-between p-4 border rounded-lg">
                       <div>
                         <h3 className="font-medium">{user.firstName || user.name || 'N/A'} {user.lastName || ''}</h3>
