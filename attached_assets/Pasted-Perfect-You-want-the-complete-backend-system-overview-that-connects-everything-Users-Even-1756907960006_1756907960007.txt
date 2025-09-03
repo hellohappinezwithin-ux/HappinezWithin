@@ -1,0 +1,143 @@
+Perfect 👌 You want the **complete backend system overview** that connects everything: **Users, Events, Payments, Contact, Certificates, Email automation, and Admin control**.
+
+Here’s the **full system blueprint** you can directly hand over to a developer or AI website builder 👇
+
+---
+
+# 🔥 Complete Backend System Overview – Happinez Within
+
+---
+
+## **1. User Management**
+
+* **Signup/Login**: Email, Mobile OTP, Google login (optional).
+* **Profile Fields**: Name, Gender, Age, Location, Phone, Email, Interests, Notes.
+* **Functions**:
+
+  * CRUD (Create, Read, Update, Delete users)
+  * Export (CSV/Excel/PDF)
+  * Print profiles
+* **Automation**:
+
+  * On signup → email sent to `happinezwithin@gmail.com` with full form data.
+  * User gets **Welcome Email** with login details.
+
+**Database Table: `users`**
+
+```
+user_id | name | email | phone | password_hash | profile_data | created_at | updated_at
+```
+
+---
+
+## **2. Event & Webinar Management**
+
+### **Event Creation Form (Admin Panel)**
+
+* Title
+* Short Description
+* Detailed Description
+* Date & Time
+* Duration
+* Venue (offline) / Webinar Link (online)
+* Category (Workshop, Webinar, Retreat, etc.)
+* Tags (Featured, Popular, Limited Seats, etc.)
+* Seats Available (auto decrease on registration)
+* Price (Free or Paid)
+* **Direct Image Upload** (no URL) → stored in `/uploads/events/` or cloud (S3, Firebase, etc.)
+* CTA Button Text (default: Register Now)
+
+### **Frontend Display**
+
+Like the card you shared:
+
+* Featured badge
+* Category badge (Workshop)
+* Seats left (auto-calculated)
+* Event image
+* Title & description
+* Date/Time/Duration
+* Location/Webinar link
+* Register Now button
+
+### **Database Table: `events`**
+
+```
+event_id | title | short_description | description | category | date_time | duration |
+location | seats_available | price | is_featured | is_online | webinar_link |
+image_path | created_at | updated_at
+```
+
+---
+
+## **3. Registration System**
+
+* User clicks **Register Now** → fills registration form (name, email, phone, notes).
+* Data stored in **`registrations` table**.
+* If paid → Razorpay checkout opens.
+* On success →
+
+  * Seat count decreases.
+  * User gets confirmation email with event details.
+  * Admin notified with full data.
+
+**Database Table: `registrations`**
+
+```
+registration_id | user_id | event_id | payment_id | status | created_at
+```
+
+---
+
+## **4. Payment System (Razorpay Integration)**
+
+* Razorpay checkout integrated with events.
+* Webhook listens for **payment success/failure**.
+* Payment linked to registration + user.
+* Admin can filter payments by event/date/user.
+
+**Database Table: `payments`**
+
+```
+payment_id | user_id | event_id | amount | status | razorpay_order_id | razorpay_payment_id | created_at
+```
+
+---
+
+## **5. Contact Management**
+
+* Contact form on website: Name, Email, Phone, Message.
+* Stored in database + emailed to `happinezwithin@gmail.com`.
+* Admin can export, search, reply.
+
+**Database Table: `contacts`**
+
+```
+contact_id | name | email | phone | message | created_at
+```
+
+---
+
+## **6. Website Data Management**
+
+* Certificates:
+
+  * Add/Remove/Edit from admin panel.
+  * Remove year highlight from frontend display.
+* Testimonials, Books, Workshops:
+
+  * Editable from backend (CMS-style).
+
+--
+
+## **8. Admin Panel Dashboard**
+
+* 📊 **Dashboard**: Users, Events, Payments, Contacts (stats).
+* 👤 **Users**: Manage all profiles, export, print.
+* 🎟 **Events**: Add/Edit/Delete events, manage registrations, seat tracking.
+* 💳 **Payments**: Track Razorpay payments, export reports.
+* 📩 **Contacts**: View/manage inquiries.
+* 📜 **Certificates**: Upload/remove certificates.
+* 🔑 **Access Control**: Role-based login (Admin, Manager, Support).
+* 🗂 **Logs**: Activity logs for security.
+

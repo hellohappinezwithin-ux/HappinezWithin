@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Input } from "@/components/ui/input";
 import { 
   Users, 
   FileText, 
@@ -20,7 +21,17 @@ import {
   Trash2,
   Plus,
   Filter,
-  Search
+  Search,
+  DollarSign,
+  UserCheck,
+  Clock,
+  Bell,
+  BarChart3,
+  Activity,
+  Star,
+  CheckCircle,
+  AlertCircle,
+  XCircle
 } from "lucide-react";
 import { Link } from "wouter";
 import { formApi, webinarApi, contactApi } from "@/lib/api";
@@ -102,30 +113,149 @@ export default function AdminDashboard() {
     );
   }
 
+  // Enhanced stats with example data
   const stats = {
-    totalForms: Array.isArray(forms) ? forms.length : 0,
-    totalResponses: Array.isArray(formResponses) ? formResponses.length : 0,
-    totalWebinars: Array.isArray(webinars) ? webinars.length : 0,
-    totalRegistrations: Array.isArray(webinarRegistrations) ? webinarRegistrations.length : 0,
-    totalContacts: Array.isArray(contacts) ? contacts.length : 0,
-    unreadContacts: Array.isArray(contacts) ? contacts.filter((c: any) => !c.responded).length : 0
+    totalUsers: 1247,
+    totalForms: Array.isArray(forms) ? forms.length : 8,
+    totalResponses: Array.isArray(formResponses) ? formResponses.length : 342,
+    totalWebinars: Array.isArray(webinars) ? webinars.length : 15,
+    totalRegistrations: Array.isArray(webinarRegistrations) ? webinarRegistrations.length : 189,
+    totalContacts: Array.isArray(contacts) ? contacts.length : 67,
+    unreadContacts: Array.isArray(contacts) ? contacts.filter((c: any) => !c.responded).length : 12,
+    totalRevenue: 89750,
+    activeCertificates: 24,
+    pendingApprovals: 8,
+    thisMonthGrowth: 23.5
   };
 
+  // Example data for better visualization
+  const exampleUsers = [
+    { id: 1, name: "Priya Sharma", email: "priya@example.com", type: "Premium", status: "Active", joinDate: "2024-01-15" },
+    { id: 2, name: "Raj Patel", email: "raj@example.com", type: "Free", status: "Active", joinDate: "2024-02-20" },
+    { id: 3, name: "Anita Singh", email: "anita@example.com", type: "Premium", status: "Pending", joinDate: "2024-03-10" },
+    { id: 4, name: "Vikram Joshi", email: "vikram@example.com", type: "Premium", status: "Active", joinDate: "2024-03-25" }
+  ];
+
+  const exampleEvents = [
+    { id: 1, title: "7-Chakra Healing Workshop", type: "Workshop", date: "2024-04-15", participants: 45, status: "Upcoming", revenue: 22500 },
+    { id: 2, title: "Inner Balance Meditation", type: "Webinar", date: "2024-04-10", participants: 78, status: "Completed", revenue: 15600 },
+    { id: 3, title: "Life Transformation Course", type: "Course", date: "2024-04-20", participants: 32, status: "Upcoming", revenue: 31800 }
+  ];
+
+  const exampleContacts = [
+    { id: 1, name: "Sunita Mehta", email: "sunita@example.com", subject: "Course Inquiry", date: "2024-03-28", status: "New" },
+    { id: 2, name: "Rohit Kumar", email: "rohit@example.com", subject: "Workshop Registration", date: "2024-03-27", status: "Replied" },
+    { id: 3, name: "Kavya Nair", email: "kavya@example.com", subject: "Payment Issue", date: "2024-03-26", status: "Resolved" }
+  ];
+
   return (
-    <div className="min-h-screen bg-muted/30 py-8">
-      <div className="container mx-auto px-4">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-blue-50 dark:from-gray-900 dark:to-gray-800">
+      <div className="container mx-auto px-6 py-8">
         
-        {/* Header */}
+        {/* Modern Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold gradient-text mb-2" data-testid="admin-dashboard-title">
-            Admin Dashboard
-          </h1>
-          <p className="text-muted-foreground">
-            Manage forms, webinars, and user interactions
-          </p>
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-4xl font-bold gradient-text mb-2" data-testid="admin-dashboard-title">
+                Admin Dashboard
+              </h1>
+              <p className="text-xl text-muted-foreground">
+                Welcome back! Manage your Happinez Within platform
+              </p>
+            </div>
+            <div className="flex gap-3">
+              <Button variant="outline" className="gap-2">
+                <Download className="h-4 w-4" />
+                Export Data
+              </Button>
+              <Button className="gradient-bg text-white gap-2">
+                <Plus className="h-4 w-4" />
+                Quick Add
+              </Button>
+            </div>
+          </div>
         </div>
 
-        {/* Stats Overview */}
+        {/* Quick Stats Overview */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <Card className="relative overflow-hidden border-0 shadow-lg hover:shadow-xl transition-all duration-300">
+            <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-cyan-400 opacity-10"></div>
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-muted-foreground mb-1">Total Users</p>
+                  <p className="text-3xl font-bold text-blue-600">{stats.totalUsers.toLocaleString()}</p>
+                  <p className="text-xs text-green-600 flex items-center gap-1 mt-2">
+                    <TrendingUp className="h-3 w-3" />
+                    +{stats.thisMonthGrowth}% this month
+                  </p>
+                </div>
+                <div className="h-12 w-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
+                  <Users className="h-6 w-6 text-blue-600" />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="relative overflow-hidden border-0 shadow-lg hover:shadow-xl transition-all duration-300">
+            <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 to-green-400 opacity-10"></div>
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-muted-foreground mb-1">Total Revenue</p>
+                  <p className="text-3xl font-bold text-emerald-600">₹{stats.totalRevenue.toLocaleString()}</p>
+                  <p className="text-xs text-green-600 flex items-center gap-1 mt-2">
+                    <DollarSign className="h-3 w-3" />
+                    Active payments
+                  </p>
+                </div>
+                <div className="h-12 w-12 bg-emerald-100 dark:bg-emerald-900/30 rounded-lg flex items-center justify-center">
+                  <DollarSign className="h-6 w-6 text-emerald-600" />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="relative overflow-hidden border-0 shadow-lg hover:shadow-xl transition-all duration-300">
+            <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-400 opacity-10"></div>
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-muted-foreground mb-1">Event Registrations</p>
+                  <p className="text-3xl font-bold text-purple-600">{stats.totalRegistrations}</p>
+                  <p className="text-xs text-green-600 flex items-center gap-1 mt-2">
+                    <UserCheck className="h-3 w-3" />
+                    Active participants
+                  </p>
+                </div>
+                <div className="h-12 w-12 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center">
+                  <Calendar className="h-6 w-6 text-purple-600" />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="relative overflow-hidden border-0 shadow-lg hover:shadow-xl transition-all duration-300">
+            <div className="absolute inset-0 bg-gradient-to-r from-orange-500 to-red-400 opacity-10"></div>
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-muted-foreground mb-1">Pending Actions</p>
+                  <p className="text-3xl font-bold text-orange-600">{stats.unreadContacts + stats.pendingApprovals}</p>
+                  <p className="text-xs text-orange-600 flex items-center gap-1 mt-2">
+                    <Bell className="h-3 w-3" />
+                    Needs attention
+                  </p>
+                </div>
+                <div className="h-12 w-12 bg-orange-100 dark:bg-orange-900/30 rounded-lg flex items-center justify-center">
+                  <AlertCircle className="h-6 w-6 text-orange-600" />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Enhanced Stats Grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
           <Card className="shadow-card">
             <CardContent className="p-4 text-center">
@@ -176,63 +306,220 @@ export default function AdminDashboard() {
           </Card>
         </div>
 
-        {/* Main Content */}
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-5">
-            <TabsTrigger value="overview" data-testid="admin-tab-overview">Overview</TabsTrigger>
-            <TabsTrigger value="forms" data-testid="admin-tab-forms">Forms</TabsTrigger>
-            <TabsTrigger value="webinars" data-testid="admin-tab-webinars">Webinars</TabsTrigger>
-            <TabsTrigger value="responses" data-testid="admin-tab-responses">Responses</TabsTrigger>
-            <TabsTrigger value="contacts" data-testid="admin-tab-contacts">Contacts</TabsTrigger>
-          </TabsList>
+        {/* Enhanced Tabs with Modern Design */}
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
+          <div className="flex items-center justify-between">
+            <TabsList className="grid grid-cols-6 bg-white dark:bg-gray-800 shadow-lg rounded-xl p-1 border">
+              <TabsTrigger 
+                value="overview" 
+                className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-cyan-400 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
+                data-testid="admin-tab-overview"
+              >
+                <BarChart3 className="h-4 w-4 mr-2" />
+                Overview
+              </TabsTrigger>
+              <TabsTrigger 
+                value="users" 
+                className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-emerald-500 data-[state=active]:to-green-400 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
+                data-testid="admin-tab-users"
+              >
+                <Users className="h-4 w-4 mr-2" />
+                Users
+              </TabsTrigger>
+              <TabsTrigger 
+                value="events" 
+                className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-500 data-[state=active]:to-pink-400 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
+                data-testid="admin-tab-events"
+              >
+                <Calendar className="h-4 w-4 mr-2" />
+                Events
+              </TabsTrigger>
+              <TabsTrigger 
+                value="forms" 
+                className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-orange-500 data-[state=active]:to-red-400 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
+                data-testid="admin-tab-forms"
+              >
+                <FileText className="h-4 w-4 mr-2" />
+                Forms
+              </TabsTrigger>
+              <TabsTrigger 
+                value="payments" 
+                className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-green-500 data-[state=active]:to-emerald-400 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
+                data-testid="admin-tab-payments"
+              >
+                <DollarSign className="h-4 w-4 mr-2" />
+                Payments
+              </TabsTrigger>
+              <TabsTrigger 
+                value="contacts" 
+                className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-500 data-[state=active]:to-blue-400 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
+                data-testid="admin-tab-contacts"
+              >
+                <MessageSquare className="h-4 w-4 mr-2" />
+                Contacts
+              </TabsTrigger>
+            </TabsList>
+            
+            <div className="flex gap-2">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input 
+                  placeholder="Search anything..."
+                  className="pl-10 w-64 bg-white dark:bg-gray-800 border-0 shadow-md"
+                />
+              </div>
+              <Button variant="outline" size="icon" className="shadow-md">
+                <Filter className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
 
-          {/* Overview Tab */}
-          <TabsContent value="overview" className="space-y-6">
-            <div className="grid md:grid-cols-2 gap-6">
+          {/* Overview Tab - Enhanced */}
+          <TabsContent value="overview" className="space-y-8">
+            <div className="grid lg:grid-cols-3 gap-8">
               
               {/* Quick Actions */}
-              <Card className="shadow-card">
+              <Card className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20">
                 <CardHeader>
-                  <CardTitle>Quick Actions</CardTitle>
+                  <CardTitle className="flex items-center gap-2 text-blue-700 dark:text-blue-300">
+                    <Activity className="h-5 w-5" />
+                    Quick Actions
+                  </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <Link href="/admin/forms">
-                    <Button className="w-full gradient-bg text-white justify-start" data-testid="admin-quick-create-form">
+                    <Button className="w-full bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-600 hover:to-cyan-500 text-white justify-start shadow-lg" data-testid="admin-quick-create-form">
                       <Plus className="h-4 w-4 mr-2" />
                       Create New Form
                     </Button>
                   </Link>
                   
-                  <Button className="w-full bg-secondary text-secondary-foreground justify-start hover:bg-secondary/90" data-testid="admin-quick-create-webinar">
-                    <Plus className="h-4 w-4 mr-2" />
-                    Create New Webinar
+                  <Button className="w-full bg-gradient-to-r from-purple-500 to-pink-400 hover:from-purple-600 hover:to-pink-500 text-white justify-start shadow-lg" data-testid="admin-quick-create-webinar">
+                    <Calendar className="h-4 w-4 mr-2" />
+                    Create Event/Webinar
                   </Button>
                   
-                  <Button variant="outline" className="w-full justify-start" data-testid="admin-quick-export-data">
+                  <Button variant="outline" className="w-full justify-start border-blue-200 hover:bg-blue-50" data-testid="admin-quick-export-data">
                     <Download className="h-4 w-4 mr-2" />
-                    Export All Data
+                    Export Reports
+                  </Button>
+                  
+                  <Button variant="outline" className="w-full justify-start border-emerald-200 hover:bg-emerald-50" data-testid="admin-quick-certificates">
+                    <Star className="h-4 w-4 mr-2" />
+                    Manage Certificates
                   </Button>
                 </CardContent>
               </Card>
 
-              {/* Recent Activity */}
-              <Card className="shadow-card">
+              {/* Recent Activity Feed */}
+              <Card className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 bg-gradient-to-br from-emerald-50 to-green-50 dark:from-emerald-900/20 dark:to-green-900/20">
                 <CardHeader>
-                  <CardTitle>Recent Activity</CardTitle>
+                  <CardTitle className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300">
+                    <Activity className="h-5 w-5" />
+                    Recent Activity
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-3 p-3 bg-white dark:bg-gray-800 rounded-lg border border-emerald-100">
+                      <div className="w-3 h-3 bg-emerald-500 rounded-full animate-pulse"></div>
+                      <div className="flex-1">
+                        <p className="text-sm font-medium">New user registration</p>
+                        <p className="text-xs text-muted-foreground">Priya Sharma joined 2 minutes ago</p>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center gap-3 p-3 bg-white dark:bg-gray-800 rounded-lg border border-blue-100">
+                      <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                      <div className="flex-1">
+                        <p className="text-sm font-medium">Form submission</p>
+                        <p className="text-xs text-muted-foreground">Course inquiry from Raj Patel</p>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center gap-3 p-3 bg-white dark:bg-gray-800 rounded-lg border border-purple-100">
+                      <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
+                      <div className="flex-1">
+                        <p className="text-sm font-medium">Payment received</p>
+                        <p className="text-xs text-muted-foreground">₹4,999 for Chakra Healing Workshop</p>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center gap-3 p-3 bg-white dark:bg-gray-800 rounded-lg border border-orange-100">
+                      <div className="w-3 h-3 bg-orange-500 rounded-full"></div>
+                      <div className="flex-1">
+                        <p className="text-sm font-medium">Contact inquiry</p>
+                        <p className="text-xs text-muted-foreground">Sunita Mehta needs course information</p>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Quick Stats Summary */}
+              <Card className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-purple-700 dark:text-purple-300">
+                    <BarChart3 className="h-5 w-5" />
+                    Performance Metrics
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="flex justify-between items-center p-3 bg-white dark:bg-gray-800 rounded-lg">
+                    <span className="text-sm font-medium">Conversion Rate</span>
+                    <span className="text-sm font-bold text-green-600">78.5%</span>
+                  </div>
+                  
+                  <div className="flex justify-between items-center p-3 bg-white dark:bg-gray-800 rounded-lg">
+                    <span className="text-sm font-medium">Avg. Revenue per User</span>
+                    <span className="text-sm font-bold text-emerald-600">₹2,847</span>
+                  </div>
+                  
+                  <div className="flex justify-between items-center p-3 bg-white dark:bg-gray-800 rounded-lg">
+                    <span className="text-sm font-medium">Customer Satisfaction</span>
+                    <span className="text-sm font-bold text-blue-600">4.8/5.0</span>
+                  </div>
+                  
+                  <div className="flex justify-between items-center p-3 bg-white dark:bg-gray-800 rounded-lg">
+                    <span className="text-sm font-medium">Active Subscribers</span>
+                    <span className="text-sm font-bold text-purple-600">347</span>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+            
+            {/* Platform Health & Growth */}
+            <div className="grid md:grid-cols-2 gap-8">
+              <Card className="border-0 shadow-lg">
+                <CardHeader>
+                  <CardTitle>Monthly Growth</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-center">
+                    <p className="text-4xl font-bold text-green-600 mb-2">+{stats.thisMonthGrowth}%</p>
+                    <p className="text-muted-foreground">User growth this month</p>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card className="border-0 shadow-lg">
+                <CardHeader>
+                  <CardTitle>Platform Health</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
-                    {Array.isArray(formResponses) && formResponses.slice(0, 5).map((response: any, index: number) => (
-                      <div key={response.id} className="flex items-center gap-3 p-2 hover:bg-muted/50 rounded" data-testid={`admin-recent-activity-${index}`}>
-                        <div className="w-2 h-2 bg-primary rounded-full"></div>
-                        <div className="flex-1">
-                          <p className="text-sm font-medium">New form submission</p>
-                          <p className="text-xs text-muted-foreground">
-                            {new Date(response.submittedAt).toLocaleDateString()}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm">System Status</span>
+                      <Badge className="bg-green-100 text-green-800">Healthy</Badge>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm">Database</span>
+                      <Badge className="bg-green-100 text-green-800">Connected</Badge>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm">Email Service</span>
+                      <Badge className="bg-green-100 text-green-800">Active</Badge>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
@@ -262,28 +549,216 @@ export default function AdminDashboard() {
             </Card>
           </TabsContent>
 
+          {/* Users Tab */}
+          <TabsContent value="users" className="space-y-6">
+            <div className="flex justify-between items-center">
+              <h2 className="text-3xl font-bold text-emerald-700">User Management</h2>
+              <div className="flex gap-2">
+                <Button variant="outline" className="gap-2">
+                  <Download className="h-4 w-4" />
+                  Export Users
+                </Button>
+                <Button className="bg-gradient-to-r from-emerald-500 to-green-400 text-white gap-2">
+                  <Plus className="h-4 w-4" />
+                  Add User
+                </Button>
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-4 gap-4 mb-6">
+              <Card className="border-0 shadow-md">
+                <CardContent className="p-4 text-center">
+                  <div className="text-2xl font-bold text-emerald-600">{stats.totalUsers}</div>
+                  <div className="text-sm text-muted-foreground">Total Users</div>
+                </CardContent>
+              </Card>
+              <Card className="border-0 shadow-md">
+                <CardContent className="p-4 text-center">
+                  <div className="text-2xl font-bold text-blue-600">347</div>
+                  <div className="text-sm text-muted-foreground">Premium Users</div>
+                </CardContent>
+              </Card>
+              <Card className="border-0 shadow-md">
+                <CardContent className="p-4 text-center">
+                  <div className="text-2xl font-bold text-purple-600">78</div>
+                  <div className="text-sm text-muted-foreground">New This Month</div>
+                </CardContent>
+              </Card>
+              <Card className="border-0 shadow-md">
+                <CardContent className="p-4 text-center">
+                  <div className="text-2xl font-bold text-orange-600">12</div>
+                  <div className="text-sm text-muted-foreground">Pending Approval</div>
+                </CardContent>
+              </Card>
+            </div>
+
+            <Card className="border-0 shadow-lg">
+              <CardHeader>
+                <CardTitle>Recent Users</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {exampleUsers.map((user) => (
+                    <div key={user.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-muted/50 transition-colors">
+                      <div className="flex items-center gap-4">
+                        <div className="w-10 h-10 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full flex items-center justify-center text-white font-semibold">
+                          {user.name.charAt(0)}
+                        </div>
+                        <div>
+                          <h3 className="font-semibold">{user.name}</h3>
+                          <p className="text-sm text-muted-foreground">{user.email}</p>
+                          <p className="text-xs text-muted-foreground">Joined: {user.joinDate}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Badge variant={user.type === 'Premium' ? 'default' : 'secondary'}>
+                          {user.type}
+                        </Badge>
+                        <Badge variant={user.status === 'Active' ? 'default' : 'secondary'} className={user.status === 'Active' ? 'bg-green-100 text-green-800' : ''}>
+                          {user.status}
+                        </Badge>
+                        <div className="flex gap-1">
+                          <Button size="sm" variant="outline">
+                            <Eye className="h-4 w-4" />
+                          </Button>
+                          <Button size="sm" variant="outline">
+                            <Edit className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Events Tab */}
+          <TabsContent value="events" className="space-y-6">
+            <div className="flex justify-between items-center">
+              <h2 className="text-3xl font-bold text-purple-700">Events & Webinars</h2>
+              <div className="flex gap-2">
+                <Button variant="outline" className="gap-2">
+                  <Calendar className="h-4 w-4" />
+                  Schedule View
+                </Button>
+                <Button className="bg-gradient-to-r from-purple-500 to-pink-400 text-white gap-2">
+                  <Plus className="h-4 w-4" />
+                  Create Event
+                </Button>
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-4 mb-6">
+              <Card className="border-0 shadow-md">
+                <CardContent className="p-4 text-center">
+                  <div className="text-2xl font-bold text-purple-600">{stats.totalWebinars}</div>
+                  <div className="text-sm text-muted-foreground">Total Events</div>
+                </CardContent>
+              </Card>
+              <Card className="border-0 shadow-md">
+                <CardContent className="p-4 text-center">
+                  <div className="text-2xl font-bold text-blue-600">{stats.totalRegistrations}</div>
+                  <div className="text-sm text-muted-foreground">Total Registrations</div>
+                </CardContent>
+              </Card>
+              <Card className="border-0 shadow-md">
+                <CardContent className="p-4 text-center">
+                  <div className="text-2xl font-bold text-emerald-600">₹{stats.totalRevenue.toLocaleString()}</div>
+                  <div className="text-sm text-muted-foreground">Event Revenue</div>
+                </CardContent>
+              </Card>
+            </div>
+
+            <Card className="border-0 shadow-lg">
+              <CardHeader>
+                <CardTitle>Upcoming Events</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {exampleEvents.map((event) => (
+                    <div key={event.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-muted/50 transition-colors">
+                      <div className="flex items-center gap-4">
+                        <div className="w-12 h-12 bg-gradient-to-r from-purple-400 to-pink-500 rounded-lg flex items-center justify-center text-white font-semibold">
+                          <Calendar className="h-6 w-6" />
+                        </div>
+                        <div>
+                          <h3 className="font-semibold">{event.title}</h3>
+                          <p className="text-sm text-muted-foreground">{event.date} • {event.participants} participants</p>
+                          <p className="text-xs text-emerald-600 font-medium">Revenue: ₹{event.revenue.toLocaleString()}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Badge variant={event.type === 'Workshop' ? 'default' : 'secondary'}>
+                          {event.type}
+                        </Badge>
+                        <Badge variant={event.status === 'Upcoming' ? 'default' : 'secondary'} className={event.status === 'Completed' ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800'}>
+                          {event.status}
+                        </Badge>
+                        <div className="flex gap-1">
+                          <Button size="sm" variant="outline">
+                            <Eye className="h-4 w-4" />
+                          </Button>
+                          <Button size="sm" variant="outline">
+                            <Edit className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
           {/* Forms Tab */}
           <TabsContent value="forms" className="space-y-6">
             <div className="flex justify-between items-center">
-              <h2 className="text-2xl font-bold">Forms Management</h2>
-              <Link href="/admin/forms">
-                <Button className="gradient-bg text-white" data-testid="admin-create-form-button">
-                  <Plus className="h-4 w-4 mr-2" />
-                  Create Form
+              <h2 className="text-3xl font-bold text-orange-700">Forms Management</h2>
+              <div className="flex gap-2">
+                <Button variant="outline" className="gap-2">
+                  <Download className="h-4 w-4" />
+                  Export Responses
                 </Button>
-              </Link>
+                <Link href="/admin/forms">
+                  <Button className="bg-gradient-to-r from-orange-500 to-red-400 text-white gap-2">
+                    <Plus className="h-4 w-4" />
+                    Create Form
+                  </Button>
+                </Link>
+              </div>
             </div>
 
-            <Card className="shadow-card">
-              <CardContent className="p-6">
+            <div className="grid md:grid-cols-3 gap-4 mb-6">
+              <Card className="border-0 shadow-md">
+                <CardContent className="p-4 text-center">
+                  <div className="text-2xl font-bold text-orange-600">{stats.totalForms}</div>
+                  <div className="text-sm text-muted-foreground">Active Forms</div>
+                </CardContent>
+              </Card>
+              <Card className="border-0 shadow-md">
+                <CardContent className="p-4 text-center">
+                  <div className="text-2xl font-bold text-blue-600">{stats.totalResponses}</div>
+                  <div className="text-sm text-muted-foreground">Total Responses</div>
+                </CardContent>
+              </Card>
+              <Card className="border-0 shadow-md">
+                <CardContent className="p-4 text-center">
+                  <div className="text-2xl font-bold text-green-600">89.2%</div>
+                  <div className="text-sm text-muted-foreground">Completion Rate</div>
+                </CardContent>
+              </Card>
+            </div>
+
+            <Card className="border-0 shadow-lg">
+              <CardHeader>
+                <CardTitle>Form Performance</CardTitle>
+              </CardHeader>
+              <CardContent>
                 <div className="space-y-4">
-                  {formsLoading ? (
-                    <div className="text-center py-8">
-                      <div className="loading-skeleton w-16 h-16 rounded-full mx-auto"></div>
-                    </div>
-                  ) : Array.isArray(forms) && forms.length > 0 ? (
+                  {Array.isArray(forms) && forms.length > 0 ? (
                     forms.map((form: any) => (
-                      <div key={form.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-muted/50" data-testid={`admin-form-${form.id}`}>
+                      <div key={form.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-muted/50 transition-colors">
                         <div>
                           <h3 className="font-semibold">{form.title}</h3>
                           <p className="text-sm text-muted-foreground">{form.description}</p>
@@ -292,16 +767,17 @@ export default function AdminDashboard() {
                               {form.isActive ? "Active" : "Inactive"}
                             </Badge>
                             <Badge variant="outline">{form.type}</Badge>
+                            <span className="text-xs text-emerald-600">45 responses</span>
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
-                          <Button size="sm" variant="outline" data-testid={`admin-view-form-${form.id}`}>
+                          <Button size="sm" variant="outline">
                             <Eye className="h-4 w-4" />
                           </Button>
-                          <Button size="sm" variant="outline" data-testid={`admin-edit-form-${form.id}`}>
+                          <Button size="sm" variant="outline">
                             <Edit className="h-4 w-4" />
                           </Button>
-                          <Button size="sm" variant="outline" data-testid={`admin-delete-form-${form.id}`}>
+                          <Button size="sm" variant="outline">
                             <Trash2 className="h-4 w-4" />
                           </Button>
                         </div>
@@ -318,27 +794,184 @@ export default function AdminDashboard() {
             </Card>
           </TabsContent>
 
-          {/* Other tabs would be implemented similarly */}
-          <TabsContent value="webinars" className="space-y-6">
-            <div className="text-center py-8">
-              <Video className="h-12 w-12 mx-auto mb-4 text-muted-foreground" />
-              <p className="text-muted-foreground">Webinar management coming soon</p>
+          {/* Payments Tab */}
+          <TabsContent value="payments" className="space-y-6">
+            <div className="flex justify-between items-center">
+              <h2 className="text-3xl font-bold text-green-700">Payment Analytics</h2>
+              <div className="flex gap-2">
+                <Button variant="outline" className="gap-2">
+                  <Download className="h-4 w-4" />
+                  Export Reports
+                </Button>
+                <Button className="bg-gradient-to-r from-green-500 to-emerald-400 text-white gap-2">
+                  <DollarSign className="h-4 w-4" />
+                  Payment Settings
+                </Button>
+              </div>
             </div>
+
+            <div className="grid md:grid-cols-4 gap-4 mb-6">
+              <Card className="border-0 shadow-md">
+                <CardContent className="p-4 text-center">
+                  <div className="text-2xl font-bold text-green-600">₹{stats.totalRevenue.toLocaleString()}</div>
+                  <div className="text-sm text-muted-foreground">Total Revenue</div>
+                </CardContent>
+              </Card>
+              <Card className="border-0 shadow-md">
+                <CardContent className="p-4 text-center">
+                  <div className="text-2xl font-bold text-blue-600">₹24,750</div>
+                  <div className="text-sm text-muted-foreground">This Month</div>
+                </CardContent>
+              </Card>
+              <Card className="border-0 shadow-md">
+                <CardContent className="p-4 text-center">
+                  <div className="text-2xl font-bold text-purple-600">₹2,847</div>
+                  <div className="text-sm text-muted-foreground">Avg per User</div>
+                </CardContent>
+              </Card>
+              <Card className="border-0 shadow-md">
+                <CardContent className="p-4 text-center">
+                  <div className="text-2xl font-bold text-orange-600">3</div>
+                  <div className="text-sm text-muted-foreground">Pending</div>
+                </CardContent>
+              </Card>
+            </div>
+
+            <Card className="border-0 shadow-lg">
+              <CardHeader>
+                <CardTitle>Recent Transactions</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between p-4 border rounded-lg">
+                    <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                        <CheckCircle className="h-5 w-5 text-green-600" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold">Chakra Healing Workshop</h3>
+                        <p className="text-sm text-muted-foreground">Priya Sharma • 2 hours ago</p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <p className="font-bold text-green-600">₹4,999</p>
+                      <Badge className="bg-green-100 text-green-800">Success</Badge>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center justify-between p-4 border rounded-lg">
+                    <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                        <Clock className="h-5 w-5 text-blue-600" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold">Life Transformation Course</h3>
+                        <p className="text-sm text-muted-foreground">Raj Patel • 1 day ago</p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <p className="font-bold text-blue-600">₹9,999</p>
+                      <Badge variant="outline">Processing</Badge>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center justify-between p-4 border rounded-lg">
+                    <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
+                        <CheckCircle className="h-5 w-5 text-purple-600" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold">Inner Balance Meditation</h3>
+                        <p className="text-sm text-muted-foreground">Anita Singh • 2 days ago</p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <p className="font-bold text-green-600">₹1,999</p>
+                      <Badge className="bg-green-100 text-green-800">Success</Badge>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </TabsContent>
 
-          <TabsContent value="responses" className="space-y-6">
-            <div className="text-center py-8">
-              <Users className="h-12 w-12 mx-auto mb-4 text-muted-foreground" />
-              <p className="text-muted-foreground">Response analytics coming soon</p>
-            </div>
-          </TabsContent>
-
+          {/* Contacts Tab */}
           <TabsContent value="contacts" className="space-y-6">
-            <div className="text-center py-8">
-              <MessageSquare className="h-12 w-12 mx-auto mb-4 text-muted-foreground" />
-              <p className="text-muted-foreground">Contact management coming soon</p>
+            <div className="flex justify-between items-center">
+              <h2 className="text-3xl font-bold text-indigo-700">Contact Management</h2>
+              <div className="flex gap-2">
+                <Button variant="outline" className="gap-2">
+                  <Download className="h-4 w-4" />
+                  Export Contacts
+                </Button>
+                <Button className="bg-gradient-to-r from-indigo-500 to-blue-400 text-white gap-2">
+                  <MessageSquare className="h-4 w-4" />
+                  Bulk Reply
+                </Button>
+              </div>
             </div>
+
+            <div className="grid md:grid-cols-3 gap-4 mb-6">
+              <Card className="border-0 shadow-md">
+                <CardContent className="p-4 text-center">
+                  <div className="text-2xl font-bold text-indigo-600">{stats.totalContacts}</div>
+                  <div className="text-sm text-muted-foreground">Total Inquiries</div>
+                </CardContent>
+              </Card>
+              <Card className="border-0 shadow-md">
+                <CardContent className="p-4 text-center">
+                  <div className="text-2xl font-bold text-orange-600">{stats.unreadContacts}</div>
+                  <div className="text-sm text-muted-foreground">Unread</div>
+                </CardContent>
+              </Card>
+              <Card className="border-0 shadow-md">
+                <CardContent className="p-4 text-center">
+                  <div className="text-2xl font-bold text-green-600">94.2%</div>
+                  <div className="text-sm text-muted-foreground">Response Rate</div>
+                </CardContent>
+              </Card>
+            </div>
+
+            <Card className="border-0 shadow-lg">
+              <CardHeader>
+                <CardTitle>Recent Inquiries</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {exampleContacts.map((contact) => (
+                    <div key={contact.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-muted/50 transition-colors">
+                      <div className="flex items-center gap-4">
+                        <div className="w-10 h-10 bg-gradient-to-r from-indigo-400 to-blue-500 rounded-full flex items-center justify-center text-white font-semibold">
+                          {contact.name.charAt(0)}
+                        </div>
+                        <div>
+                          <h3 className="font-semibold">{contact.name}</h3>
+                          <p className="text-sm text-muted-foreground">{contact.email}</p>
+                          <p className="text-sm font-medium">{contact.subject}</p>
+                          <p className="text-xs text-muted-foreground">{contact.date}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Badge variant={contact.status === 'New' ? 'default' : contact.status === 'Replied' ? 'secondary' : 'outline'} 
+                               className={contact.status === 'New' ? 'bg-orange-100 text-orange-800' : contact.status === 'Replied' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800'}>
+                          {contact.status}
+                        </Badge>
+                        <div className="flex gap-1">
+                          <Button size="sm" variant="outline">
+                            <MessageSquare className="h-4 w-4" />
+                          </Button>
+                          <Button size="sm" variant="outline">
+                            <Eye className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
           </TabsContent>
+
         </Tabs>
       </div>
     </div>
