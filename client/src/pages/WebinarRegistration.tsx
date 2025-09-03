@@ -107,7 +107,7 @@ export default function WebinarRegistration() {
                     Online - Zoom
                   </Badge>
                   <div className="flex items-center gap-1">
-                    <Star className="h-4 w-4 text-yellow-500 fill-current" />
+                    <Star className="h-4 w-4 text-pink-500 fill-current" />
                     <span className="text-sm font-medium">4.9/5 Rating</span>
                   </div>
                 </div>
@@ -201,7 +201,7 @@ export default function WebinarRegistration() {
               </p>
               <div className="flex items-center justify-center gap-1 mb-2">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="h-4 w-4 text-yellow-500 fill-current" />
+                  <Star key={i} className="h-4 w-4 text-pink-500 fill-current" />
                 ))}
               </div>
               <p className="font-semibold">- Priya S., Mumbai</p>

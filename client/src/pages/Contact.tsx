@@ -54,10 +54,10 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 py-3">
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-4">
         
         {/* Hero Section */}
-        <section className="text-center mb-6">
+        <section className="text-center mb-4">
           <h1 className="text-4xl font-bold mb-3 gradient-text" data-testid="contact-hero-title">
             Get in Touch
           </h1>
@@ -67,15 +67,15 @@ export default function Contact() {
         </section>
 
         {/* Main Content */}
-        <div className="grid lg:grid-cols-2 gap-6 mb-6">
+        <div className="grid lg:grid-cols-2 gap-4 mb-4">
           
           {/* Contact Information */}
-          <div className="space-y-6">
+          <div className="space-y-4">
             <Card className="shadow-card">
               <CardHeader>
                 <CardTitle className="gradient-text">Contact Information</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-6">
+              <CardContent className="space-y-4">
                 <div className="flex items-center gap-4" data-testid="contact-phone">
                   <div className="w-12 h-12 gradient-bg rounded-xl flex items-center justify-center">
                     <Phone className="h-6 w-6 text-white" />
@@ -174,9 +174,9 @@ export default function Contact() {
             </Card>
 
             <Card className="shadow-card bg-gradient-to-r from-primary/5 to-secondary/5">
-              <CardContent className="p-8 text-center">
+              <CardContent className="p-6 text-center">
                 <h3 className="text-xl font-bold mb-4 gradient-text">Immediate Support Needed?</h3>
-                <p className="text-muted-foreground mb-6">
+                <p className="text-muted-foreground mb-4">
                   For urgent matters or immediate guidance, reach out via WhatsApp for the fastest response.
                 </p>
                 <a href="https://wa.me/14705018240">
@@ -196,8 +196,8 @@ export default function Contact() {
                 Send a Message
               </CardTitle>
             </CardHeader>
-            <CardContent className="p-8">
-              <form onSubmit={handleSubmit} className="space-y-6">
+            <CardContent className="p-6">
+              <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="name" className="form-label">
                     Full Name *

@@ -127,7 +127,7 @@ export default function Home() {
             {/* Quick Actions */}
             <Card className="shadow-card">
               <CardHeader>
-                <CardTitle>Quick Actions</CardTitle>
+                <CardTitle className="gradient-text">Quick Actions</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="grid md:grid-cols-2 gap-4">
@@ -177,7 +177,7 @@ export default function Home() {
             {/* Upcoming Webinars */}
             <Card className="shadow-card">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
+                <CardTitle className="flex items-center gap-2 gradient-text">
                   <Calendar className="h-5 w-5" />
                   Upcoming Webinars
                 </CardTitle>
@@ -271,7 +271,7 @@ export default function Home() {
             {/* Recent Activity */}
             <Card className="shadow-card">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
+                <CardTitle className="flex items-center gap-2 gradient-text">
                   <CheckCircle className="h-5 w-5" />
                   Recent Activity
                 </CardTitle>
@@ -312,7 +312,7 @@ export default function Home() {
             {/* Available Forms */}
             <Card className="shadow-card">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
+                <CardTitle className="flex items-center gap-2 gradient-text">
                   <BookOpen className="h-5 w-5" />
                   Available Forms
                 </CardTitle>

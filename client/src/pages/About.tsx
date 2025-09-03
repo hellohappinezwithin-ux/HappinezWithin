@@ -38,10 +38,10 @@ export default function About() {
         </section>
 
         {/* Main Content */}
-        <div className="grid lg:grid-cols-2 gap-6 items-start mb-6">
-          <div className="space-y-3">
+        <div className="grid lg:grid-cols-2 gap-4 items-start mb-4">
+          <div className="space-y-2">
             <Card className="shadow-card">
-              <CardContent className="p-8">
+              <CardContent className="p-6">
                 <h2 className="text-2xl font-bold mb-4 gradient-text">Compassionate Guide and Healer</h2>
                 <p className="text-muted-foreground leading-relaxed mb-4">
                   Tushar Mehta is a Life & Relationship Coach and the founder of Happinez Within, a heart-centered platform 
@@ -57,7 +57,7 @@ export default function About() {
             </Card>
             
             <Card className="shadow-card">
-              <CardContent className="p-8">
+              <CardContent className="p-6">
                 <h2 className="text-2xl font-bold mb-4 gradient-text">Unique Integrated Methodology</h2>
                 <p className="text-muted-foreground leading-relaxed mb-4">
                   At the core of Tushar's work is a unique, integrated methodology that unites six transformative sciences—Aura 
@@ -81,7 +81,7 @@ export default function About() {
             </Card>
           </div>
           
-          <div className="space-y-3">
+          <div className="space-y-2">
             <div className="text-center">
               <img 
                 src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2001_00_13%20PM_1753947298609-CgsfP7ak.png" 
@@ -89,7 +89,7 @@ export default function About() {
                 className="w-full max-w-md mx-auto rounded-xl shadow-lg"
                 data-testid="about-profile-image"
               />
-              <div className="mt-4">
+              <div className="mt-2">
                 <h3 className="text-xl font-bold">Tushar Mehta</h3>
                 <p className="text-muted-foreground">Life Coach | Healer | Author</p>
                 <p className="text-sm text-muted-foreground">Founder of Happinez Within</p>
@@ -97,7 +97,7 @@ export default function About() {
             </div>
             
             <Card className="shadow-card">
-              <CardContent className="p-8">
+              <CardContent className="p-6">
                 <blockquote className="text-center mb-6">
                   <p className="text-xl italic text-primary font-medium">"Understanding heals and love sustains."</p>
                 </blockquote>
@@ -116,9 +116,9 @@ export default function About() {
             
             {/* Core Principles Card */}
             <Card className="shadow-card">
-              <CardContent className="p-8">
+              <CardContent className="p-6">
                 <h2 className="text-2xl font-bold mb-4 gradient-text">Core Principles</h2>
-                <div className="space-y-3">
+                <div className="space-y-2">
                   <div className="flex items-center gap-3">
                     <Sparkles className="h-5 w-5 text-primary" />
                     <span className="text-muted-foreground">Every individual has the power to transform their life</span>
@@ -278,7 +278,7 @@ export default function About() {
           <h2 className="text-2xl font-bold text-center mb-4 gradient-text">Inspirational Books</h2>
           <div className="grid md:grid-cols-2 gap-8">
             <Card className="shadow-card">
-              <CardContent className="p-8">
+              <CardContent className="p-6">
                 <div className="flex items-center gap-4 mb-6">
                   <img 
                     src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2011_05_43%20AM_1753940507199-CWi7jr0s.png"
@@ -306,7 +306,7 @@ export default function About() {
             </Card>
 
             <Card className="shadow-card">
-              <CardContent className="p-8">
+              <CardContent className="p-6">
                 <div className="flex items-center gap-4 mb-6">
                   <img 
                     src={_61AfwCaSXfL__SY466_}
@@ -464,7 +464,7 @@ export default function About() {
           <h2 className="text-2xl font-bold text-center mb-4 gradient-text">Who Benefits from Tushar's Guidance?</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <Card className="shadow-card text-center hover:shadow-lg transition-shadow">
-              <CardContent className="p-8">
+              <CardContent className="p-6">
                 <div className="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6">
                   <UserCheck className="h-8 w-8 text-white" />
                 </div>
@@ -476,7 +476,7 @@ export default function About() {
             </Card>
 
             <Card className="shadow-card text-center hover:shadow-lg transition-shadow">
-              <CardContent className="p-8">
+              <CardContent className="p-6">
                 <div className="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6">
                   <Home className="h-8 w-8 text-white" />
                 </div>
@@ -488,7 +488,7 @@ export default function About() {
             </Card>
 
             <Card className="shadow-card text-center hover:shadow-lg transition-shadow">
-              <CardContent className="p-8">
+              <CardContent className="p-6">
                 <div className="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6">
                   <Heart className="h-8 w-8 text-white" />
                 </div>
@@ -500,7 +500,7 @@ export default function About() {
             </Card>
 
             <Card className="shadow-card text-center hover:shadow-lg transition-shadow">
-              <CardContent className="p-8">
+              <CardContent className="p-6">
                 <div className="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6">
                   <Sparkles className="h-8 w-8 text-white" />
                 </div>

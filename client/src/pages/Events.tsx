@@ -102,7 +102,7 @@ export default function Events() {
                     {/* Overlay badges */}
                     <div className="absolute top-3 left-3 flex gap-2">
                       {webinar.isFeatured && (
-                        <Badge className="bg-yellow-500 text-white shadow-lg">⭐ Featured</Badge>
+                        <Badge className="bg-pink-500 text-white shadow-lg">⭐ Featured</Badge>
                       )}
                       <Badge className="bg-primary text-primary-foreground shadow-lg">
                         {webinar.isOnline ? 'Online' : 'In-Person'}
@@ -177,7 +177,7 @@ export default function Events() {
                       {[...Array(5)].map((_, i) => (
                         <Star 
                           key={i} 
-                          className={`h-4 w-4 ${i < Math.floor(activity.rating) ? 'text-yellow-500 fill-current' : 'text-gray-300'}`} 
+                          className={`h-4 w-4 ${i < Math.floor(activity.rating) ? 'text-pink-500 fill-current' : 'text-gray-300'}`} 
                         />
                       ))}
                       <span className="text-sm font-medium ml-1">{activity.rating}</span>
