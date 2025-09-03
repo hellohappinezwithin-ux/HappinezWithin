@@ -14,6 +14,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Users, Video, FileText, DollarSign, Plus, Calendar, Download, Eye, Edit, MessageSquare, ChevronLeft, ChevronRight, Filter } from "lucide-react";
 import { formApi, webinarApi, contactApi } from "@/lib/api";
 import { apiRequest, queryClient } from "@/lib/queryClient";
+import { ObjectUploader } from "@/components/ObjectUploader";
 
 export default function AdminDashboard() {
   const { isAuthenticated, isLoading, user } = useAuth();
@@ -48,7 +49,8 @@ export default function AdminDashboard() {
     price: '',
     maxAttendees: 50,
     duration: 120,
-    zoomLink: ''
+    zoomLink: '',
+    eventImage: ''
   });
 
   // Data queries
@@ -236,7 +238,7 @@ export default function AdminDashboard() {
       
       toast({ title: "Event created successfully" });
       setShowCreateEventDialog(false);
-      setNewEvent({ title: '', description: '', date: '', time: '', price: '', maxAttendees: 50, duration: 120, zoomLink: '' });
+      setNewEvent({ title: '', description: '', date: '', time: '', price: '', maxAttendees: 50, duration: 120, zoomLink: '', eventImage: '' });
       queryClient.invalidateQueries({ queryKey: ["/api/webinars"] });
     } catch (error: any) {
       toast({ 
@@ -996,6 +998,20 @@ export default function AdminDashboard() {
                   value={newEvent.zoomLink}
                   onChange={(e) => setNewEvent(prev => ({ ...prev, zoomLink: e.target.value }))}
                 />
+              </div>
+              
+              {/* Event Image Upload */}
+              <div className="col-span-2">
+                <label className="block text-sm font-medium mb-2">Event Image</label>
+                <ObjectUploader
+                  onUploadComplete={(imageUrl) => setNewEvent(prev => ({ ...prev, eventImage: imageUrl }))}
+                  acceptedFileTypes={["image/jpeg", "image/png", "image/webp"]}
+                  maxFileSizeMB={5}
+                  className="w-full"
+                />
+                {newEvent.eventImage && (
+                  <p className="text-sm text-green-600 mt-1">✓ Event image uploaded successfully</p>
+                )}
               </div>
             </div>
             
