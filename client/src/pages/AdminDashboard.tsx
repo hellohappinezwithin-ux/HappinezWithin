@@ -71,25 +71,25 @@ export default function AdminDashboard() {
   });
 
   const [newService, setNewService] = useState({
-    icon: '',
+    iconName: '',
     title: '',
     category: '',
     description: '',
     features: [] as string[],
     price: '₹2999',
     duration: '60 minutes',
-    order: 0
+    sortOrder: 0
   });
 
   const [editService, setEditService] = useState({
-    icon: '',
+    iconName: '',
     title: '',
     category: '',
     description: '',
     features: [] as string[],
     price: '₹2999',
     duration: '60 minutes',
-    order: 0
+    sortOrder: 0
   });
 
   // Data queries
@@ -368,14 +368,14 @@ export default function AdminDashboard() {
       });
       
       setNewService({
-        icon: '',
+        iconName: '',
         title: '',
         category: '',
         description: '',
         features: [],
         price: '₹2999',
         duration: '60 minutes',
-        order: 0
+        sortOrder: 0
       });
       
       setShowCreateServiceDialog(false);
@@ -1444,8 +1444,8 @@ export default function AdminDashboard() {
                   type="text"
                   className="w-full p-2 border rounded"
                   placeholder="heart, brain, star, etc."
-                  value={newService.icon}
-                  onChange={(e) => setNewService(prev => ({ ...prev, icon: e.target.value }))}
+                  value={newService.iconName}
+                  onChange={(e) => setNewService(prev => ({ ...prev, iconName: e.target.value }))}
                 />
               </div>
               
@@ -1528,8 +1528,8 @@ export default function AdminDashboard() {
                   type="number"
                   className="w-full p-2 border rounded"
                   placeholder="0"
-                  value={newService.order}
-                  onChange={(e) => setNewService(prev => ({ ...prev, order: parseInt(e.target.value) || 0 }))}
+                  value={newService.sortOrder}
+                  onChange={(e) => setNewService(prev => ({ ...prev, sortOrder: parseInt(e.target.value) || 0 }))}
                 />
               </div>
             </div>
@@ -1565,8 +1565,8 @@ export default function AdminDashboard() {
                   type="text"
                   className="w-full p-2 border rounded"
                   placeholder="heart, brain, star, etc."
-                  value={editService.icon}
-                  onChange={(e) => setEditService(prev => ({ ...prev, icon: e.target.value }))}
+                  value={editService.iconName}
+                  onChange={(e) => setEditService(prev => ({ ...prev, iconName: e.target.value }))}
                 />
               </div>
               
@@ -1649,8 +1649,8 @@ export default function AdminDashboard() {
                   type="number"
                   className="w-full p-2 border rounded"
                   placeholder="0"
-                  value={editService.order}
-                  onChange={(e) => setEditService(prev => ({ ...prev, order: parseInt(e.target.value) || 0 }))}
+                  value={editService.sortOrder}
+                  onChange={(e) => setEditService(prev => ({ ...prev, sortOrder: parseInt(e.target.value) || 0 }))}
                 />
               </div>
             </div>
