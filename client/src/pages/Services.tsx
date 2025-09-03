@@ -173,7 +173,7 @@ export default function Services() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 py-3">
       {/* Animated background elements */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-20 left-10 w-72 h-72 bg-blue-200/20 dark:bg-blue-400/10 rounded-full blur-3xl animate-float-slow"></div>
@@ -181,19 +181,19 @@ export default function Services() {
         <div className="absolute bottom-40 left-1/3 w-80 h-80 bg-slate-200/20 dark:bg-slate-400/10 rounded-full blur-3xl animate-float"></div>
       </div>
 
-      <div className="relative z-10 py-20">
-        <div className="container mx-auto px-6">
+      <div className="relative z-10 py-6">
+        <div className="container mx-auto px-4">
           
           {/* Hero Section */}
-          <section className="text-center mb-20">
-            <h1 className="text-6xl md:text-7xl font-bold mb-8 gradient-text font-railway" data-testid="services-hero-title">
+          <section className="text-center mb-8">
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 gradient-text font-railway" data-testid="services-hero-title">
               Our Services
             </h1>
-            <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 mb-12 max-w-4xl mx-auto leading-relaxed">
+            <p className="text-lg md:text-xl text-slate-600 dark:text-slate-300 mb-6 max-w-4xl mx-auto leading-relaxed">
               Comprehensive programs designed to transform your life through personalized coaching, 
               healing sessions, and spiritual guidance
             </p>
-            <div className="flex flex-wrap justify-center gap-4 mb-12">
+            <div className="flex flex-wrap justify-center gap-3 mb-6">
               {["All", "Coaching", "Healing", "Analysis", "Workshops", "Corporate"].map((category) => (
                 <Button
                   key={category}
@@ -211,8 +211,8 @@ export default function Services() {
           </section>
 
           {/* Services Grid */}
-          <section className="mb-24">
-            <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
+          <section className="mb-12">
+            <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
               {services.map((service, index) => (
                 <Card 
                   key={index} 
@@ -264,7 +264,7 @@ export default function Services() {
           </section>
 
           {/* Who Can Benefit Section */}
-          <section className="mb-24">
+          <section className="mb-12">
             <div className="text-center mb-16">
               <h2 className="text-5xl md:text-6xl font-bold mb-6 gradient-text font-railway" data-testid="benefits-title">
                 Who Can Benefit?
@@ -314,7 +314,7 @@ export default function Services() {
           </section>
 
           {/* Approach & Philosophy */}
-          <section className="mb-24">
+          <section className="mb-12">
             <Card className="glass-card border-white/20 backdrop-blur-xl">
               <CardContent className="p-12">
                 <div className="text-center mb-16">

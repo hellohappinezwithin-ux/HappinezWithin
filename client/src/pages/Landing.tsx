@@ -146,23 +146,23 @@ export default function Landing() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
       {/* Glassmorphism Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div className="relative z-10 max-w-6xl mx-auto px-8 lg:px-12">
-          <div className="grid lg:grid-cols-12 gap-12 items-center">
+      <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden py-8">
+        <div className="relative z-10 max-w-6xl mx-auto px-4 lg:px-6">
+          <div className="grid lg:grid-cols-12 gap-6 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7">
-              <div className="glass-card rounded-3xl p-8 lg:p-12">
-                <div className="space-y-8">
+              <div className="glass-card rounded-3xl p-4 lg:p-6">
+                <div className="space-y-4">
                   <div>
-                    <h2 className="text-sm text-slate-600 font-medium mb-4 tracking-[0.3em] uppercase opacity-80">Welcome to</h2>
-                    <h1 className="heading-primary text-5xl lg:text-6xl leading-none mb-6">
+                    <h2 className="text-sm text-slate-600 font-medium mb-2 tracking-[0.3em] uppercase opacity-80">Welcome to</h2>
+                    <h1 className="heading-primary text-4xl lg:text-5xl leading-none mb-3">
                       <span className="text-gradient-modern">Happinez</span>
                       <br />
                       <span className="text-slate-800">Within</span>
                     </h1>
                   </div>
                   
-                  <div className="space-y-6">
+                  <div className="space-y-3">
                     <p className="heading-secondary text-lg text-slate-700">
                       Life Coach | Healer | Author | Motivational Speaker
                     </p>
@@ -177,19 +177,19 @@ export default function Landing() {
             
             {/* Right Content - Glassmorphism Profile */}
             <div className="lg:col-span-5 flex justify-center">
-              <div className="glass-card rounded-3xl p-8 glass-hover">
+              <div className="glass-card rounded-3xl p-4 glass-hover">
                 <div className="text-center">
-                  <div className="relative mb-6 group">
+                  <div className="relative mb-3 group">
                     <div className="absolute -inset-2 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-2xl opacity-20 group-hover:opacity-30 transition-opacity duration-500 blur-sm"></div>
                     <img 
                       src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2001_00_13%20PM_1753947298609-CgsfP7ak.png" 
                       alt="Tushar Mehta - Life Coach and Healer" 
-                      className="relative w-56 h-56 mx-auto rounded-2xl object-cover floating"
+                      className="relative w-40 h-40 mx-auto rounded-2xl object-cover floating"
                       data-testid="hero-profile-image"
                     />
                   </div>
                   
-                  <div className="space-y-3">
+                  <div className="space-y-2">
                     <h3 className="heading-primary text-2xl text-slate-800">Tushar Mehta</h3>
                     <p className="text-body text-slate-600">Life Coach • Healer • Author</p>
                   </div>
@@ -201,9 +201,9 @@ export default function Landing() {
       </section>
 
       {/* Glassmorphism Services Section */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-8 lg:px-12">
-          <div className="glass-card rounded-3xl p-12 mb-16">
+      <section className="py-6">
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
+          <div className="glass-card rounded-3xl p-6 mb-8">
             <div className="text-center">
               <h2 className="heading-primary text-4xl lg:text-5xl mb-6 text-gradient-modern">
                 {t('services.title')}
@@ -214,7 +214,7 @@ export default function Landing() {
             </div>
           </div>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {services.map((service, index) => {
               const Icon = service.icon;
               return (
@@ -249,9 +249,9 @@ export default function Landing() {
       </section>
 
       {/* Glassmorphism Beneficiaries Section */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-8 lg:px-12">
-          <div className="glass-card rounded-3xl p-12 mb-16">
+      <section className="py-6">
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
+          <div className="glass-card rounded-3xl p-6 mb-8">
             <div className="text-center">
               <h2 className="heading-primary text-4xl lg:text-5xl mb-6 text-gradient-modern">
                 {t('beneficiaries.title')}
@@ -295,9 +295,9 @@ export default function Landing() {
       </section>
 
       {/* Glassmorphism Testimonials Section */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-8 lg:px-12">
-          <div className="glass-card rounded-3xl p-12 mb-16">
+      <section className="py-6">
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
+          <div className="glass-card rounded-3xl p-6 mb-8">
             <div className="text-center">
               <h2 className="heading-primary text-4xl lg:text-5xl mb-6 text-gradient-modern">
                 {t('testimonials.title')}
@@ -337,9 +337,9 @@ export default function Landing() {
       </section>
 
       {/* Glassmorphism Events Section */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-8 lg:px-12">
-          <div className="glass-card rounded-3xl p-12 mb-16">
+      <section className="py-6">
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
+          <div className="glass-card rounded-3xl p-6 mb-8">
             <div className="text-center">
               <h2 className="heading-primary text-4xl lg:text-5xl mb-6 text-gradient-modern">
                 {t('events.title')}
@@ -412,7 +412,7 @@ export default function Landing() {
       </section>
 
       {/* Glassmorphism CTA Section */}
-      <section className="py-20">
+      <section className="py-6">
         <div className="max-w-6xl mx-auto px-8 lg:px-12">
           <div className="glass-card rounded-3xl p-16 text-center glass-hover">
             <h2 className="heading-primary text-4xl lg:text-5xl mb-8 text-gradient-modern">

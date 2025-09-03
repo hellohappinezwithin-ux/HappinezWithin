@@ -48,11 +48,11 @@ export default function Events() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 py-12">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 py-3">
       <div className="container mx-auto px-4">
         
         {/* Hero Section */}
-        <section className="text-center mb-16">
+        <section className="text-center mb-6">
           <h1 className="text-5xl font-bold mb-6 gradient-text" data-testid="events-hero-title">
             Events & Activities
           </h1>
