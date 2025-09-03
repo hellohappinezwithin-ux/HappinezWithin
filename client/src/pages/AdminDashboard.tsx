@@ -1214,123 +1214,124 @@ export default function AdminDashboard() {
 
         {/* Create Webinar Dialog */}
         <Dialog open={showCreateWebinarDialog} onOpenChange={setShowCreateWebinarDialog}>
-          <DialogContent className="max-w-2xl">
-            <DialogHeader>
-              <DialogTitle>Create New Event/Webinar</DialogTitle>
-              <DialogDescription>
-                Create a new workshop, webinar, or course event for your participants.
-              </DialogDescription>
-            </DialogHeader>
-            <div className="grid gap-4 py-4">
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="title" className="text-right">
-                  Title
-                </Label>
-                <Input
-                  id="title"
-                  placeholder="Enter webinar title"
-                  className="col-span-3"
-                  value={newWebinar.title}
-                  onChange={(e) => setNewWebinar(prev => ({ ...prev, title: e.target.value }))}
-                />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="description" className="text-right">
-                  Description
-                </Label>
-                <Textarea
-                  id="description"
-                  placeholder="Enter webinar description"
-                  className="col-span-3"
-                  value={newWebinar.description}
-                  onChange={(e) => setNewWebinar(prev => ({ ...prev, description: e.target.value }))}
-                />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="date" className="text-right">
-                  Date
-                </Label>
-                <Input
-                  id="date"
-                  type="date"
-                  className="col-span-3"
-                  value={newWebinar.date}
-                  onChange={(e) => setNewWebinar(prev => ({ ...prev, date: e.target.value }))}
-                />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="time" className="text-right">
-                  Time
-                </Label>
-                <Input
-                  id="time"
-                  type="time"
-                  className="col-span-3"
-                  value={newWebinar.time}
-                  onChange={(e) => setNewWebinar(prev => ({ ...prev, time: e.target.value }))}
-                />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="duration" className="text-right">
-                  Duration (minutes)
-                </Label>
-                <Input
-                  id="duration"
-                  type="number"
-                  placeholder="120"
-                  className="col-span-3"
-                  value={newWebinar.duration}
-                  onChange={(e) => setNewWebinar(prev => ({ ...prev, duration: parseInt(e.target.value) || 120 }))}
-                />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="price" className="text-right">
-                  Price
-                </Label>
-                <Input
-                  id="price"
-                  placeholder="₹999"
-                  className="col-span-3"
-                  value={newWebinar.price}
-                  onChange={(e) => setNewWebinar(prev => ({ ...prev, price: e.target.value }))}
-                />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="maxAttendees" className="text-right">
-                  Max Attendees
-                </Label>
-                <Input
-                  id="maxAttendees"
-                  type="number"
-                  placeholder="50"
-                  className="col-span-3"
-                  value={newWebinar.maxAttendees}
-                  onChange={(e) => setNewWebinar(prev => ({ ...prev, maxAttendees: parseInt(e.target.value) || 50 }))}
-                />
-              </div>
-              <div className="grid grid-cols-4 items-center gap-4">
-                <Label htmlFor="zoomLink" className="text-right">
-                  Zoom Link
-                </Label>
-                <Input
-                  id="zoomLink"
-                  placeholder="https://zoom.us/j/..."
-                  className="col-span-3"
-                  value={newWebinar.zoomLink}
-                  onChange={(e) => setNewWebinar(prev => ({ ...prev, zoomLink: e.target.value }))}
-                />
-              </div>
-            </div>
-            <div className="flex justify-end gap-2">
-              <Button variant="outline" onClick={() => setShowCreateWebinarDialog(false)}>
-                Cancel
-              </Button>
-              <Button onClick={handleCreateWebinar} className="bg-gradient-to-r from-purple-500 to-pink-400 text-white">
-                Create Event
-              </Button>
-            </div>
-          </DialogContent>
-        </Dialog>
+      <DialogContent className="max-w-2xl">
+        <DialogHeader>
+          <DialogTitle>Create New Event/Webinar</DialogTitle>
+          <DialogDescription>
+            Create a new workshop, webinar, or course event for your participants.
+          </DialogDescription>
+        </DialogHeader>
+        <div className="grid gap-4 py-4">
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="title" className="text-right">
+              Title
+            </Label>
+            <Input
+              id="title"
+              placeholder="Enter webinar title"
+              className="col-span-3"
+              value={newWebinar.title}
+              onChange={(e) => setNewWebinar(prev => ({ ...prev, title: e.target.value }))}
+            />
+          </div>
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="description" className="text-right">
+              Description
+            </Label>
+            <Textarea
+              id="description"
+              placeholder="Enter webinar description"
+              className="col-span-3"
+              value={newWebinar.description}
+              onChange={(e) => setNewWebinar(prev => ({ ...prev, description: e.target.value }))}
+            />
+          </div>
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="date" className="text-right">
+              Date
+            </Label>
+            <Input
+              id="date"
+              type="date"
+              className="col-span-3"
+              value={newWebinar.date}
+              onChange={(e) => setNewWebinar(prev => ({ ...prev, date: e.target.value }))}
+            />
+          </div>
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="time" className="text-right">
+              Time
+            </Label>
+            <Input
+              id="time"
+              type="time"
+              className="col-span-3"
+              value={newWebinar.time}
+              onChange={(e) => setNewWebinar(prev => ({ ...prev, time: e.target.value }))}
+            />
+          </div>
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="duration" className="text-right">
+              Duration (minutes)
+            </Label>
+            <Input
+              id="duration"
+              type="number"
+              placeholder="120"
+              className="col-span-3"
+              value={newWebinar.duration}
+              onChange={(e) => setNewWebinar(prev => ({ ...prev, duration: parseInt(e.target.value) || 120 }))}
+            />
+          </div>
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="price" className="text-right">
+              Price
+            </Label>
+            <Input
+              id="price"
+              placeholder="₹999"
+              className="col-span-3"
+              value={newWebinar.price}
+              onChange={(e) => setNewWebinar(prev => ({ ...prev, price: e.target.value }))}
+            />
+          </div>
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="maxAttendees" className="text-right">
+              Max Attendees
+            </Label>
+            <Input
+              id="maxAttendees"
+              type="number"
+              placeholder="50"
+              className="col-span-3"
+              value={newWebinar.maxAttendees}
+              onChange={(e) => setNewWebinar(prev => ({ ...prev, maxAttendees: parseInt(e.target.value) || 50 }))}
+            />
+          </div>
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="zoomLink" className="text-right">
+              Zoom Link
+            </Label>
+            <Input
+              id="zoomLink"
+              placeholder="https://zoom.us/j/..."
+              className="col-span-3"
+              value={newWebinar.zoomLink}
+              onChange={(e) => setNewWebinar(prev => ({ ...prev, zoomLink: e.target.value }))}
+            />
+          </div>
+        </div>
+        <div className="flex justify-end gap-2">
+          <Button variant="outline" onClick={() => setShowCreateWebinarDialog(false)}>
+            Cancel
+          </Button>
+          <Button onClick={handleCreateWebinar} className="bg-gradient-to-r from-purple-500 to-pink-400 text-white">
+            Create Event
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+
       </div>
     </div>
   );
