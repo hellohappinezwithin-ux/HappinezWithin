@@ -6,25 +6,32 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(210, 40%, 98%);
-  --foreground: hsl(215, 25%, 27%);
+  --background: hsl(310, 40%, 98%);
+  --foreground: hsl(245, 25%, 27%);
   --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(215, 25%, 27%);
-  --primary: hsl(220, 90%, 56%);
+  --card-foreground: hsl(245, 25%, 27%);
+  --primary: hsl(270, 70%, 60%);
   --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(195, 85%, 41%);
+  --secondary: hsl(280, 65%, 55%);
   --secondary-foreground: hsl(0, 0%, 100%);
-  --muted: hsl(210, 25%, 95%);
-  --muted-foreground: hsl(215, 15%, 47%);
-  --accent: hsl(210, 35%, 92%);
-  --accent-foreground: hsl(220, 90%, 56%);
-  --border: hsl(210, 30%, 90%);
-  --input: hsl(210, 25%, 95%);
-  --ring: hsl(220, 90%, 56%);
+  --muted: hsl(310, 25%, 95%);
+  --muted-foreground: hsl(245, 15%, 47%);
+  --accent: hsl(310, 35%, 92%);
+  --accent-foreground: hsl(270, 70%, 60%);
+  --border: hsl(310, 30%, 90%);
+  --input: hsl(310, 25%, 95%);
+  --ring: hsl(270, 70%, 60%);
   --radius: 16px;
   --font-sans: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Gujarati', system-ui, sans-serif;
   --font-serif: 'Playfair Display', 'Noto Sans Devanagari', 'Noto Sans Gujarati', serif;
   --font-mono: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Gujarati', system-ui, sans-serif;
+  
+  /* New Happinez Within Brand Colors */
+  --gradient-rainbow: linear-gradient(135deg, #ff6b6b 0%, #ffa726 20%, #ffeb3b 40%, #66bb6a 60%, #42a5f5 80%, #ab47bc 100%);
+  --gradient-cta: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+  --gradient-purple: linear-gradient(135deg, #8b5cf6 0%, #a855f7 50%, #c084fc 100%);
+  --gradient-bg-light: linear-gradient(135deg, #f8f0ff 0%, #ede8ff 50%, #f3e8ff 100%);
+  --color-footer-dark: hsl(220, 25%, 12%);
 }
 
 .dark {
@@ -50,7 +57,7 @@
 }
 
 body {
-  background: linear-gradient(135deg, #f8faff 0%, #e6f3ff 100%);
+  background: linear-gradient(135deg, #f8f0ff 0%, #ede8ff 50%, #f3e8ff 100%);
   color: var(--foreground);
   font-family: var(--font-sans);
   min-height: 100vh;
