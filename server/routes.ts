@@ -167,9 +167,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create new webinar/event
   app.post('/api/admin/webinars', isAuthenticated, async (req: any, res) => {
     try {
+      // Convert date and time strings to proper Date object
+      let eventDate = new Date();
+      if (req.body.date && req.body.time) {
+        eventDate = new Date(`${req.body.date}T${req.body.time}`);
+      } else if (req.body.date) {
+        eventDate = new Date(req.body.date);
+      }
+
       const webinarData = {
         ...req.body,
         id: nanoid(),
+        date: eventDate,
+        duration: parseInt(req.body.duration) || 120,
+        maxAttendees: parseInt(req.body.maxAttendees) || 50,
         createdBy: req.user.claims.sub,
         createdAt: new Date(),
         updatedAt: new Date()
