@@ -82,9 +82,9 @@ export default function Events() {
             
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {webinars.map((webinar: Webinar) => (
-                <div key={webinar.id} className="event-card" data-testid={`event-${webinar.id}`}>
+                <Card key={webinar.id} className="shadow-card overflow-hidden card-hover" data-testid={`event-${webinar.id}`}>
                   {/* Event Image Section */}
-                  <div className="relative h-56 bg-gradient-to-br from-purple-50 to-blue-50">
+                  <div className="relative h-48 bg-gradient-to-br from-primary/10 to-secondary/10">
                     {webinar.imagePath ? (
                       <img 
                         src={`/api/serve${webinar.imagePath}`} 
@@ -92,9 +92,9 @@ export default function Events() {
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="flex items-center justify-center h-full bg-gradient-to-br from-purple-100 to-blue-100">
-                        <div className="text-center text-gray-400">
-                          <Calendar className="h-16 w-16 mx-auto mb-2" />
+                      <div className="flex items-center justify-center h-full bg-gradient-to-br from-primary/20 to-secondary/20">
+                        <div className="text-center text-muted-foreground">
+                          <Calendar className="h-12 w-12 mx-auto mb-2 opacity-50" />
                           <p className="text-sm">Event Image</p>
                         </div>
                       </div>
@@ -115,7 +115,7 @@ export default function Events() {
                     </div>
                   </div>
                   
-                  <div className="p-6">
+                  <CardContent className="p-6">
                     <h3 className="text-xl font-bold mb-3 line-clamp-2">{webinar.title}</h3>
                     <p className="text-muted-foreground mb-4 text-sm leading-relaxed line-clamp-3">{webinar.description}</p>
                     
@@ -152,8 +152,8 @@ export default function Events() {
                     <Button className="w-full gradient-bg text-white shadow-lg hover:shadow-xl transition-all">
                       {webinar.ctaButtonText || 'Register Now'}
                     </Button>
-                  </div>
-                </div>
+                  </CardContent>
+                </Card>
               ))}
             </div>
           </section>

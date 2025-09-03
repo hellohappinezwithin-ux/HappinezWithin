@@ -6,35 +6,34 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(0, 0%, 99%);
+  --background: hsl(310, 15%, 98%);
   --foreground: hsl(222, 25%, 27%);
   --card: hsl(0, 0%, 100%);
   --card-foreground: hsl(222, 25%, 27%);
-  --primary: hsl(220, 70%, 50%);
+  --primary: hsl(262, 80%, 60%);
   --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(200, 70%, 50%);
+  --secondary: hsl(280, 65%, 55%);
   --secondary-foreground: hsl(0, 0%, 100%);
-  --muted: hsl(210, 25%, 95%);
+  --muted: hsl(310, 25%, 95%);
   --muted-foreground: hsl(222, 15%, 47%);
-  --accent: hsl(210, 35%, 92%);
-  --accent-foreground: hsl(220, 70%, 50%);
-  --border: hsl(214, 30%, 90%);
-  --input: hsl(214, 25%, 95%);
-  --ring: hsl(220, 70%, 50%);
+  --accent: hsl(310, 35%, 92%);
+  --accent-foreground: hsl(262, 80%, 60%);
+  --border: hsl(310, 30%, 88%);
+  --input: hsl(310, 25%, 95%);
+  --ring: hsl(262, 80%, 60%);
   --radius: 16px;
   --font-sans: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Gujarati', system-ui, sans-serif;
   --font-serif: 'Playfair Display', 'Noto Sans Devanagari', 'Noto Sans Gujarati', serif;
   --font-mono: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Gujarati', system-ui, sans-serif;
   
-  /* Happinez Within Rainbow Brand Colors */
-  --gradient-rainbow: linear-gradient(90deg, #ff4757 0%, #ff6348 16%, #ffa502 32%, #2ed573 48%, #3742fa 64%, #a55eea 80%, #fd79a8 100%);
+  /* Happinez Within Brand Colors - matching reference site */
   --gradient-logo: linear-gradient(90deg, #ff4757 0%, #ff6348 16%, #ffa502 32%, #2ed573 48%, #3742fa 64%, #a55eea 80%, #fd79a8 100%);
-  --gradient-cta: linear-gradient(135deg, #8b5cf6 0%, #f97316 100%);
-  --gradient-button: linear-gradient(135deg, #a855f7 0%, #f59e0b 100%);
-  --gradient-soft: linear-gradient(135deg, #fefefe 0%, #f8fafc 50%, #f1f5f9 100%);
-  --gradient-hero: linear-gradient(135deg, rgba(255, 71, 87, 0.02) 0%, rgba(42, 181, 115, 0.02) 50%, rgba(55, 66, 250, 0.02) 100%);
-  --gradient-card: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(248, 250, 252, 0.8) 100%);
-  --gradient-section: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%);
+  --gradient-cta: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+  --gradient-cta-orange: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+  --gradient-bg: linear-gradient(135deg, #f8f0ff 0%, #ede8ff 50%, #f3e8ff 100%);
+  --gradient-hero: linear-gradient(135deg, #f8f0ff 0%, #ede8ff 100%);
+  --gradient-card: linear-gradient(135deg, #ffffff 0%, #faf8ff 100%);
+  --gradient-purple: linear-gradient(135deg, #a855f7 0%, #8b5cf6 100%);
   --color-footer-dark: hsl(222, 25%, 12%);
 }
 
@@ -61,13 +60,13 @@
 }
 
 body {
-  background: linear-gradient(135deg, #fefefe 0%, #f8fafc 50%, #f1f5f9 100%);
+  background: linear-gradient(135deg, #f8f0ff 0%, #ede8ff 50%, #f3e8ff 100%);
   color: var(--foreground);
   font-family: var(--font-sans);
   min-height: 100vh;
 }
 
-/* Hero section with subtle rainbow gradient */
+/* Hero section with light purple gradient */
 .gradient-hero {
   background: var(--gradient-hero);
   position: relative;
@@ -81,7 +80,7 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  background: var(--gradient-hero);
+  background: transparent;
   z-index: 1;
 }
 
@@ -150,20 +149,19 @@ body {
 }
 
 .shadow-card {
-  box-shadow: 0 4px 20px rgba(148, 163, 184, 0.08), 0 1px 3px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 25px -3px rgba(139, 115, 85, 0.15), 0 4px 6px -2px rgba(166, 139, 91, 0.08);
 }
 
 .shadow-soft {
-  box-shadow: 0 10px 40px rgba(148, 163, 184, 0.12), 0 4px 8px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 20px 40px -5px rgba(139, 115, 85, 0.12), 0 10px 15px -5px rgba(166, 139, 91, 0.08);
 }
 
 .shadow-gradient {
-  box-shadow: 0 8px 32px rgba(168, 85, 247, 0.1), 0 4px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 15px 35px -5px rgba(139, 115, 85, 0.15), 0 8px 15px -5px rgba(166, 139, 91, 0.1);
 }
 
 .shadow-warm {
-  box-shadow: 0 6px 24px rgba(251, 146, 60, 0.1), 0 2px 6px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 8px 20px -3px rgba(139, 115, 85, 0.12), 0 4px 8px -2px rgba(166, 139, 91, 0.06);
 }
 
 .card-hover {
@@ -329,94 +327,6 @@ body {
   animation: pulse 4s ease-in-out infinite;
 }
 
-/* Modern Card Styles */
-.modern-card {
-  background: var(--gradient-card);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 24px;
-  padding: 32px;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.modern-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-}
-
-.modern-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 16px 48px rgba(148, 163, 184, 0.15);
-}
-
-.benefit-card {
-  background: white;
-  border-radius: 20px;
-  padding: 28px;
-  text-align: center;
-  transition: all 0.3s ease;
-  border: 1px solid rgba(148, 163, 184, 0.1);
-  box-shadow: 0 2px 16px rgba(148, 163, 184, 0.08);
-}
-
-.benefit-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 32px rgba(148, 163, 184, 0.15);
-}
-
-.benefit-icon {
-  width: 64px;
-  height: 64px;
-  border-radius: 16px;
-  margin: 0 auto 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 28px;
-  background: var(--gradient-button);
-  color: white;
-  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.2);
-}
-
-.testimonial-card {
-  background: white;
-  border-radius: 20px;
-  padding: 32px;
-  border: 1px solid rgba(148, 163, 184, 0.1);
-  box-shadow: 0 2px 16px rgba(148, 163, 184, 0.08);
-  transition: all 0.3s ease;
-}
-
-.testimonial-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 32px rgba(148, 163, 184, 0.15);
-}
-
-.event-card {
-  background: white;
-  border-radius: 24px;
-  overflow: hidden;
-  border: 1px solid rgba(148, 163, 184, 0.1);
-  box-shadow: 0 4px 20px rgba(148, 163, 184, 0.08);
-  transition: all 0.3s ease;
-}
-
-.event-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 40px rgba(148, 163, 184, 0.15);
-}
-
-.section-bg {
-  background: var(--gradient-section);
-}
-
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
@@ -529,53 +439,101 @@ body {
   animation: float 9s ease-in-out infinite;
 }
 
-/* Light gradient buttons */
-.btn-gradient {
-  background: var(--gradient-button);
+/* Gradient buttons matching reference site */
+.gradient-bg {
+  background: var(--gradient-cta);
   color: white;
   border: none;
-  border-radius: 50px;
-  padding: 12px 32px;
-  font-weight: 600;
-  font-size: 14px;
-  letter-spacing: 0.5px;
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.2);
 }
 
-.btn-gradient::before {
-  content: '';
+.gradient-bg:hover {
+  background: linear-gradient(135deg, #9333ea 0%, #6b21a8 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px -5px rgba(168, 85, 247, 0.4);
+}
+
+.btn-cta-orange {
+  background: var(--gradient-cta-orange);
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-cta-orange:hover {
+  background: linear-gradient(135deg, #ea580c 0%, #dc2626 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px -5px rgba(255, 107, 53, 0.4);
+}
+
+/* Card gradients */
+.card-gradient {
+  background: var(--gradient-card);
+  border: 1px solid hsl(310, 30%, 92%);
+}
+
+/* Floating circles like reference site */
+.floating-circles {
   position: absolute;
-  top: 0;
-  left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-  transition: left 0.5s;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
 }
 
-.btn-gradient:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(168, 85, 247, 0.4);
-  background: linear-gradient(135deg, #9333ea 0%, #ea580c 100%);
+.floating-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(139, 92, 246, 0.08) 100%);
+  animation: float-gentle 8s ease-in-out infinite;
 }
 
-.btn-gradient:hover::before {
-  left: 100%;
+.floating-circle:nth-child(1) {
+  width: 120px;
+  height: 120px;
+  top: 10%;
+  left: 10%;
+  animation-delay: 0s;
 }
 
-.btn-primary-gradient {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  transition: all 0.3s ease;
+.floating-circle:nth-child(2) {
+  width: 80px;
+  height: 80px;
+  top: 60%;
+  right: 15%;
+  animation-delay: 2s;
 }
 
-.btn-primary-gradient:hover {
-  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px -3px rgba(102, 126, 234, 0.4);
+.floating-circle:nth-child(3) {
+  width: 60px;
+  height: 60px;
+  top: 30%;
+  right: 30%;
+  animation-delay: 4s;
+}
+
+.floating-circle:nth-child(4) {
+  width: 100px;
+  height: 100px;
+  bottom: 20%;
+  left: 20%;
+  animation-delay: 6s;
+}
+
+@keyframes float-gentle {
+  0%, 100% { 
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.6;
+  }
+  50% { 
+    transform: translateY(-20px) translateX(10px);
+    opacity: 0.8;
+  }
 }
 
 /* Dialog backdrop fix - FORCE VISIBILITY */
