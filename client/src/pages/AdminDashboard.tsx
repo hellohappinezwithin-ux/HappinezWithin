@@ -76,20 +76,7 @@ export default function AdminDashboard() {
 
   const { data: contacts = [], isLoading: contactsLoading } = useQuery({
     queryKey: ["/api/contact"],
-    queryFn: () => contactApi.getAll(),
-    onError: (error) => {
-      if (isUnauthorizedError(error as Error)) {
-        toast({
-          title: "Unauthorized",
-          description: "You are logged out. Logging in again...",
-          variant: "destructive",
-        });
-        setTimeout(() => {
-          window.location.href = "/api/login";
-        }, 500);
-        return;
-      }
-    }
+    queryFn: () => contactApi.getAll()
   });
 
   if (isLoading) {
