@@ -70,6 +70,14 @@ export default function Navbar() {
             
             {isAuthenticated ? (
               <div className="flex items-center gap-4">
+                <Button 
+                  asChild 
+                  className="bg-gradient-to-r from-rose-500 to-pink-500 text-white px-6 py-2 rounded-2xl text-sm hover:from-rose-600 hover:to-pink-600 shadow-sm"
+                  data-testid="nav-register-webinar"
+                >
+                  <Link href="/events">Register for Webinar</Link>
+                </Button>
+                
                 {user?.isAdmin && (
                   <Link href="/admin">
                     <Button variant="outline" size="sm" data-testid="nav-admin">
