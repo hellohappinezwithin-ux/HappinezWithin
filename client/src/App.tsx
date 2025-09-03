@@ -20,6 +20,8 @@ import RegistrationSuccess from "@/pages/RegistrationSuccess";
 import UserDashboard from "@/pages/UserDashboard";
 import AdminDashboard from "@/pages/AdminDashboard";
 import FormBuilder from "@/pages/FormBuilder";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
+import RefundPolicy from "@/pages/RefundPolicy";
 import NotFound from "@/pages/not-found";
 import "./i18n";
 
@@ -53,6 +55,8 @@ function Router() {
               <Route path="/register" component={UnifiedRegistration} />
               <Route path="/payment" component={PaymentPage} />
               <Route path="/registration-success" component={RegistrationSuccess} />
+              <Route path="/privacy-policy" component={PrivacyPolicy} />
+              <Route path="/refund-policy" component={RefundPolicy} />
             </>
           ) : (
             <>
@@ -67,6 +71,8 @@ function Router() {
               <Route path="/register" component={UnifiedRegistration} />
               <Route path="/payment" component={PaymentPage} />
               <Route path="/registration-success" component={RegistrationSuccess} />
+              <Route path="/privacy-policy" component={PrivacyPolicy} />
+              <Route path="/refund-policy" component={RefundPolicy} />
               <Route path="/dashboard" component={UserDashboard} />
               {user?.isAdmin && (
                 <>

@@ -126,6 +126,15 @@ export default function Footer() {
         </div>
         
         <div className="border-t border-border mt-12 pt-8 text-center text-muted-foreground">
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-4">
+            <Link href="/privacy-policy" className="hover:text-primary transition-colors" data-testid="footer-privacy">
+              Privacy Policy
+            </Link>
+            <span className="hidden sm:inline">|</span>
+            <Link href="/refund-policy" className="hover:text-primary transition-colors" data-testid="footer-refund">
+              Refund Policy
+            </Link>
+          </div>
           <p>&copy; 2025 Happinez Within. All rights reserved. | Designed with ❤️ for transformation and healing.</p>
         </div>
       </div>
