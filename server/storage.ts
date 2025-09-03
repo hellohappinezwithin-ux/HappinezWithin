@@ -48,7 +48,7 @@ export interface IStorage {
   getWebinar(id: string): Promise<Webinar | undefined>;
   getAllWebinars(): Promise<Webinar[]>;
   updateWebinar(id: string, updates: Partial<InsertWebinar>): Promise<Webinar>;
-  deleteWebinar(id: string): Promise<void>;
+  deleteWebinar(id: string): Promise<boolean>;
   
   // Webinar registration operations
   registerForWebinar(registration: InsertWebinarRegistration): Promise<WebinarRegistration>;
@@ -631,8 +631,8 @@ export class MemStorage implements IStorage {
     return updatedWebinar;
   }
 
-  async deleteWebinar(id: string): Promise<void> {
-    this.webinars.delete(id);
+  async deleteWebinar(id: string): Promise<boolean> {
+    return this.webinars.delete(id);
   }
 
   // Webinar registration operations
@@ -984,8 +984,9 @@ class DatabaseStorage implements IStorage {
     return webinar;
   }
 
-  async deleteWebinar(id: string): Promise<void> {
-    await db.delete(webinars).where(eq(webinars.id, id));
+  async deleteWebinar(id: string): Promise<boolean> {
+    const result = await db.delete(webinars).where(eq(webinars.id, id));
+    return result.rowCount > 0;
   }
 
   // Webinar registration operations

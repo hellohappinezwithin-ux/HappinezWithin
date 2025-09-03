@@ -230,7 +230,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(webinar);
     } catch (error) {
       console.error("Error updating webinar:", error);
-      res.status(400).json({ message: "Failed to update webinar", error: error.message });
+      res.status(400).json({ message: "Failed to update webinar", error: error instanceof Error ? error.message : String(error) });
+    }
+  });
+
+  // Delete webinar (admin only)
+  app.delete('/api/admin/webinars/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      
+      if (!user?.isAdmin) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+
+      const { id } = req.params;
+      
+      const deleted = await storage.deleteWebinar(id);
+      if (!deleted) {
+        return res.status(404).json({ message: "Webinar not found" });
+      }
+      
+      res.json({ message: "Webinar deleted successfully" });
+    } catch (error) {
+      console.error("Error deleting webinar:", error);
+      res.status(400).json({ message: "Failed to delete webinar", error: error.message });
     }
   });
 

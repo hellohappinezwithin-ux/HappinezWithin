@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { Users, Video, FileText, DollarSign, Plus, Calendar, Download, Eye, Edit, MessageSquare, ChevronLeft, ChevronRight, Filter } from "lucide-react";
+import { Users, Video, FileText, DollarSign, Plus, Calendar, Download, Eye, Edit, MessageSquare, ChevronLeft, ChevronRight, Filter, Trash } from "lucide-react";
 import { formApi, webinarApi, contactApi } from "@/lib/api";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { ObjectUploader } from "@/components/ObjectUploader";
@@ -308,6 +308,30 @@ export default function AdminDashboard() {
     }
   };
 
+  const handleDeleteEvent = async (eventId: string, eventTitle: string) => {
+    if (!confirm(`Are you sure you want to delete "${eventTitle}"? This action cannot be undone.`)) {
+      return;
+    }
+    
+    try {
+      await apiRequest(`/api/admin/webinars/${eventId}`, {
+        method: "DELETE"
+      });
+      
+      toast({ title: "Event deleted successfully" });
+      queryClient.invalidateQueries({ queryKey: ["/api/webinars"] });
+      
+      // Also refresh the cache immediately
+      await queryClient.refetchQueries({ queryKey: ["/api/webinars"] });
+    } catch (error: any) {
+      toast({ 
+        title: "Error deleting event", 
+        description: error.message,
+        variant: "destructive" 
+      });
+    }
+  };
+
   const handleBulkReply = async () => {
     try {
       const unrespondedContacts = Array.isArray(contacts) ? contacts.filter((contact: any) => !contact.responded) : [];
@@ -499,13 +523,23 @@ export default function AdminDashboard() {
                         <span className="text-green-600 font-medium">
                           {webinar.price || 'Free'}
                         </span>
-                        <Button 
-                          variant="outline" 
-                          size="sm"
-                          onClick={() => handleEditEvent(webinar)}
-                        >
-                          <Edit className="h-4 w-4" />
-                        </Button>
+                        <div className="flex gap-2">
+                          <Button 
+                            variant="outline" 
+                            size="sm"
+                            onClick={() => handleEditEvent(webinar)}
+                          >
+                            <Edit className="h-4 w-4" />
+                          </Button>
+                          <Button 
+                            variant="outline" 
+                            size="sm"
+                            className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                            onClick={() => handleDeleteEvent(webinar.id, webinar.title)}
+                          >
+                            <Trash className="h-4 w-4" />
+                          </Button>
+                        </div>
                       </div>
                     </div>
                   )) : <div className="text-gray-500">No events found</div>}
@@ -1069,20 +1103,11 @@ export default function AdminDashboard() {
               <div className="md:col-span-2">
                 <label className="block text-sm font-medium mb-2">Event Image</label>
                 <ObjectUploader
-                  maxNumberOfFiles={1}
-                  maxFileSize={5242880}
-                  onGetUploadParameters={async () => {
-                    const response = await apiRequest("/api/objects/upload", { method: "POST" });
-                    const data = await response.json();
-                    return { method: "PUT" as const, url: data.uploadURL };
+                  onUploadComplete={(fileUrl: string) => {
+                    setEditEvent(prev => ({ ...prev, eventImage: fileUrl }));
                   }}
-                  onComplete={(result: any) => {
-                    if (result.successful?.[0]?.uploadURL) {
-                      setEditEvent(prev => ({ ...prev, eventImage: result.successful[0].uploadURL }));
-                    }
-                  }}
-                  buttonClassName="w-full"
-                  children={<span>📁 Upload Event Image</span>}
+                  maxFileSizeMB={5}
+                  className="w-full"
                 />
                 {editEvent.eventImage && (
                   <p className="text-xs text-gray-500 mt-1">Image uploaded successfully</p>
