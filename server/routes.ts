@@ -783,7 +783,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { id } = req.params;
       const updates = req.body;
       
-      const service = await storage.updateService(id, updates);
+      // Remove timestamp fields and other non-updatable fields from the request body
+      const cleanUpdates = {
+        ...updates,
+        updatedAt: new Date() // Set current timestamp
+      };
+      
+      // Remove fields that shouldn't be updated from frontend
+      delete cleanUpdates.id;
+      delete cleanUpdates.createdAt;
+      delete cleanUpdates.createdBy;
+      
+      const service = await storage.updateService(id, cleanUpdates);
       res.json(service);
     } catch (error) {
       console.error("Error updating service:", error);
