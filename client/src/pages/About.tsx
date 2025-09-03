@@ -1,6 +1,20 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Link } from "wouter";
+import { 
+  Star, 
+  Users, 
+  Calendar, 
+  Award, 
+  BookOpen,
+  Heart,
+  Sparkles,
+  UserCheck,
+  Home,
+  Brain,
+  Target
+} from "lucide-react";
 
 export default function About() {
   return (
@@ -12,9 +26,32 @@ export default function About() {
           <h1 className="text-5xl font-bold mb-6 gradient-text" data-testid="about-hero-title">
             About Tushar Mehta
           </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Life & Relationship Coach, Founder of Happinez Within
+          <p className="text-2xl text-muted-foreground mb-4">
+            Transforming Hearts, Healing Lives
           </p>
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+            A compassionate guide, mentor, and healer dedicated to helping people rediscover peace, love, and harmony within themselves and their relationships.
+          </p>
+          
+          {/* Stats */}
+          <div className="flex flex-wrap justify-center gap-8 mt-12">
+            <div className="text-center">
+              <div className="text-3xl font-bold text-primary">10,000+</div>
+              <div className="text-sm text-muted-foreground">Lives Transformed</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-primary">15+</div>
+              <div className="text-sm text-muted-foreground">Years Experience</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-primary">500+</div>
+              <div className="text-sm text-muted-foreground">Workshops Conducted</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-primary">50+</div>
+              <div className="text-sm text-muted-foreground">Corporate Programs</div>
+            </div>
+          </div>
         </section>
 
         {/* Main Content */}
@@ -62,34 +99,60 @@ export default function About() {
           </div>
           
           <div className="space-y-6">
-            <img 
-              src="https://happinezwithin.com/assets/WhatsApp%20Image%202025-07-30%20at%208.58.16%20AM_1753947603288-C224xjkw.jpeg" 
-              alt="Tushar Mehta - Life & Relationship Coach" 
-              className="w-full rounded-xl shadow-lg"
-              data-testid="about-profile-image"
-            />
+            <div className="text-center">
+              <img 
+                src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2001_00_13%20PM_1753947298609-CgsfP7ak.png" 
+                alt="Tushar Mehta - Life Coach and Healer" 
+                className="w-full max-w-md mx-auto rounded-xl shadow-lg"
+                data-testid="about-profile-image"
+              />
+              <div className="mt-4">
+                <h3 className="text-xl font-bold">Tushar Mehta</h3>
+                <p className="text-muted-foreground">Life Coach | Healer | Author</p>
+                <p className="text-sm text-muted-foreground">Founder of Happinez Within</p>
+              </div>
+            </div>
             
             <Card className="shadow-card">
               <CardContent className="p-8">
-                <h2 className="text-2xl font-bold mb-4 gradient-text">Philosophy: Understanding Heals, Love Sustains</h2>
-                <p className="text-muted-foreground leading-relaxed">
+                <blockquote className="text-center mb-6">
+                  <p className="text-xl italic text-primary font-medium">"Understanding heals and love sustains."</p>
+                </blockquote>
+                <h2 className="text-2xl font-bold mb-4 gradient-text">A Journey of Healing and Transformation</h2>
+                <p className="text-muted-foreground leading-relaxed mb-4">
                   Guided by the belief that understanding heals and love sustains, Tushar's coaching philosophy is both 
                   compassionate and disciplined. He listens deeply, reflects patterns without judgment, and translates 
                   complex spiritual concepts into easy, everyday practices—breathwork, intention setting, mindful communication, 
-                  and subtle shifts in routine that create measurable change.
+                  journaling prompts, and subtle shifts in routine that create measurable change.
+                </p>
+                <p className="text-muted-foreground leading-relaxed">
+                  His sessions are known for their warmth, clarity, and the quiet confidence they instill. Tushar's work spans relationship harmony (marital alignment, separation & reconciliation decisions, family dynamics), student mentoring (focus, habits, exam anxiety, career clarity), emotional well-being (anxiety, stress, grief, self-esteem), and professional life (employer–employee alignment, work culture, values-led leadership).
                 </p>
               </CardContent>
             </Card>
             
+            {/* Core Principles Card */}
             <Card className="shadow-card">
               <CardContent className="p-8">
-                <h2 className="text-2xl font-bold mb-4 gradient-text">Author & Speaker</h2>
-                <p className="text-muted-foreground leading-relaxed">
-                  Beyond coaching, Tushar is the author of "Somebody Understands Me," soon to be released in Gujarati as 
-                  "કોઈ તો સમજો મને (Koi To Samjo Mane)"—a collection of short stories exploring human connection, empathy, 
-                  and the universal longing to be truly seen. The book reflects the same ethos he brings to his sessions: 
-                  an insistence on kindness, self-verification, and conscious communication.
-                </p>
+                <h2 className="text-2xl font-bold mb-4 gradient-text">Core Principles</h2>
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3">
+                    <Sparkles className="h-5 w-5 text-primary" />
+                    <span className="text-muted-foreground">Every individual has the power to transform their life</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Heart className="h-5 w-5 text-primary" />
+                    <span className="text-muted-foreground">Understanding begins with compassionate listening</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Target className="h-5 w-5 text-primary" />
+                    <span className="text-muted-foreground">Holistic healing addresses mind, body, and spirit</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Brain className="h-5 w-5 text-primary" />
+                    <span className="text-muted-foreground">Scientific methods combined with spiritual wisdom</span>
+                  </div>
+                </div>
               </CardContent>
             </Card>
           </div>
@@ -137,84 +200,142 @@ export default function About() {
           </div>
         </section>
 
-        {/* Who I Work With */}
+        {/* Books Section */}
         <section className="mb-16">
+          <h2 className="text-3xl font-bold text-center mb-12 gradient-text">Inspirational Books</h2>
           <div className="grid md:grid-cols-2 gap-8">
             <Card className="shadow-card">
               <CardContent className="p-8">
-                <h2 className="text-2xl font-bold mb-6 text-primary">Who I Work With</h2>
-                <div className="space-y-4">
-                  {[
-                    "Students & Young Adults",
-                    "Parents & Families",
-                    "Couples & Relationships",
-                    "Working Professionals",
-                    "Entrepreneurs",
-                    "Retired Individuals"
-                  ].map((group, index) => (
-                    <div 
-                      key={index} 
-                      className="flex items-center gap-3 p-3 bg-muted/30 rounded-lg"
-                      data-testid={`work-with-${index}`}
-                    >
-                      <div className="w-2 h-2 bg-primary rounded-full"></div>
-                      <span className="font-medium">{group}</span>
-                    </div>
-                  ))}
+                <div className="flex items-center gap-4 mb-6">
+                  <img 
+                    src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2011_05_43%20AM_1753940507199-CWi7jr0s.png"
+                    alt="Echoes of Being Understood - Inner Voice of Heart"
+                    className="w-20 h-28 object-cover rounded-lg shadow-md"
+                  />
+                  <div>
+                    <h3 className="text-xl font-bold mb-2">Echoes of Being Understood</h3>
+                    <p className="text-sm text-muted-foreground mb-2">Inner Voice of Heart</p>
+                    <Badge className="bg-green-100 text-green-700">Available Now</Badge>
+                  </div>
                 </div>
+                <p className="text-muted-foreground mb-4">
+                  "More than a book—it's a mirror for the heart"
+                </p>
+                <p className="text-sm text-muted-foreground mb-6">
+                  Real-life lessons on love, empathy, and the transformative power of truly being heard and understood. 
+                  This profound work guides readers toward deeper self-awareness and meaningful connections.
+                </p>
+                <div className="flex gap-3">
+                  <Button variant="outline" size="sm" className="text-xs">Buy on Amazon</Button>
+                  <Button variant="outline" size="sm" className="text-xs">Buy on Flipkart</Button>
+                </div>
+                <p className="text-xs text-muted-foreground mt-2">Available in Paperback, Kindle & Digital</p>
               </CardContent>
             </Card>
 
             <Card className="shadow-card">
               <CardContent className="p-8">
-                <h2 className="text-2xl font-bold mb-6 text-secondary">Areas of Focus</h2>
-                <div className="space-y-4">
-                  {[
-                    "Relationship harmony & communication",
-                    "Student mentoring & career clarity",
-                    "Emotional well-being & stress management",
-                    "Professional life alignment",
-                    "Energy healing & spiritual growth"
-                  ].map((area, index) => (
-                    <div 
-                      key={index} 
-                      className="flex items-center gap-3 p-3 hover:bg-muted/30 rounded-lg transition-colors"
-                      data-testid={`focus-area-${index}`}
-                    >
-                      <div className="w-2 h-2 bg-secondary rounded-full"></div>
-                      <span className="font-medium">{area}</span>
-                    </div>
-                  ))}
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-20 h-28 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-lg flex items-center justify-center">
+                    <BookOpen className="h-8 w-8 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold mb-2">કોઈ તો સમજો મને</h3>
+                    <p className="text-sm text-muted-foreground mb-2">(Koi To Samjo Mane)</p>
+                    <Badge variant="secondary">Coming Soon</Badge>
+                  </div>
                 </div>
+                <p className="text-muted-foreground mb-4">
+                  Gujarati edition of "Somebody Understands Me"
+                </p>
+                <p className="text-sm text-muted-foreground mb-6">
+                  A collection of short stories exploring human connection, empathy, and the universal longing to be truly seen. 
+                  Bringing the message of understanding and empathy to the Gujarati-speaking community.
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  The book reflects the same ethos he brings to his sessions: an insistence on kindness, self-verification, and conscious communication.
+                </p>
               </CardContent>
             </Card>
           </div>
         </section>
 
-        {/* What Sets Tushar Apart */}
+        {/* Who Benefits Section */}
+        <section className="mb-16">
+          <h2 className="text-3xl font-bold text-center mb-12 gradient-text">Who Benefits from Tushar's Guidance?</h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <Card className="shadow-card text-center hover:shadow-lg transition-shadow">
+              <CardContent className="p-8">
+                <div className="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6">
+                  <UserCheck className="h-8 w-8 text-white" />
+                </div>
+                <h3 className="text-lg font-bold mb-3">Students & Professionals</h3>
+                <p className="text-sm text-muted-foreground">
+                  Academic stress management, career clarity, and personal development for students and working professionals.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-card text-center hover:shadow-lg transition-shadow">
+              <CardContent className="p-8">
+                <div className="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6">
+                  <Home className="h-8 w-8 text-white" />
+                </div>
+                <h3 className="text-lg font-bold mb-3">Families & Parents</h3>
+                <p className="text-sm text-muted-foreground">
+                  Family harmony, parenting guidance, and creating deeper understanding between family members.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-card text-center hover:shadow-lg transition-shadow">
+              <CardContent className="p-8">
+                <div className="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6">
+                  <Heart className="h-8 w-8 text-white" />
+                </div>
+                <h3 className="text-lg font-bold mb-3">Couples & Relationships</h3>
+                <p className="text-sm text-muted-foreground">
+                  Rebuilding trust, improving communication, and strengthening romantic and platonic relationships.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-card text-center hover:shadow-lg transition-shadow">
+              <CardContent className="p-8">
+                <div className="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6">
+                  <Sparkles className="h-8 w-8 text-white" />
+                </div>
+                <h3 className="text-lg font-bold mb-3">Seekers & Elders</h3>
+                <p className="text-sm text-muted-foreground">
+                  Spiritual growth, inner peace, wisdom for life transitions, and finding deeper meaning and purpose.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        {/* The Happinez Within Philosophy */}
         <section className="mb-16">
           <Card className="shadow-soft bg-gradient-to-r from-primary/5 to-secondary/5">
             <CardContent className="p-8">
               <div className="text-center mb-8">
-                <h2 className="text-3xl font-bold mb-4 gradient-text">What Sets Tushar Apart</h2>
+                <h2 className="text-3xl font-bold mb-4 gradient-text">The Happinez Within Philosophy</h2>
               </div>
               
               <div className="max-w-4xl mx-auto text-center">
                 <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                  Tushar's ability to see the whole person—mind, energy, and environment—while offering precise, 
-                  stepwise guidance that clients can apply immediately. Whether helping a couple rebuild trust, 
-                  a student rediscover focus, or a professional navigate a tough transition, he meets people where 
-                  they are and walks with them toward where they want to be.
+                  What sets Tushar apart is his unwavering belief that healing starts from within. He inspires clients to embrace their own power, build stronger relationships, and live with clarity and compassion.
                 </p>
                 <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-                  His sessions are known for their warmth, clarity, and the quiet confidence they instill in clients.
+                  Through this approach, countless individuals have transformed pain into peace, confusion into clarity, and longing into love.
                 </p>
                 
                 <div className="bg-card p-6 rounded-xl shadow-lg inline-block">
-                  <h3 className="text-xl font-bold mb-2">Approach & Ethics</h3>
-                  <p className="text-muted-foreground">
-                    Compassionate, confidential, and practical. Evidence-informed where applicable. 
-                    No judgment; clear boundaries; client agency first.
+                  <blockquote className="text-xl font-medium text-primary mb-4">
+                    "When he is not coaching, writing, or designing healing programs, Tushar enjoys contemplative study, meaningful conversations, and curating practices that make inner work approachable for all ages—from kids to retired individuals."
+                  </blockquote>
+                  <p className="text-lg font-bold gradient-text">
+                    His north star is simple: heal within, relate with grace, and grow with purpose.
                   </p>
                 </div>
               </div>
@@ -237,27 +358,27 @@ export default function About() {
         <section className="text-center">
           <Card className="shadow-soft">
             <CardContent className="p-8">
-              <h2 className="text-3xl font-bold mb-6">Ready to Begin Your Journey?</h2>
+              <h2 className="text-3xl font-bold mb-6">Ready to Begin Your Transformation?</h2>
               <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-                Experience Tushar's compassionate guidance and begin your transformation today
+                Join thousands who have found peace, clarity, and happiness through Tushar's guidance. Your journey to inner transformation starts with a single step.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/personal-consultancy">
+                <Link href="/webinar-registration">
                   <Button 
                     size="lg" 
                     className="gradient-bg text-white"
-                    data-testid="about-cta-consultation"
+                    data-testid="about-cta-webinar"
                   >
-                    Book Personal Consultation
+                    Register for Free Webinar
                   </Button>
                 </Link>
-                <Link href="/webinar-registration">
+                <Link href="/personal-consultancy">
                   <Button 
                     variant="outline" 
                     size="lg"
-                    data-testid="about-cta-webinar"
+                    data-testid="about-cta-consultation"
                   >
-                    Join Free Webinar
+                    Contact Tushar
                   </Button>
                 </Link>
               </div>
