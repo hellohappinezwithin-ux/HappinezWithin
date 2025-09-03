@@ -116,6 +116,12 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <a href="tel:+14705018240" className="flex items-center hover:text-primary transition-colors" data-testid="footer-phone-us">
+                  <FaPhone className="h-4 w-4 mr-3" />
+                  +1 (470) 501-8240
+                </a>
+              </li>
+              <li>
                 <a href="https://wa.me/919876543210" className="flex items-center hover:text-primary transition-colors" data-testid="footer-whatsapp">
                   <FaWhatsapp className="h-4 w-4 mr-3" />
                   WhatsApp Support

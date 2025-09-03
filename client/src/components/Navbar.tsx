@@ -17,8 +17,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import logoUrl from '../assets/logo.png';
-import { FaInstagram, FaFacebook, FaYoutube, FaLinkedin } from 'react-icons/fa';
-import { SiLinktree } from 'react-icons/si';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -37,16 +35,20 @@ export default function Navbar() {
   const isActive = (path: string) => location === path;
 
   return (
-    <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border shadow-sm">
+    <nav className="sticky top-0 z-50 gradient-light backdrop-blur-sm border-b border-border shadow-soft">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-3" data-testid="nav-logo">
-            <img 
-              src={logoUrl} 
-              alt="Happinez Within Logo" 
-              className="h-10 w-auto"
-            />
+            <div className="gradient-border-warm">
+              <div className="gradient-border-content p-1">
+                <img 
+                  src={logoUrl} 
+                  alt="Happinez Within Logo" 
+                  className="h-10 w-auto"
+                />
+              </div>
+            </div>
           </Link>
           
           {/* Desktop Navigation */}
@@ -81,7 +83,7 @@ export default function Navbar() {
                     <Button variant="ghost" size="sm" className="relative h-8 w-8 rounded-full" data-testid="nav-user-menu">
                       <Avatar className="h-8 w-8">
                         <AvatarImage src={user?.profileImageUrl || ""} />
-                        <AvatarFallback className="gradient-bg text-white">
+                        <AvatarFallback className="btn-gradient text-white">
                           {user?.firstName?.[0] || user?.email?.[0]?.toUpperCase() || "U"}
                         </AvatarFallback>
                       </Avatar>
@@ -118,61 +120,13 @@ export default function Navbar() {
             ) : (
               <Button 
                 asChild 
-                className="gradient-bg text-white"
+                className="btn-gradient text-white"
                 data-testid="nav-login"
               >
                 <a href="/api/login">Login</a>
               </Button>
             )}
             
-            {/* Social Media Links */}
-            <div className="flex items-center space-x-3 ml-4">
-              <a 
-                href="https://www.instagram.com/happinezwithin" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                data-testid="nav-instagram"
-              >
-                <FaInstagram className="h-5 w-5" />
-              </a>
-              <a 
-                href="https://www.facebook.com/happinezwithin" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                data-testid="nav-facebook"
-              >
-                <FaFacebook className="h-5 w-5" />
-              </a>
-              <a 
-                href="https://www.youtube.com/@happinezwithin" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                data-testid="nav-youtube"
-              >
-                <FaYoutube className="h-5 w-5" />
-              </a>
-              <a 
-                href="https://www.linkedin.com/company/happinezwithin" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                data-testid="nav-linkedin"
-              >
-                <FaLinkedin className="h-5 w-5" />
-              </a>
-              <a 
-                href="https://linktr.ee/happinezwithin" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                data-testid="nav-linktree"
-              >
-                <SiLinktree className="h-5 w-5" />
-              </a>
-            </div>
           </div>
           
           {/* Mobile Menu Button */}
@@ -205,7 +159,7 @@ export default function Navbar() {
                     <div className="flex items-center gap-3 px-3 py-2">
                       <Avatar className="h-8 w-8">
                         <AvatarImage src={user?.profileImageUrl || ""} />
-                        <AvatarFallback className="gradient-bg text-white">
+                        <AvatarFallback className="btn-gradient text-white">
                           {user?.firstName?.[0] || user?.email?.[0]?.toUpperCase() || "U"}
                         </AvatarFallback>
                       </Avatar>
@@ -251,7 +205,7 @@ export default function Navbar() {
                   <div className="pt-4 border-t border-border">
                     <Button 
                       asChild 
-                      className="w-full gradient-bg text-white"
+                      className="w-full btn-gradient text-white"
                       data-testid="nav-mobile-login"
                     >
                       <a href="/api/login">Login</a>

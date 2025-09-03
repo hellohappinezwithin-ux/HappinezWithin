@@ -69,47 +69,62 @@ export default function Landing() {
     {
       icon: Mic,
       title: "Motivational Speaking",
+      category: "Speaking",
       description: "Keynote sessions for schools, colleges, and corporates. Inspiring talks for youth, professionals, and entrepreneurs."
     },
     {
       icon: UsersRound,
       title: "Life Coaching & Personal Counseling",
+      category: "Coaching",
       description: "One-on-one coaching to overcome life's challenges. Self-growth and mindset transformation."
     },
     {
       icon: BarChart3,
       title: "Full Life Analysis Report",
+      category: "Analysis",
       description: "Personalized report using aura scanning, chakra healing, astrology, numerology. Identifying root causes of stress and roadblocks."
     },
     {
       icon: Sparkles,
       title: "Aura Scanning & Chakra Healing",
+      category: "Healing",
       description: "Holistic healing sessions to balance energy and emotions. Techniques to restore inner peace and positivity."
     },
     {
       icon: Star,
       title: "Astrology & Numerology Consultation",
+      category: "Consultation",
       description: "Personalized guidance for life decisions and relationships. Detailed horoscope and numerology analysis."
     },
     {
       icon: Heart,
       title: "Guided Meditation Sessions",
+      category: "Meditation",
       description: "Stress relief, focus, and emotional healing. Group and individual meditation guidance."
     },
     {
       icon: Users,
       title: "Relationship Counseling",
+      category: "Counseling",
       description: "Marital harmony, parent-child communication, and conflict resolution. Healing relationships for families and couples."
     },
     {
       icon: GraduationCap,
       title: "Student & Career Guidance",
+      category: "Guidance",
       description: "Motivation for academic performance and career clarity. Handling exam stress and building confidence."
     },
     {
       icon: Award,
       title: "Workshops, Webinars & Retreats",
+      category: "Workshops",
       description: "Group workshops on self-development, motivation, and stress management. Online webinars and immersive healing retreats."
+    },
+    {
+      icon: Briefcase,
+      title: "Corporate Training & Team Building",
+      category: "Corporate",
+      description: "Employee motivation, leadership skills, and workplace positivity. Customized sessions for organizations and institutions."
     }
   ];
 
@@ -126,7 +141,7 @@ export default function Landing() {
 
   const upcomingEvents = [
     {
-      id: 1,
+      id: "healing-hearts",
       title: "Healing Hearts Workshop",
       description: "Transform your relationships and find inner peace through guided healing sessions.",
       date: "Thursday, August 14, 2025",
@@ -134,18 +149,20 @@ export default function Landing() {
       location: "Mumbai Community Center",
       image: "https://images.unsplash.com/photo-1544027993-37dbfe43562a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
       featured: true,
-      seatsLeft: 7
+      seatsLeft: 7,
+      type: "Workshop"
     },
     {
-      id: 2,
-      title: "Monthly Meditation Circle",
-      description: "Join our regular meditation practice for deeper spiritual connection and inner clarity.",
-      date: "Thursday, August 21, 2025",
-      time: "6:00 PM • 1.5 hours",
-      location: "Online",
-      image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
-      featured: false,
-      seatsLeft: 18
+      id: "chakra-intensive",
+      title: "Chakra Healing Intensive",
+      description: "Deep chakra healing and energy balancing workshop for complete mind-body wellness.",
+      date: "Thursday, September 4, 2025",
+      time: "11:00 AM • 4 hours", 
+      location: "Delhi Wellness Center",
+      image: "https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
+      featured: true,
+      seatsLeft: 12,
+      type: "Intensive"
     }
   ];
 
@@ -161,43 +178,61 @@ export default function Landing() {
           <div className="shape shape-4"></div>
           <div className="shape shape-5"></div>
         </div>
+        
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="text-center lg:text-left">
-              <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight" data-testid="hero-title">
-                Welcome to<br />
-                <span className="text-yellow-200">Happinez Within</span>
-              </h1>
-              <p className="text-xl md:text-2xl mb-4 opacity-90">
-                Life Coach | Healer | Author | Motivational Speaker
-              </p>
-              <p className="text-lg mb-8 opacity-80 max-w-xl">
-                Transform your life with personalized coaching, healing sessions, and spiritual guidance. 
-                Discover inner peace, strengthen relationships, and unlock your true potential with Tushar Mehta.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                <Link href="/webinar-registration">
-                  <Button 
-                    size="lg" 
-                    className="btn-gradient text-white text-lg px-8 py-4 shadow-gradient floating-element"
-                    data-testid="hero-webinar-cta"
-                  >
-                    Register for Free Webinar
-                  </Button>
-                </Link>
-                <Link href="/about">
-                  <Button 
-                    variant="outline" 
-                    size="lg" 
-                    className="border-2 border-white text-white hover:bg-white hover:text-primary text-lg px-8 py-4 floating-element-reverse"
-                    data-testid="hero-about-cta"
-                  >
-                    Learn About Tushar
-                  </Button>
-                </Link>
-              </div>
+          <div className="text-center mb-16">
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight" data-testid="hero-title">
+              Welcome to<br />
+              <span className="gradient-text-warm">Happinez Within</span>
+            </h1>
+            <p className="text-xl md:text-2xl mb-8 max-w-4xl mx-auto opacity-90">
+              Life Coach | Healer | Author | Motivational Speaker
+            </p>
+            <p className="text-lg md:text-xl mb-12 max-w-5xl mx-auto opacity-80">
+              Transform your life with personalized coaching, healing sessions, and spiritual guidance. 
+              Discover inner peace, strengthen relationships, and unlock your true potential with Tushar Mehta.
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-6 justify-center mb-16">
+              <Link href="/webinar-registration">
+                <Button 
+                  size="lg" 
+                  className="btn-gradient text-white text-lg px-8 py-4 shadow-gradient floating-element"
+                  data-testid="hero-webinar-cta"
+                >
+                  Register for Free Webinar
+                </Button>
+              </Link>
+              <Link href="/about">
+                <Button 
+                  variant="outline" 
+                  size="lg" 
+                  className="border-2 border-white text-white hover:bg-white hover:text-primary text-lg px-8 py-4 floating-element-reverse"
+                  data-testid="hero-about-cta"
+                >
+                  Learn About Tushar
+                </Button>
+              </Link>
             </div>
             
+            {/* Statistics */}
+            <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto mb-16">
+              <div className="text-center">
+                <div className="text-4xl md:text-5xl font-bold mb-2">15+</div>
+                <div className="text-lg opacity-90">Years Experience</div>
+              </div>
+              <div className="text-center">
+                <div className="text-4xl md:text-5xl font-bold mb-2">10K+</div>
+                <div className="text-lg opacity-90">Lives Transformed</div>
+              </div>
+              <div className="text-center">
+                <div className="text-4xl md:text-5xl font-bold mb-2">500+</div>
+                <div className="text-lg opacity-90">Workshops</div>
+              </div>
+            </div>
+          </div>
+          
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="text-center">
               <div className="relative floating-element">
                 <div className="gradient-border inline-block">
@@ -213,20 +248,22 @@ export default function Landing() {
                 {/* Floating aura effect */}
                 <div className="absolute -inset-4 gradient-purple opacity-20 rounded-full blur-xl pulsing-element"></div>
               </div>
+            </div>
+            
+            <div className="text-center lg:text-left">
+              <h3 className="text-3xl font-bold mb-4">Tushar Mehta</h3>
+              <p className="text-xl mb-8 opacity-90">Life Coach • Healer • Author</p>
               
-              {/* Stats Section */}
-              <div className="grid grid-cols-3 gap-6 mt-12 max-w-md mx-auto">
-                <div className="text-center" data-testid="hero-stat-experience">
-                  <div className="text-3xl font-bold">15+</div>
-                  <div className="text-sm opacity-80">Years Experience</div>
+              <div className="grid grid-cols-2 gap-6 mb-8">
+                <div className="text-center p-4 gradient-purple rounded-lg text-white floating-element">
+                  <div className="text-2xl mb-2">🌟</div>
+                  <div className="text-sm font-semibold">Holistic</div>
+                  <div className="text-sm">Healing</div>
                 </div>
-                <div className="text-center" data-testid="hero-stat-transformed">
-                  <div className="text-3xl font-bold">10K+</div>
-                  <div className="text-sm opacity-80">Lives Transformed</div>
-                </div>
-                <div className="text-center" data-testid="hero-stat-workshops">
-                  <div className="text-3xl font-bold">500+</div>
-                  <div className="text-sm opacity-80">Workshops</div>
+                <div className="text-center p-4 gradient-pink rounded-lg text-white floating-element-reverse">
+                  <div className="text-2xl mb-2">🧘</div>
+                  <div className="text-sm font-semibold">Spiritual</div>
+                  <div className="text-sm">Growth</div>
                 </div>
               </div>
             </div>
@@ -234,11 +271,11 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* About Section Preview */}
-      <section className="py-20 bg-muted gradient-overlay relative">
+      {/* About Section */}
+      <section className="py-20 gradient-ivory relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6" data-testid="about-preview-title">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 gradient-text" data-testid="about-title">
               About Tushar Mehta
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
@@ -246,64 +283,86 @@ export default function Landing() {
             </p>
           </div>
           
-          <div className="grid lg:grid-cols-2 gap-12 items-start">
-            <div className="space-y-6">
-              <div className="bg-card p-8 rounded-xl shadow-lg">
-                <h3 className="text-2xl font-bold mb-4 gradient-text">Compassionate Guide and Healer</h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  Tushar Mehta is a Life & Relationship Coach and the founder of Happinez Within, a heart-centered platform 
-                  dedicated to healing, growth, and conscious relationships. Blending spiritual insight with practical tools, 
-                  Tushar guides individuals, couples, families, students, and professionals to dissolve inner blocks, 
-                  strengthen relationships, and live with clarity and purpose.
-                </p>
-              </div>
-              
-              <div className="bg-card p-8 rounded-xl shadow-lg">
-                <h3 className="text-2xl font-bold mb-4 gradient-text">Unique Integrated Methodology</h3>
-                <p className="text-muted-foreground leading-relaxed mb-4">
-                  At the core of Tushar's work is a unique, integrated methodology that unites six transformative sciences—Aura 
-                  Scanning, Chakra Analysis & Healing, Astrology, Palmistry, Face Reading, and NLP—into a single, coherent process.
-                </p>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="text-center p-4 bg-accent rounded-lg">
-                    <div className="text-2xl mb-2">🌟</div>
-                    <div className="text-sm font-semibold">Holistic</div>
-                    <div className="text-sm">Healing</div>
-                  </div>
-                  <div className="text-center p-4 bg-accent rounded-lg">
-                    <div className="text-2xl mb-2">🧘</div>
-                    <div className="text-sm font-semibold">Spiritual</div>
-                    <div className="text-sm">Growth</div>
-                  </div>
+          <div className="grid lg:grid-cols-2 gap-16 items-start">
+            <div>
+              <div className="bg-card p-8 rounded-xl shadow-gradient card-hover gradient-border">
+                <div className="gradient-border-content p-6">
+                  <h3 className="text-2xl font-bold mb-4 gradient-text">Compassionate Guide and Healer</h3>
+                  <p className="text-muted-foreground mb-6 leading-relaxed">
+                    Tushar Mehta is a Life & Relationship Coach and the founder of Happinez Within, a heart-centered platform 
+                    dedicated to healing, growth, and conscious relationships. Blending spiritual insight with practical tools, 
+                    Tushar guides individuals, couples, families, students, and professionals to dissolve inner blocks, 
+                    strengthen relationships, and live with clarity and purpose.
+                  </p>
                 </div>
               </div>
             </div>
             
-            <div className="space-y-6">
+            <div>
               <img 
                 src="https://happinezwithin.com/assets/WhatsApp%20Image%202025-07-30%20at%208.58.16%20AM_1753947603288-C224xjkw.jpeg" 
                 alt="Tushar Mehta - Life & Relationship Coach" 
-                className="w-full rounded-xl shadow-lg"
-                data-testid="about-preview-image"
+                className="w-full rounded-xl shadow-lg floating-element"
+                data-testid="about-image"
               />
-              
-              <div className="text-center">
-                <Link href="/about">
-                  <Button className="btn-gradient text-white shadow-gradient floating-element" data-testid="about-preview-cta">
-                    Learn More About Tushar
-                  </Button>
-                </Link>
+            </div>
+          </div>
+          
+          <div className="mt-16 grid md:grid-cols-2 gap-12">
+            <div className="bg-card p-8 rounded-xl shadow-gradient card-hover gradient-border">
+              <div className="gradient-border-content p-6">
+                <h3 className="text-2xl font-bold mb-4 gradient-text">Unique Integrated Methodology</h3>
+                <p className="text-muted-foreground mb-6 leading-relaxed">
+                  At the core of Tushar's work is a unique, integrated methodology that unites six transformative sciences—
+                  Aura Scanning, Chakra Analysis & Healing, Astrology, Palmistry, Face Reading, and NLP—into a single, 
+                  coherent process. This synthesis culminates in the Full Life Report, a personalized blueprint that helps 
+                  clients understand their energies, patterns, strengths, and blind spots.
+                </p>
+                
+                <h4 className="text-xl font-bold mb-3 gradient-text">Philosophy: Understanding Heals, Love Sustains</h4>
+                <p className="text-muted-foreground leading-relaxed">
+                  Guided by the belief that understanding heals and love sustains, Tushar's coaching philosophy is both 
+                  compassionate and disciplined. He listens deeply, reflects patterns without judgment, and translates 
+                  complex spiritual concepts into easy, everyday practices—breathwork, intention setting, mindful communication, 
+                  and subtle shifts in routine that create measurable change.
+                </p>
               </div>
             </div>
+            
+            <div className="bg-card p-8 rounded-xl shadow-gradient card-hover gradient-border">
+              <div className="gradient-border-content p-6">
+                <h3 className="text-2xl font-bold mb-4 gradient-text">Author & Speaker</h3>
+                <p className="text-muted-foreground mb-6 leading-relaxed">
+                  Beyond coaching, Tushar is the author of "Somebody Understands Me," soon to be released in Gujarati 
+                  as "કોઈ તો સમજો મને (Koi To Samjo Mane)"—a collection of short stories exploring human connection, empathy, 
+                  and the universal longing to be truly seen.
+                </p>
+                
+                <h4 className="text-xl font-bold mb-3 gradient-text">What Sets Tushar Apart</h4>
+                <p className="text-muted-foreground leading-relaxed">
+                  Tushar's ability to see the whole person—mind, energy, and environment—while offering precise, stepwise 
+                  guidance that clients can apply immediately. His sessions are known for their warmth, clarity, and the 
+                  quiet confidence they instill in clients.
+                </p>
+              </div>
+            </div>
+          </div>
+          
+          <div className="text-center mt-16">
+            <Link href="/about">
+              <Button className="btn-gradient text-white shadow-gradient floating-element" data-testid="about-cta">
+                Learn More About Tushar
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
 
       {/* Services Section */}
-      <section className="py-20 bg-background">
+      <section className="py-20 gradient-light">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6" data-testid="services-preview-title">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 gradient-text" data-testid="services-title">
               Our Services
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
@@ -312,17 +371,22 @@ export default function Landing() {
           </div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.slice(0, 6).map((service, index) => (
-              <Card key={index} className="shadow-gradient card-hover gradient-border" data-testid={`service-preview-${index}`}>
+            {services.map((service, index) => (
+              <Card key={index} className="shadow-gradient card-hover gradient-border" data-testid={`service-${index}`}>
                 <CardContent className="p-8">
                   <div className="gradient-border-content p-6">
-                    <div className="w-16 h-16 gradient-purple rounded-xl flex items-center justify-center mb-6 floating-element">
-                      <service.icon className="h-8 w-8 text-white" />
+                    <div className="flex items-start gap-4 mb-6">
+                      <div className="w-12 h-12 gradient-purple rounded-lg flex items-center justify-center flex-shrink-0 floating-element">
+                        <service.icon className="h-6 w-6 text-white" />
+                      </div>
+                      <div>
+                        <Badge className="bg-primary text-primary-foreground mb-2">{service.category}</Badge>
+                        <h3 className="text-xl font-bold">{service.title}</h3>
+                      </div>
                     </div>
-                  <h3 className="text-xl font-bold mb-4">{service.title}</h3>
-                  <p className="text-muted-foreground mb-6">{service.description}</p>
+                    <p className="text-muted-foreground mb-6">{service.description}</p>
                     <Link href="/services">
-                      <Button className="btn-gradient text-white shadow-gradient">
+                      <Button className="btn-gradient text-white shadow-gradient w-full">
                         Learn More →
                       </Button>
                     </Link>
@@ -333,20 +397,31 @@ export default function Landing() {
           </div>
           
           <div className="text-center mt-16">
-            <Link href="/services">
-              <Button className="btn-gradient text-white shadow-gradient floating-element" size="lg" data-testid="services-preview-cta">
-                View All Services
-              </Button>
-            </Link>
+            <h3 className="text-3xl font-bold mb-8 gradient-text">Ready to Transform Your Life?</h3>
+            <p className="text-xl text-muted-foreground mb-8">
+              Choose the service that resonates with you and begin your journey toward healing, growth, and happiness.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link href="/personal-consultancy">
+                <Button className="btn-gradient text-white shadow-gradient floating-element" size="lg">
+                  Book a Consultation
+                </Button>
+              </Link>
+              <Link href="/services">
+                <Button variant="outline" size="lg" className="floating-element-reverse">
+                  View All Services
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Who Can Benefit Section */}
-      <section className="py-20 bg-muted gradient-overlay relative">
+      <section className="py-20 gradient-ivory relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6" data-testid="benefits-title">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 gradient-text" data-testid="benefits-title">
               Who Can Benefit from Happinez Within?
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
@@ -356,20 +431,22 @@ export default function Landing() {
           
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {benefitAreas.map((area, index) => (
-              <Card key={index} className="shadow-card text-center" data-testid={`benefit-area-${index}`}>
+              <Card key={index} className="shadow-gradient card-hover gradient-border text-center" data-testid={`benefit-area-${index}`}>
                 <CardContent className="p-6">
-                  <div className="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
-                    <area.icon className="h-8 w-8 text-white" />
+                  <div className="gradient-border-content p-4">
+                    <div className="w-16 h-16 gradient-purple rounded-full flex items-center justify-center mx-auto mb-4 floating-element">
+                      <area.icon className="h-8 w-8 text-white" />
+                    </div>
+                    <h3 className="text-xl font-bold mb-3">{area.title}</h3>
+                    <p className="text-muted-foreground text-sm">{area.description}</p>
                   </div>
-                  <h3 className="text-xl font-bold mb-3">{area.title}</h3>
-                  <p className="text-muted-foreground text-sm">{area.description}</p>
                 </CardContent>
               </Card>
             ))}
           </div>
           
           <div className="mt-16 text-center">
-            <h3 className="text-2xl font-bold mb-8">Suitable For Everyone</h3>
+            <h3 className="text-2xl font-bold mb-8 gradient-text">Suitable For Everyone</h3>
             <div className="flex flex-wrap justify-center gap-4">
               {["Students", "Parents", "Couples", "Professionals", "Housewives", "Elderly", "Anyone Seeking Growth"].map((group, index) => (
                 <Badge key={index} className="gradient-purple text-white px-4 py-2 text-sm font-medium shadow-gradient floating-element" data-testid={`suitable-group-${index}`}>
@@ -382,30 +459,36 @@ export default function Landing() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-20 bg-background">
+      <section className="py-20 gradient-light">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6" data-testid="testimonials-title">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 gradient-text" data-testid="testimonials-title">
               What Our Clients Say
             </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+            <p className="text-xl text-muted-foreground">
               Real transformations, real stories
             </p>
           </div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {testimonials.map((testimonial, index) => (
-              <Card key={index} className="shadow-card" data-testid={`testimonial-${index}`}>
+              <Card key={index} className="shadow-gradient card-hover gradient-border" data-testid={`testimonial-${index}`}>
                 <CardContent className="p-8">
-                  <img 
-                    src={testimonial.image} 
-                    alt={`${testimonial.name} testimonial`}
-                    className="w-16 h-16 rounded-full mb-6 object-cover"
-                  />
-                  <p className="text-muted-foreground italic mb-6">"{testimonial.message}"</p>
-                  <div>
-                    <div className="font-bold">{testimonial.name}</div>
-                    <div className="text-sm text-muted-foreground">{testimonial.location}</div>
+                  <div className="gradient-border-content p-6">
+                    <div className="flex items-center mb-6">
+                      <img 
+                        src={testimonial.image} 
+                        alt={`${testimonial.name} testimonial`}
+                        className="w-16 h-16 rounded-full object-cover mr-4 floating-element"
+                      />
+                      <div>
+                        <h4 className="font-bold text-lg gradient-text">{testimonial.name}</h4>
+                        <p className="text-muted-foreground">{testimonial.location}</p>
+                      </div>
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed italic">
+                      "{testimonial.message}"
+                    </p>
                   </div>
                 </CardContent>
               </Card>
@@ -415,65 +498,79 @@ export default function Landing() {
       </section>
 
       {/* Events Section */}
-      <section className="py-20 bg-muted">
+      <section className="py-20 gradient-ivory">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6" data-testid="events-preview-title">
-              Upcoming Events
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 gradient-text" data-testid="events-title">
+              Events & Activities
             </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+            <p className="text-xl text-muted-foreground">
               Join our transformative experiences
             </p>
           </div>
           
-          <div className="grid md:grid-cols-2 gap-8">
-            {upcomingEvents.map((event) => (
-              <Card key={event.id} className="shadow-card overflow-hidden" data-testid={`event-preview-${event.id}`}>
-                <img 
-                  src={event.image} 
-                  alt={event.title}
-                  className="w-full h-48 object-cover"
-                />
-                <CardContent className="p-8">
-                  <div className="flex items-center gap-2 mb-4">
-                    {event.featured && (
-                      <Badge className="bg-primary text-primary-foreground">⭐ Featured</Badge>
-                    )}
-                    <Badge variant="secondary">Workshop</Badge>
-                    <span className="text-sm text-muted-foreground">{event.seatsLeft} seats left</span>
-                  </div>
-                  <h4 className="text-2xl font-bold mb-3">{event.title}</h4>
-                  <p className="text-muted-foreground mb-4">{event.description}</p>
-                  <div className="space-y-2 mb-6">
-                    <div className="flex items-center gap-2 text-sm">
-                      <Calendar className="h-4 w-4 text-primary" />
-                      <span>{event.date}</span>
+          <div className="mb-12">
+            <h3 className="text-3xl font-bold mb-8 text-center gradient-text">Upcoming Events</h3>
+            <div className="grid md:grid-cols-2 gap-8">
+              {upcomingEvents.map((event) => (
+                <Card key={event.id} className="shadow-gradient card-hover gradient-border overflow-hidden" data-testid={`event-${event.id}`}>
+                  <img 
+                    src={event.image} 
+                    alt={event.title}
+                    className="w-full h-48 object-cover"
+                  />
+                  <CardContent className="p-8">
+                    <div className="gradient-border-content p-6">
+                      <div className="flex items-center gap-2 mb-4">
+                        {event.featured && (
+                          <Badge className="bg-primary text-primary-foreground">⭐ Featured</Badge>
+                        )}
+                        <Badge variant="secondary">{event.type}</Badge>
+                        <span className="text-sm text-muted-foreground">{event.seatsLeft} seats left</span>
+                      </div>
+                      <h4 className="text-2xl font-bold mb-3 gradient-text">{event.title}</h4>
+                      <p className="text-muted-foreground mb-4">{event.description}</p>
+                      <div className="space-y-2 mb-6">
+                        <div className="flex items-center gap-2 text-sm">
+                          <Calendar className="h-4 w-4 text-primary" />
+                          <span>{event.date}</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-sm">
+                          <Clock className="h-4 w-4 text-primary" />
+                          <span>{event.time}</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-sm">
+                          <MapPin className="h-4 w-4 text-primary" />
+                          <span>{event.location}</span>
+                        </div>
+                      </div>
+                      <Button className="w-full btn-gradient text-white shadow-gradient">
+                        Register Now
+                      </Button>
                     </div>
-                    <div className="flex items-center gap-2 text-sm">
-                      <Clock className="h-4 w-4 text-primary" />
-                      <span>{event.time}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-sm">
-                      <MapPin className="h-4 w-4 text-primary" />
-                      <span>{event.location}</span>
-                    </div>
-                  </div>
-                  <Link href="/events">
-                    <Button className="w-full gradient-bg text-white">
-                      Register Now
-                    </Button>
-                  </Link>
-                </CardContent>
-              </Card>
-            ))}
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
           
-          <div className="text-center mt-12">
-            <Link href="/events">
-              <Button variant="outline" size="lg" data-testid="events-preview-cta">
-                View All Events
-              </Button>
-            </Link>
+          <div className="text-center">
+            <h3 className="text-2xl font-bold mb-8 gradient-text">Ready to Transform Your Life?</h3>
+            <p className="text-xl text-muted-foreground mb-8">
+              Join thousands who have already experienced profound transformation through our events and workshops.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link href="/events">
+                <Button className="btn-gradient text-white shadow-gradient floating-element" size="lg">
+                  Browse All Events
+                </Button>
+              </Link>
+              <Link href="/contact">
+                <Button variant="outline" size="lg" className="floating-element-reverse">
+                  Contact Us
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -485,6 +582,7 @@ export default function Landing() {
           <div className="shape shape-2"></div>
           <div className="shape shape-4"></div>
         </div>
+        
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <h2 className="text-4xl md:text-5xl font-bold mb-6" data-testid="webinar-cta-title">
             Register for Free Webinar
