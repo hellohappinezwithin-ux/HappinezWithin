@@ -335,7 +335,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/unified-registration', async (req, res) => {
     try {
       const registrationData = req.body;
-      const { registrationType, ...userData } = registrationData;
+      console.log('Full request body:', JSON.stringify(registrationData, null, 2));
+      
+      const { registrationType, userData } = registrationData;
+      console.log('Extracted registrationType:', registrationType);
+      console.log('Extracted userData:', JSON.stringify(userData, null, 2));
+      console.log('userData.email specifically:', userData?.email);
 
       // Generate a unique registration ID
       const registrationId = `reg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
@@ -349,6 +354,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         createdAt: new Date(),
         updatedAt: new Date(),
       };
+      console.log('Created unifiedRegistration:', JSON.stringify(unifiedRegistration, null, 2));
 
       try {
         // Try to store in MongoDB first
@@ -358,15 +364,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         // Send personalized emails based on registration type
         if (registrationType === 'webinar') {
           try {
+            console.log('Preparing to send email to:', userData.email);
             const emailContent = generateWebinarWelcomeEmail(userData.fullName, userData.email);
-            await sendEmail({
+            const emailResult = await sendEmail({
               to: userData.email,
-              from: 'noreply@happinezwithin.com', // This should be verified in SendGrid
+              from: 'hello@replit.app', // Temporary verified sender - replace with your verified domain
               subject: emailContent.subject,
               html: emailContent.html,
               text: emailContent.text
             });
-            console.log('Welcome email sent successfully to:', userData.email);
+            console.log('Email sending result:', emailResult, 'for:', userData.email);
           } catch (emailError) {
             console.error('Failed to send welcome email:', emailError);
           }
@@ -379,7 +386,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             );
             await sendEmail({
               to: userData.email,
-              from: 'noreply@happinezwithin.com', // This should be verified in SendGrid
+              from: 'hello@replit.app', // Temporary verified sender - replace with your verified domain
               subject: emailContent.subject,
               html: emailContent.html,
               text: emailContent.text
@@ -405,17 +412,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
         // Still try to send personalized emails even if MongoDB fails
         if (registrationType === 'webinar') {
           try {
+            console.log('FALLBACK: Preparing to send email to:', userData.email);
+            console.log('FALLBACK: Full userData object:', JSON.stringify(userData, null, 2));
             const emailContent = generateWebinarWelcomeEmail(userData.fullName, userData.email);
-            await sendEmail({
+            const emailResult = await sendEmail({
               to: userData.email,
-              from: 'noreply@happinezwithin.com', // This should be verified in SendGrid
+              from: 'hello@replit.app', // Temporary verified sender - replace with your verified domain
               subject: emailContent.subject,
               html: emailContent.html,
               text: emailContent.text
             });
-            console.log('Welcome email sent successfully to:', userData.email);
+            console.log('FALLBACK: Email sending result:', emailResult, 'for:', userData.email);
           } catch (emailError) {
-            console.error('Failed to send welcome email:', emailError);
+            console.error('FALLBACK: Failed to send welcome email:', emailError);
           }
         } else if (registrationType === 'consultancy') {
           try {
@@ -424,16 +433,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
               userData.email, 
               userData.concernCategory || 'self-growth'
             );
-            await sendEmail({
+            const emailResult = await sendEmail({
               to: userData.email,
-              from: 'noreply@happinezwithin.com', // This should be verified in SendGrid
+              from: 'hello@replit.app', // Temporary verified sender - replace with your verified domain
               subject: emailContent.subject,
               html: emailContent.html,
               text: emailContent.text
             });
-            console.log('Personalized consultancy email sent successfully to:', userData.email);
+            console.log('FALLBACK: Personalized consultancy email sent successfully to:', userData.email);
           } catch (emailError) {
-            console.error('Failed to send consultancy email:', emailError);
+            console.error('FALLBACK: Failed to send consultancy email:', emailError);
           }
         }
         

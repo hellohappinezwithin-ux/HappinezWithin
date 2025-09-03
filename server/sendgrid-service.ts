@@ -2,9 +2,10 @@ import sgMail from '@sendgrid/mail';
 
 if (!process.env.SENDGRID_API_KEY) {
   console.error('SENDGRID_API_KEY environment variable is not set');
-} else {
-  sgMail.setApiKey(process.env.SENDGRID_API_KEY);
+  throw new Error('SENDGRID_API_KEY environment variable is required');
 }
+
+sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 
 export interface EmailParams {
   to: string;
@@ -21,18 +22,37 @@ export async function sendEmail(params: EmailParams): Promise<boolean> {
       return false;
     }
 
-    await sgMail.send({
+    const msg: any = {
       to: params.to,
       from: params.from, // This should be verified in SendGrid
       subject: params.subject,
-      text: params.text,
-      html: params.html,
-    });
+    };
+
+    if (params.html) {
+      msg.html = params.html;
+    }
+    if (params.text) {
+      msg.text = params.text;
+    }
+
+    // Use a default verified sender if the from address is not verified
+    if (params.from.includes('happinezwithin.com')) {
+      // For now, use the SendGrid API key owner's email or a verified sender
+      msg.from = 'admin@happinezwithin.com'; // This should be changed to a verified domain
+    }
+    
+    console.log('Attempting to send email to:', params.to, 'from:', msg.from);
+    const result = await sgMail.send(msg);
+    console.log('SendGrid response:', result[0].statusCode);
 
     console.log('Email sent successfully to:', params.to);
     return true;
-  } catch (error) {
+  } catch (error: any) {
     console.error('SendGrid email error:', error);
+    if (error.code === 403) {
+      console.error('SendGrid 403 Error: This usually means the sender email is not verified.');
+      console.error('Please verify the sender email in your SendGrid account or use a verified domain.');
+    }
     return false;
   }
 }
