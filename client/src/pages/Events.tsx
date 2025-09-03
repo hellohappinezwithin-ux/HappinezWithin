@@ -21,7 +21,12 @@ export default function Events() {
   const { data: webinars = [], isLoading } = useQuery<Webinar[]>({
     queryKey: ["/api/webinars"],
     queryFn: () => webinarApi.getAll(),
+    refetchOnWindowFocus: true,
+    staleTime: 0, // Always refetch fresh data
   });
+
+  // Debug log to see what webinars we're getting
+  console.log('Webinars data:', webinars, 'Loading:', isLoading);
 
   const upcomingEvents = [
     {
@@ -198,12 +203,12 @@ export default function Events() {
         </section>
 
         {/* Webinars from API */}
-        {webinars.length > 0 && (
+        {Array.isArray(webinars) && webinars.length > 0 && (
           <section className="mb-16">
             <h2 className="text-3xl font-bold text-center mb-12 gradient-text">Available Webinars</h2>
             
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {webinars.map((webinar) => (
+              {webinars.map((webinar: Webinar) => (
                 <Card key={webinar.id} className="shadow-card card-hover" data-testid={`webinar-${webinar.id}`}>
                   <CardContent className="p-6">
                     <div className="flex items-center gap-2 mb-4">

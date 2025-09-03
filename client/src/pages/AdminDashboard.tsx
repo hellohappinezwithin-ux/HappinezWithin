@@ -240,6 +240,9 @@ export default function AdminDashboard() {
       setShowCreateEventDialog(false);
       setNewEvent({ title: '', description: '', date: '', time: '', price: '', maxAttendees: 50, duration: 120, zoomLink: '', eventImage: '' });
       queryClient.invalidateQueries({ queryKey: ["/api/webinars"] });
+      
+      // Also refresh the cache immediately
+      await queryClient.refetchQueries({ queryKey: ["/api/webinars"] });
     } catch (error: any) {
       toast({ 
         title: "Error creating event", 

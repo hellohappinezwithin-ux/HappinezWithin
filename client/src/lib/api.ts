@@ -13,7 +13,10 @@ export const formApi = {
 };
 
 export const webinarApi = {
-  getAll: () => apiRequest("/api/webinars"),
+  getAll: async () => {
+    const response = await apiRequest("/api/webinars");
+    return response.json();
+  },
   getById: (id: string) => apiRequest(`/api/webinars/${id}`),
   create: (data: any) => apiRequest("/api/webinars", { method: "POST", body: data }),
   update: (id: string, data: any) => apiRequest(`/api/webinars/${id}`, { method: "PUT", body: data }),
