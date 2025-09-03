@@ -194,6 +194,46 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Update webinar (admin only)
+  app.put('/api/admin/webinars/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      
+      if (!user?.isAdmin) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+
+      const { id } = req.params;
+      const { title, description, date, time, price, maxAttendees, duration, zoomLink, eventImage } = req.body;
+      
+      // Combine date and time
+      const eventDateTime = new Date(`${date}T${time}`);
+      
+      const updateData = {
+        title,
+        description,
+        date: eventDateTime,
+        duration: parseInt(duration),
+        price,
+        maxAttendees: parseInt(maxAttendees),
+        zoomLink,
+        imagePath: eventImage,
+        updatedAt: new Date(),
+      };
+      
+      const webinar = await storage.updateWebinar(id, updateData);
+      if (!webinar) {
+        return res.status(404).json({ message: "Webinar not found" });
+      }
+      
+      res.json(webinar);
+    } catch (error) {
+      console.error("Error updating webinar:", error);
+      res.status(400).json({ message: "Failed to update webinar", error: error.message });
+    }
+  });
+
   // Get webinars in calendar format
   app.get('/api/admin/webinars/schedule', isAuthenticated, async (req: any, res) => {
     try {

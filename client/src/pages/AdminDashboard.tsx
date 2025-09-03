@@ -23,6 +23,8 @@ export default function AdminDashboard() {
   // Dialog states
   const [showCreateEventDialog, setShowCreateEventDialog] = useState(false);
   const [showCreateUserDialog, setShowCreateUserDialog] = useState(false);
+  const [showEditEventDialog, setShowEditEventDialog] = useState(false);
+  const [editingEventId, setEditingEventId] = useState<string | null>(null);
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [activeTab, setActiveTab] = useState("overview");
   const [showFilters, setShowFilters] = useState(false);
@@ -42,6 +44,18 @@ export default function AdminDashboard() {
   });
   
   const [newEvent, setNewEvent] = useState({
+    title: '',
+    description: '',
+    date: '',
+    time: '',
+    price: '',
+    maxAttendees: 50,
+    duration: 120,
+    zoomLink: '',
+    eventImage: ''
+  });
+
+  const [editEvent, setEditEvent] = useState({
     title: '',
     description: '',
     date: '',
@@ -252,6 +266,48 @@ export default function AdminDashboard() {
     }
   };
 
+  const handleEditEvent = (webinar: any) => {
+    setEditingEventId(webinar.id);
+    setEditEvent({
+      title: webinar.title || '',
+      description: webinar.description || '',
+      date: webinar.date ? new Date(webinar.date).toISOString().split('T')[0] : '',
+      time: webinar.date ? new Date(webinar.date).toISOString().split('T')[1].slice(0, 5) : '',
+      price: webinar.price || '',
+      maxAttendees: webinar.maxAttendees || 50,
+      duration: webinar.duration || 120,
+      zoomLink: webinar.zoomLink || '',
+      eventImage: webinar.imagePath || ''
+    });
+    setShowEditEventDialog(true);
+  };
+
+  const handleUpdateEvent = async () => {
+    if (!editingEventId) return;
+    
+    try {
+      await apiRequest(`/api/admin/webinars/${editingEventId}`, {
+        method: "PUT",
+        body: editEvent
+      });
+      
+      toast({ title: "Event updated successfully" });
+      setShowEditEventDialog(false);
+      setEditingEventId(null);
+      setEditEvent({ title: '', description: '', date: '', time: '', price: '', maxAttendees: 50, duration: 120, zoomLink: '', eventImage: '' });
+      queryClient.invalidateQueries({ queryKey: ["/api/webinars"] });
+      
+      // Also refresh the cache immediately
+      await queryClient.refetchQueries({ queryKey: ["/api/webinars"] });
+    } catch (error: any) {
+      toast({ 
+        title: "Error updating event", 
+        description: error.message,
+        variant: "destructive" 
+      });
+    }
+  };
+
   const handleBulkReply = async () => {
     try {
       const unrespondedContacts = Array.isArray(contacts) ? contacts.filter((contact: any) => !contact.responded) : [];
@@ -434,14 +490,23 @@ export default function AdminDashboard() {
                 <div className="space-y-4">
                   {Array.isArray(webinars) ? webinars.slice(0, 5).map((webinar: any) => (
                     <div key={webinar.id} className="flex items-center justify-between p-4 border rounded-lg">
-                      <div>
+                      <div className="flex-1">
                         <h3 className="font-medium">{webinar.title}</h3>
                         <p className="text-sm text-gray-600">{webinar.description}</p>
-                        <p className="text-xs text-gray-500">{webinar.date}</p>
+                        <p className="text-xs text-gray-500">{new Date(webinar.date).toLocaleDateString()}</p>
                       </div>
-                      <span className="text-green-600 font-medium">
-                        {webinar.price || 'Free'}
-                      </span>
+                      <div className="flex items-center gap-3">
+                        <span className="text-green-600 font-medium">
+                          {webinar.price || 'Free'}
+                        </span>
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => handleEditEvent(webinar)}
+                        >
+                          <Edit className="h-4 w-4" />
+                        </Button>
+                      </div>
                     </div>
                   )) : <div className="text-gray-500">No events found</div>}
                 </div>
@@ -904,6 +969,139 @@ export default function AdminDashboard() {
                 onClick={handleCreateUser}
               >
                 Create User
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Edit Event Modal */}
+      {showEditEventDialog && (
+        <div 
+          className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[9999]"
+          onClick={() => setShowEditEventDialog(false)}
+        >
+          <div 
+            className="bg-white p-6 rounded-lg shadow-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 className="text-xl font-bold mb-4">Edit Event</h2>
+            <p className="text-gray-600 mb-4">Update event details</p>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium mb-1">Event Title</label>
+                <input
+                  type="text"
+                  className="w-full p-2 border rounded"
+                  placeholder="Enter event title"
+                  value={editEvent.title}
+                  onChange={(e) => setEditEvent(prev => ({ ...prev, title: e.target.value }))}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Price</label>
+                <input
+                  type="text"
+                  className="w-full p-2 border rounded"
+                  placeholder="₹499 or Free"
+                  value={editEvent.price}
+                  onChange={(e) => setEditEvent(prev => ({ ...prev, price: e.target.value }))}
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-sm font-medium mb-1">Description</label>
+                <textarea
+                  className="w-full p-2 border rounded h-20"
+                  placeholder="Event description"
+                  value={editEvent.description}
+                  onChange={(e) => setEditEvent(prev => ({ ...prev, description: e.target.value }))}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Date</label>
+                <input
+                  type="date"
+                  className="w-full p-2 border rounded"
+                  value={editEvent.date}
+                  onChange={(e) => setEditEvent(prev => ({ ...prev, date: e.target.value }))}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Time</label>
+                <input
+                  type="time"
+                  className="w-full p-2 border rounded"
+                  value={editEvent.time}
+                  onChange={(e) => setEditEvent(prev => ({ ...prev, time: e.target.value }))}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Duration (minutes)</label>
+                <input
+                  type="number"
+                  className="w-full p-2 border rounded"
+                  placeholder="120"
+                  value={editEvent.duration}
+                  onChange={(e) => setEditEvent(prev => ({ ...prev, duration: parseInt(e.target.value) || 120 }))}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Max Attendees</label>
+                <input
+                  type="number"
+                  className="w-full p-2 border rounded"
+                  placeholder="50"
+                  value={editEvent.maxAttendees}
+                  onChange={(e) => setEditEvent(prev => ({ ...prev, maxAttendees: parseInt(e.target.value) || 50 }))}
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-sm font-medium mb-1">Zoom/Meeting Link</label>
+                <input
+                  type="url"
+                  className="w-full p-2 border rounded"
+                  placeholder="https://zoom.us/j/..."
+                  value={editEvent.zoomLink}
+                  onChange={(e) => setEditEvent(prev => ({ ...prev, zoomLink: e.target.value }))}
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-sm font-medium mb-2">Event Image</label>
+                <ObjectUploader
+                  maxNumberOfFiles={1}
+                  maxFileSize={5242880}
+                  onGetUploadParameters={async () => {
+                    const response = await apiRequest("/api/objects/upload", { method: "POST" });
+                    const data = await response.json();
+                    return { method: "PUT" as const, url: data.uploadURL };
+                  }}
+                  onComplete={(result: any) => {
+                    if (result.successful?.[0]?.uploadURL) {
+                      setEditEvent(prev => ({ ...prev, eventImage: result.successful[0].uploadURL }));
+                    }
+                  }}
+                  buttonClassName="w-full"
+                  children={<span>📁 Upload Event Image</span>}
+                />
+                {editEvent.eventImage && (
+                  <p className="text-xs text-gray-500 mt-1">Image uploaded successfully</p>
+                )}
+              </div>
+            </div>
+            
+            <div className="flex justify-end gap-2 mt-6">
+              <button 
+                className="px-4 py-2 border rounded hover:bg-gray-50"
+                onClick={() => setShowEditEventDialog(false)}
+              >
+                Cancel
+              </button>
+              <button 
+                className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+                onClick={handleUpdateEvent}
+              >
+                Update Event
               </button>
             </div>
           </div>
