@@ -145,55 +145,137 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-orange-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
-      {/* Enhanced Glassmorphism Hero Section */}
-      <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden py-16">
-        <div className="relative z-10 max-w-7xl mx-auto px-4 lg:px-6">
-          <div className="grid lg:grid-cols-12 gap-8 items-center">
-            {/* Left Content */}
-            <div className="lg:col-span-7">
-              <div className="glass-card rounded-3xl p-6 lg:p-8">
-                <div className="space-y-4">
-                  <div>
-                    <h2 className="text-sm text-slate-600 font-medium mb-2 tracking-[0.3em] uppercase opacity-80">Welcome to</h2>
-                    <h1 className="heading-primary text-4xl lg:text-5xl leading-none mb-3">
-                      <span className="bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">Happinez</span>
-                      <br />
-                      <span className="text-slate-800 dark:text-slate-200">Within</span>
-                    </h1>
-                  </div>
-                  
-                  <div className="space-y-3">
-                    <p className="heading-secondary text-lg text-slate-700">
-                      Life Coach | Healer | Author | Motivational Speaker
-                    </p>
-                    
-                    <p className="text-body text-slate-600 max-w-lg">
-                      Transform your life with personalized coaching, healing sessions, and spiritual guidance. Discover inner peace, strengthen relationships, and unlock your true potential with Tushar Mehta.
-                    </p>
-                  </div>
-                </div>
-              </div>
+      
+      {/* Floating Circles Background */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div className="absolute -top-40 -left-40 w-96 h-96 bg-gradient-to-br from-rose-200/30 to-pink-300/20 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute top-1/4 -right-32 w-80 h-80 bg-gradient-to-bl from-orange-200/25 to-rose-300/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        <div className="absolute -bottom-32 left-1/3 w-72 h-72 bg-gradient-to-tr from-pink-200/30 to-orange-200/25 rounded-full blur-3xl animate-pulse delay-2000"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-rose-100/20 to-pink-200/15 rounded-full blur-3xl animate-pulse delay-3000"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-56 h-56 bg-gradient-to-tl from-orange-300/20 to-rose-200/25 rounded-full blur-3xl animate-pulse delay-4000"></div>
+      </div>
+
+      {/* Modern Responsive Hero Section */}
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden py-20">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+          
+          {/* Main Hero Content */}
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-rose-100 to-orange-100 rounded-full mb-8">
+              <div className="w-2 h-2 bg-gradient-to-r from-rose-500 to-orange-500 rounded-full animate-pulse"></div>
+              <span className="text-sm font-medium text-slate-700 tracking-wide">Welcome to Transformation</span>
             </div>
             
-            {/* Right Content - Glassmorphism Profile */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="glass-card rounded-3xl p-6 glass-hover">
-                <div className="text-center">
-                  <div className="relative mb-3 group">
-                    <div className="absolute -inset-2 bg-gradient-to-r from-rose-500 to-orange-500 rounded-2xl opacity-20 group-hover:opacity-30 transition-opacity duration-500 blur-sm"></div>
+            <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold mb-8 leading-tight">
+              <span className="bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent block mb-4">
+                Happinez
+              </span>
+              <span className="text-slate-800 dark:text-slate-200 text-5xl md:text-6xl lg:text-7xl">
+                Within
+              </span>
+            </h1>
+            
+            <p className="text-xl md:text-2xl text-slate-600 max-w-4xl mx-auto leading-relaxed mb-12">
+              Transform your life with personalized coaching, healing sessions, and spiritual guidance. 
+              Discover inner peace, strengthen relationships, and unlock your true potential.
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-20">
+              <Link href="/services">
+                <Button className="glass-button px-10 py-6 text-lg rounded-2xl font-semibold group hover:scale-105 transition-all duration-300">
+                  Explore Services
+                  <div className="ml-2 group-hover:translate-x-1 transition-transform">→</div>
+                </Button>
+              </Link>
+              <Link href="/contact">
+                <Button variant="outline" className="px-10 py-6 text-lg rounded-2xl font-semibold border-2 border-slate-300 hover:border-rose-300 hover:bg-rose-50 transition-all duration-300">
+                  Book Consultation
+                </Button>
+              </Link>
+            </div>
+          </div>
+
+          {/* Modern Profile Section */}
+          <div className="grid lg:grid-cols-3 gap-8 items-center">
+            
+            {/* Profile Card - Center */}
+            <div className="lg:col-start-2 flex justify-center">
+              <div className="glass-card rounded-3xl p-8 text-center group hover:scale-105 transition-all duration-500 max-w-sm">
+                <div className="relative mb-6">
+                  <div className="absolute -inset-4 bg-gradient-to-r from-rose-500 via-pink-500 to-orange-500 rounded-3xl opacity-20 group-hover:opacity-30 transition-opacity duration-500 blur-lg"></div>
+                  <div className="relative">
                     <img 
                       src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2001_00_13%20PM_1753947298609-CgsfP7ak.png" 
                       alt="Tushar Mehta - Life Coach and Healer" 
-                      className="relative w-40 h-40 mx-auto rounded-2xl object-cover"
+                      className="w-48 h-48 mx-auto rounded-3xl object-cover border-4 border-white/50 shadow-2xl"
                       data-testid="hero-profile-image"
                     />
                   </div>
-                  
-                  <div className="space-y-2">
-                    <h3 className="heading-primary text-2xl text-slate-800">Tushar Mehta</h3>
-                    <p className="text-body text-slate-600">Life Coach • Healer • Author</p>
-                  </div>
                 </div>
+                
+                <h3 className="text-3xl font-bold mb-2 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent">
+                  Tushar Mehta
+                </h3>
+                <div className="space-y-2 mb-6">
+                  <p className="text-lg font-semibold text-slate-700">Life Coach & Healer</p>
+                  <p className="text-sm text-slate-600">Author • Motivational Speaker</p>
+                </div>
+                
+                {/* Credentials */}
+                <div className="flex flex-wrap justify-center gap-2">
+                  {['Life Coach', 'Healer', 'Author', 'Speaker'].map((credential, index) => (
+                    <span key={index} className="px-3 py-1 bg-gradient-to-r from-rose-100 to-orange-100 text-xs font-medium text-slate-700 rounded-full">
+                      {credential}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Stats Cards - Left & Right */}
+            <div className="space-y-6">
+              <div className="glass-card p-6 rounded-2xl text-center hover:scale-105 transition-all duration-300">
+                <div className="text-3xl font-bold bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent mb-2">
+                  500+
+                </div>
+                <p className="text-sm font-medium text-slate-600">Lives Transformed</p>
+              </div>
+              <div className="glass-card p-6 rounded-2xl text-center hover:scale-105 transition-all duration-300">
+                <div className="text-3xl font-bold bg-gradient-to-r from-pink-600 to-orange-600 bg-clip-text text-transparent mb-2">
+                  10+
+                </div>
+                <p className="text-sm font-medium text-slate-600">Years Experience</p>
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <div className="glass-card p-6 rounded-2xl text-center hover:scale-105 transition-all duration-300">
+                <div className="text-3xl font-bold bg-gradient-to-r from-orange-600 to-rose-600 bg-clip-text text-transparent mb-2">
+                  98%
+                </div>
+                <p className="text-sm font-medium text-slate-600">Success Rate</p>
+              </div>
+              <div className="glass-card p-6 rounded-2xl text-center hover:scale-105 transition-all duration-300">
+                <div className="text-3xl font-bold bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent mb-2">
+                  24/7
+                </div>
+                <p className="text-sm font-medium text-slate-600">Support Available</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Trust Indicators */}
+          <div className="mt-20 text-center">
+            <p className="text-sm text-slate-500 mb-8 uppercase tracking-wider">Trusted By</p>
+            <div className="flex flex-wrap justify-center items-center gap-8 opacity-60">
+              <div className="glass-card px-6 py-3 rounded-xl">
+                <span className="text-sm font-medium text-slate-600">Mumbai Wellness Center</span>
+              </div>
+              <div className="glass-card px-6 py-3 rounded-xl">
+                <span className="text-sm font-medium text-slate-600">Delhi Healing Hub</span>
+              </div>
+              <div className="glass-card px-6 py-3 rounded-xl">
+                <span className="text-sm font-medium text-slate-600">Bangalore Mindfulness</span>
               </div>
             </div>
           </div>
