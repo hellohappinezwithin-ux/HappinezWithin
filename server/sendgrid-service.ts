@@ -45,30 +45,14 @@ export async function sendEmail(params: EmailParams): Promise<boolean> {
     console.log('  From:', msg.from);
     console.log('  Subject:', params.subject);
     
-    // For debugging delivery issues, let's try with minimal content first
-    const testMsg = {
-      to: params.to,
-      from: msg.from,
-      subject: `Test: ${params.subject}`,
-      text: `This is a test email to verify delivery.\n\nOriginal subject: ${params.subject}\nTo: ${params.to}\nFrom: ${msg.from}`,
-      html: `<p>This is a test email to verify delivery.</p><p><strong>Original subject:</strong> ${params.subject}</p><p><strong>To:</strong> ${params.to}</p><p><strong>From:</strong> ${msg.from}</p>`
-    };
+    console.log('📧 Sending email FROM:', msg.from, 'TO:', params.to);
     
-    console.log('🧪 Sending simplified test email first...');
-    const testResult = await sgMail.send(testMsg);
-    console.log('✅ Test email SendGrid response:', testResult[0].statusCode);
-    
-    // Also send the original email
     const result = await sgMail.send(msg);
-    console.log('✅ Original email SendGrid response:', result[0].statusCode);
-    console.log('📬 Emails sent to:', params.to);
+    console.log('✅ SendGrid response:', result[0].statusCode);
     
-    // Log message IDs for tracking
-    if (testResult[0].headers && testResult[0].headers['x-message-id']) {
-      console.log('📨 Test Message ID:', testResult[0].headers['x-message-id']);
-    }
+    // Log message ID for tracking
     if (result[0].headers && result[0].headers['x-message-id']) {
-      console.log('📨 Original Message ID:', result[0].headers['x-message-id']);
+      console.log('📨 Message ID:', result[0].headers['x-message-id']);
     }
 
     return true;
