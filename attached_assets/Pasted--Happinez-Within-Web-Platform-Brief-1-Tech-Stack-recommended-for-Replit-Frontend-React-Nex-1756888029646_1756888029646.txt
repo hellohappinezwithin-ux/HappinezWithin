@@ -1,0 +1,128 @@
+🌿 Happinez Within – Web Platform Brief
+1. Tech Stack (recommended for Replit)
+
+Frontend: React (Next.js optional), TailwindCSS for styling
+
+Backend: Node.js + Express
+
+Database: MongoDB (Atlas) or PostgreSQL (for structured webinar data)
+
+Auth: JWT-based authentication (email + password, with optional OTP via email/WhatsApp)
+
+Deployment: Replit hosting (scalable with Replit DB or external DB)
+
+2. Core Features
+🔹 User Side
+
+Signup & Login (email, WhatsApp number, password)
+
+User Profile (name, DOB, gender, challenges selected, webinar history, payment history)
+
+Dashboard:
+
+View upcoming webinars (Intro, 2-Day, 7-Day)
+
+Register/pay for webinars
+
+Access recordings (if purchased)
+
+Download workbooks / meditation audios / certificates
+
+Forms integration: (Introductory Webinar, 2-Day, 7-Day, Personal Consultancy) → filled data auto-saves to DB & appears in Admin panel
+
+🔹 Webinar Management
+
+Add new webinars (title, description, date, price, Zoom link)
+
+Manage registrations & attendance
+
+Upload materials (PDFs, audio, PPTs)
+
+Send automated reminders (WhatsApp/email templates)
+
+Assign certificates after completion
+
+🔹 Admin Panel (Modern Dashboard)
+
+User Management:
+
+View all users
+
+Edit profiles, reset password
+
+Track webinar attendance & payments
+
+Webinar Management:
+
+Create/update/delete webinars
+
+Upload workbooks, audios, PPTs
+
+Track registrations
+
+Send bulk reminders (WhatsApp/email integration)
+
+Data Management:
+
+Export all signups in CSV/Excel
+
+Filter by age, occupation, challenge, webinar stage
+
+Track revenue & payment history
+
+Forms Management:
+
+Full control of all Google Form-like questionnaires
+
+Responses stored in DB + viewable/exportable in Admin panel
+
+Content Management (CMS):
+
+Edit homepage banners, services, programs, events
+
+Update testimonials, blogs, books, contact details
+
+🔹 Contact & Support
+
+Contact page with:
+
+India Number (+91…)
+
+USA Number (+1…)
+
+Email form → auto-forward to admin email + log in DB
+
+WhatsApp Click-to-Chat integration
+
+3. UI/UX Requirements
+
+Look & Feel:
+
+Modern, clean, calming
+
+Gradient backgrounds (peach, lavender, ivory)
+
+Rounded cards, soft shadows
+
+Easy readability (big headings, short text blocks)
+
+Navigation:
+
+Home | About | Services | Programs | Events | Books | Contact | Login
+
+Sticky navbar + footer with contact details
+
+Responsive: Must look good on mobile (most webinar users register via phone)
+
+4. Future-Ready Add-ons (optional)
+
+Payment Gateway (Razorpay/Stripe for INR + USD)
+
+Automated Certificates (Canva/HTML-PDF export)
+
+Referral System (users earn discount for inviting friends)
+
+Blog Section (for SEO & organic growth)
+
+👉 Instruction for Replit AI:
+“Build me a full-stack web app with React + Node + MongoDB that includes user login/profile, webinar management, forms, data management, and a modern admin panel. Use TailwindCSS for UI. Create separate dashboards for users and admins.”
