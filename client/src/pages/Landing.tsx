@@ -147,11 +147,11 @@ export default function Landing() {
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
       {/* Glassmorphism Hero Section */}
       <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden py-8">
-        <div className="relative z-10 max-w-6xl mx-auto px-4 lg:px-6">
-          <div className="grid lg:grid-cols-12 gap-6 items-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 lg:px-6">
+          <div className="grid lg:grid-cols-12 gap-8 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7">
-              <div className="glass-card rounded-3xl p-4 lg:p-6">
+              <div className="glass-card rounded-3xl p-6 lg:p-8">
                 <div className="space-y-4">
                   <div>
                     <h2 className="text-sm text-slate-600 font-medium mb-2 tracking-[0.3em] uppercase opacity-80">Welcome to</h2>
@@ -177,7 +177,7 @@ export default function Landing() {
             
             {/* Right Content - Glassmorphism Profile */}
             <div className="lg:col-span-5 flex justify-center">
-              <div className="glass-card rounded-3xl p-4 glass-hover">
+              <div className="glass-card rounded-3xl p-6 glass-hover">
                 <div className="text-center">
                   <div className="relative mb-3 group">
                     <div className="absolute -inset-2 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-2xl opacity-20 group-hover:opacity-30 transition-opacity duration-500 blur-sm"></div>
