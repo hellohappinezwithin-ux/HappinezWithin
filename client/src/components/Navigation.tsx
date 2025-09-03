@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Menu, X, User } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import logoPath from "@assets/WEB LOGO_1753937037445-DK8EocIA_1756888183161.png";
+import logoPath from "@assets/WEB LOGO_1753937037445-DK8EocIA_1756920369039.png";
 
 export default function Navigation() {
   const [location] = useLocation();
@@ -29,7 +29,7 @@ export default function Navigation() {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-3" data-testid="nav-logo">
-            <img src={logoPath} alt="Happinez Within" className="h-8 w-auto" />
+            <img src={logoPath} alt="Happinez Within" className="h-10 w-auto" />
           </Link>
           
           {/* Desktop Navigation */}

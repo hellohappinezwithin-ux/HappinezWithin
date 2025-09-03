@@ -40,12 +40,13 @@ export default function Navbar() {
     <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border/30 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          {/* Logo with Rainbow Gradient like reference site */}
+          {/* Logo */}
           <Link href="/" className="flex items-center space-x-3" data-testid="nav-logo">
-            <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{background: 'var(--gradient-logo)'}}>
-              <span className="text-white font-bold text-lg">H</span>
-            </div>
-            <span className="gradient-text text-2xl font-bold tracking-wide">HAPPINEZ WITHIN</span>
+            <img 
+              src={logoUrl} 
+              alt="Happinez Within Logo" 
+              className="h-10 w-auto"
+            />
           </Link>
           
           {/* Desktop Navigation */}
