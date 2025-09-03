@@ -359,6 +359,35 @@ export default function About() {
           </div>
         </section>
 
+        {/* Professional Certifications & Global Recognition */}
+        <section className="mb-16">
+          <Card className="shadow-soft bg-gradient-to-r from-primary/5 to-secondary/5">
+            <CardContent className="p-8">
+              <div className="text-center mb-8">
+                <h2 className="text-3xl font-bold mb-4 gradient-text">Professional Certifications & Global Recognition</h2>
+              </div>
+              
+              <div className="max-w-4xl mx-auto text-center">
+                <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+                  ✨ Tushar Mehta is recognized and certified across multiple dimensions of holistic healing and personal growth. His credentials include certifications as a Relationship Coach, Professional Life Coach, and specialized training in Breathwork, Meditation (Yogic, Mantra & Chakra), Crystal Healing, Chakra Energy Healing, and Spiritual Counseling.
+                </p>
+                <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+                  He also holds a Diploma in Child Psychology and has completed advanced courses in authentic influence, sales mastery, and mind training techniques.
+                </p>
+                <p className="text-lg text-muted-foreground leading-relaxed mb-8">
+                  Beyond his certifications, Tushar has been honored with the prestigious Dr. A.P.J. Abdul Kalam "Bharatiya Ratna Samman" Global Award for his contribution to emotional well-being and family harmony.
+                </p>
+                
+                <div className="bg-card p-6 rounded-xl shadow-lg inline-block">
+                  <p className="text-lg font-medium text-primary mb-4">
+                    These achievements reflect his deep commitment to continuous learning, spiritual wisdom, and bringing authentic, certified, and compassionate guidance to every individual he supports. ✨
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </section>
+
         {/* Moments that Mark the Beginning of a Transformational Journey */}
         <section className="mb-16">
           <h2 className="text-3xl font-bold text-center mb-12 gradient-text">
