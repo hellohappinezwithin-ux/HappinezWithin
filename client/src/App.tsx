@@ -20,6 +20,7 @@ import RegistrationSuccess from "@/pages/RegistrationSuccess";
 import UserDashboard from "@/pages/UserDashboard";
 import AdminDashboard from "@/pages/AdminDashboard";
 import FormBuilder from "@/pages/FormBuilder";
+import EventRegistration from "@/pages/EventRegistration";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import RefundPolicy from "@/pages/RefundPolicy";
 import NotFound from "@/pages/not-found";
@@ -52,6 +53,7 @@ function Router() {
               <Route path="/contact" component={Contact} />
               <Route path="/personal-consultancy" component={PersonalConsultancy} />
               <Route path="/webinar-registration" component={WebinarRegistration} />
+              <Route path="/event-registration" component={EventRegistration} />
               <Route path="/register" component={UnifiedRegistration} />
               <Route path="/payment" component={PaymentPage} />
               <Route path="/registration-success" component={RegistrationSuccess} />
@@ -68,6 +70,7 @@ function Router() {
               <Route path="/contact" component={Contact} />
               <Route path="/personal-consultancy" component={PersonalConsultancy} />
               <Route path="/webinar-registration" component={WebinarRegistration} />
+              <Route path="/event-registration" component={EventRegistration} />
               <Route path="/register" component={UnifiedRegistration} />
               <Route path="/payment" component={PaymentPage} />
               <Route path="/registration-success" component={RegistrationSuccess} />
