@@ -8,11 +8,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { Users, Video, FileText, DollarSign, Plus, Calendar, Download } from "lucide-react";
+import { Users, Video, FileText, DollarSign, Plus, Calendar, Download, Eye, Edit, MessageSquare, ChevronLeft, ChevronRight } from "lucide-react";
 import { formApi, webinarApi, contactApi } from "@/lib/api";
-import { apiRequest } from "@/lib/queryClient";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 
 export default function AdminDashboard() {
   const { isAuthenticated, isLoading, user } = useAuth();
@@ -21,6 +22,8 @@ export default function AdminDashboard() {
   // Dialog states
   const [showCreateEventDialog, setShowCreateEventDialog] = useState(false);
   const [showCreateUserDialog, setShowCreateUserDialog] = useState(false);
+  const [currentMonth, setCurrentMonth] = useState(new Date());
+  const [activeTab, setActiveTab] = useState("overview");
   
   // Form states
   const [newUser, setNewUser] = useState({
@@ -35,7 +38,10 @@ export default function AdminDashboard() {
     description: '',
     date: '',
     time: '',
-    price: ''
+    price: '',
+    maxAttendees: 50,
+    duration: 120,
+    zoomLink: ''
   });
 
   // Data queries
@@ -44,9 +50,37 @@ export default function AdminDashboard() {
     queryFn: () => formApi.getAll(),
   });
 
+  const { data: formResponses = [] } = useQuery({
+    queryKey: ["/api/responses"],
+    queryFn: async () => {
+      try {
+        const response = await apiRequest("/api/responses");
+        const data = await response.json();
+        return Array.isArray(data) ? data : [];
+      } catch (error) {
+        console.error("Error fetching responses:", error);
+        return [];
+      }
+    },
+  });
+
   const { data: webinars = [] } = useQuery({
     queryKey: ["/api/webinars"],
     queryFn: () => webinarApi.getAll(),
+  });
+
+  const { data: webinarRegistrations = [] } = useQuery({
+    queryKey: ["/api/webinar-registrations"],
+    queryFn: async () => {
+      try {
+        const response = await apiRequest("/api/webinar-registrations");
+        const data = await response.json();
+        return Array.isArray(data) ? data : [];
+      } catch (error) {
+        console.error("Error fetching registrations:", error);
+        return [];
+      }
+    },
   });
 
   const { data: contacts = [] } = useQuery({
@@ -65,6 +99,7 @@ export default function AdminDashboard() {
       toast({ title: "User created successfully" });
       setShowCreateUserDialog(false);
       setNewUser({ name: '', email: '', password: '', type: 'Free' });
+      queryClient.invalidateQueries({ queryKey: ["/api/users"] });
     } catch (error: any) {
       toast({ 
         title: "Error creating user", 
@@ -76,21 +111,48 @@ export default function AdminDashboard() {
 
   const handleCreateEvent = async () => {
     try {
-      await apiRequest("/api/webinars", {
+      await apiRequest("/api/admin/webinars", {
         method: "POST",
-        body: { 
-          ...newEvent, 
-          maxAttendees: 50,
-          duration: 120 
-        }
+        body: newEvent
       });
       
       toast({ title: "Event created successfully" });
       setShowCreateEventDialog(false);
-      setNewEvent({ title: '', description: '', date: '', time: '', price: '' });
+      setNewEvent({ title: '', description: '', date: '', time: '', price: '', maxAttendees: 50, duration: 120, zoomLink: '' });
+      queryClient.invalidateQueries({ queryKey: ["/api/webinars"] });
     } catch (error: any) {
       toast({ 
         title: "Error creating event", 
+        description: error.message,
+        variant: "destructive" 
+      });
+    }
+  };
+
+  const handleBulkReply = async () => {
+    try {
+      const unrespondedContacts = Array.isArray(contacts) ? contacts.filter((contact: any) => !contact.responded) : [];
+      
+      if (unrespondedContacts.length === 0) {
+        toast({ title: "No unresponded contacts" });
+        return;
+      }
+
+      const contactIds = unrespondedContacts.map((contact: any) => contact.id);
+      await apiRequest("/api/admin/contacts/bulk-reply", {
+        method: "POST",
+        body: {
+          contactIds,
+          subject: "Thank you for contacting Happinez Within",
+          message: "We have received your inquiry and will respond personally within 24 hours."
+        }
+      });
+      
+      toast({ title: `Bulk reply sent to ${contactIds.length} contacts` });
+      queryClient.invalidateQueries({ queryKey: ["/api/contact"] });
+    } catch (error: any) {
+      toast({ 
+        title: "Error sending bulk reply", 
         description: error.message,
         variant: "destructive" 
       });
@@ -114,6 +176,16 @@ export default function AdminDashboard() {
     );
   }
 
+  const stats = {
+    totalUsers: 1247,
+    totalForms: Array.isArray(forms) ? forms.length : 0,
+    totalResponses: Array.isArray(formResponses) ? formResponses.length : 0,
+    totalWebinars: Array.isArray(webinars) ? webinars.length : 0,
+    totalRegistrations: Array.isArray(webinarRegistrations) ? webinarRegistrations.length : 0,
+    totalContacts: Array.isArray(contacts) ? contacts.length : 0,
+    totalRevenue: 45320
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 p-6">
       <div className="max-w-7xl mx-auto">
@@ -122,13 +194,14 @@ export default function AdminDashboard() {
           <p className="text-gray-600">Manage your platform</p>
         </div>
 
-        <Tabs defaultValue="overview" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-5">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+          <TabsList className="grid w-full grid-cols-6">
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="users">Users</TabsTrigger>
             <TabsTrigger value="events">Events</TabsTrigger>
+            <TabsTrigger value="schedule">Schedule</TabsTrigger>
             <TabsTrigger value="forms">Forms</TabsTrigger>
-            <TabsTrigger value="payments">Payments</TabsTrigger>
+            <TabsTrigger value="contacts">Contacts</TabsTrigger>
           </TabsList>
 
           <TabsContent value="overview">
@@ -139,7 +212,7 @@ export default function AdminDashboard() {
                     <Users className="h-8 w-8 text-blue-600" />
                     <div className="ml-4">
                       <p className="text-sm text-gray-600">Total Users</p>
-                      <p className="text-2xl font-bold">1,247</p>
+                      <p className="text-2xl font-bold">{stats.totalUsers}</p>
                     </div>
                   </div>
                 </CardContent>
@@ -151,7 +224,7 @@ export default function AdminDashboard() {
                     <Video className="h-8 w-8 text-green-600" />
                     <div className="ml-4">
                       <p className="text-sm text-gray-600">Events</p>
-                      <p className="text-2xl font-bold">{Array.isArray(webinars) ? webinars.length : 0}</p>
+                      <p className="text-2xl font-bold">{stats.totalWebinars}</p>
                     </div>
                   </div>
                 </CardContent>
@@ -162,8 +235,8 @@ export default function AdminDashboard() {
                   <div className="flex items-center">
                     <FileText className="h-8 w-8 text-purple-600" />
                     <div className="ml-4">
-                      <p className="text-sm text-gray-600">Forms</p>
-                      <p className="text-2xl font-bold">{Array.isArray(forms) ? forms.length : 0}</p>
+                      <p className="text-sm text-gray-600">Form Responses</p>
+                      <p className="text-2xl font-bold">{stats.totalResponses}</p>
                     </div>
                   </div>
                 </CardContent>
@@ -175,7 +248,7 @@ export default function AdminDashboard() {
                     <DollarSign className="h-8 w-8 text-orange-600" />
                     <div className="ml-4">
                       <p className="text-sm text-gray-600">Revenue</p>
-                      <p className="text-2xl font-bold">₹45,320</p>
+                      <p className="text-2xl font-bold">₹{stats.totalRevenue.toLocaleString()}</p>
                     </div>
                   </div>
                 </CardContent>
@@ -187,36 +260,37 @@ export default function AdminDashboard() {
             <Card>
               <CardHeader className="flex flex-row items-center justify-between">
                 <CardTitle>User Management</CardTitle>
-                <Button 
-                  onClick={() => {
-                    console.log('Add User clicked, opening dialog');
-                    setShowCreateUserDialog(true);
-                    console.log('Dialog state set to true');
-                  }}
-                >
-                  <Plus className="h-4 w-4 mr-2" />
-                  Add User
-                </Button>
+                <div className="flex gap-2">
+                  <Button variant="outline" onClick={() => window.open('/api/admin/export/users', '_blank')}>
+                    <Download className="h-4 w-4 mr-2" />
+                    Export Users
+                  </Button>
+                  <Button onClick={() => setShowCreateUserDialog(true)}>
+                    <Plus className="h-4 w-4 mr-2" />
+                    Add User
+                  </Button>
+                </div>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   {[
-                    { name: "John Doe", email: "john@example.com", type: "Premium" },
-                    { name: "Jane Smith", email: "jane@example.com", type: "Free" },
-                    { name: "Bob Johnson", email: "bob@example.com", type: "Premium" }
+                    { name: "John Doe", email: "john@example.com", type: "Premium", status: "Active" },
+                    { name: "Jane Smith", email: "jane@example.com", type: "Free", status: "Active" },
+                    { name: "Bob Johnson", email: "bob@example.com", type: "Premium", status: "Inactive" }
                   ].map((user, index) => (
                     <div key={index} className="flex items-center justify-between p-4 border rounded-lg">
                       <div>
                         <h3 className="font-medium">{user.name}</h3>
                         <p className="text-sm text-gray-600">{user.email}</p>
                       </div>
-                      <span className={`px-2 py-1 text-xs rounded ${
-                        user.type === 'Premium' 
-                          ? 'bg-blue-100 text-blue-800' 
-                          : 'bg-gray-100 text-gray-800'
-                      }`}>
-                        {user.type}
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <Badge variant={user.type === 'Premium' ? 'default' : 'secondary'}>
+                          {user.type}
+                        </Badge>
+                        <Badge variant={user.status === 'Active' ? 'default' : 'secondary'}>
+                          {user.status}
+                        </Badge>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -228,13 +302,7 @@ export default function AdminDashboard() {
             <Card>
               <CardHeader className="flex flex-row items-center justify-between">
                 <CardTitle>Events & Webinars</CardTitle>
-                <Button 
-                  onClick={() => {
-                    console.log('Create Event clicked, opening dialog');
-                    setShowCreateEventDialog(true);
-                    console.log('Event dialog state set to true');
-                  }}
-                >
+                <Button onClick={() => setShowCreateEventDialog(true)}>
                   <Plus className="h-4 w-4 mr-2" />
                   Create Event
                 </Button>
@@ -258,16 +326,109 @@ export default function AdminDashboard() {
             </Card>
           </TabsContent>
 
+          <TabsContent value="schedule">
+            <Card>
+              <CardHeader>
+                <div className="flex justify-between items-center">
+                  <CardTitle>Event Calendar</CardTitle>
+                  <div className="flex items-center gap-2">
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1))}
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </Button>
+                    <span className="text-lg font-semibold min-w-[140px] text-center">
+                      {currentMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+                    </span>
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1))}
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-7 gap-2 mb-4">
+                  {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
+                    <div key={day} className="text-center font-semibold text-gray-600 py-2">
+                      {day}
+                    </div>
+                  ))}
+                </div>
+                
+                <div className="grid grid-cols-7 gap-2">
+                  {(() => {
+                    const firstDay = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), 1);
+                    const startingDate = new Date(firstDay);
+                    startingDate.setDate(startingDate.getDate() - firstDay.getDay());
+                    
+                    const days = [];
+                    for (let i = 0; i < 42; i++) {
+                      const currentDate = new Date(startingDate);
+                      currentDate.setDate(startingDate.getDate() + i);
+                      
+                      const isCurrentMonth = currentDate.getMonth() === currentMonth.getMonth();
+                      const dayNumber = currentDate.getDate();
+                      const hasEvent = [15, 20, 25].includes(dayNumber) && isCurrentMonth;
+                      
+                      days.push(
+                        <div
+                          key={i}
+                          className={`h-12 border rounded p-2 text-sm cursor-pointer transition-colors ${
+                            hasEvent
+                              ? 'bg-blue-100 border-blue-300 hover:bg-blue-200'
+                              : isCurrentMonth
+                              ? 'hover:bg-gray-50 border-gray-200'
+                              : 'text-gray-400 border-gray-100'
+                          }`}
+                        >
+                          <div className={isCurrentMonth ? 'text-gray-900' : 'text-gray-400'}>
+                            {dayNumber}
+                          </div>
+                          {hasEvent && (
+                            <div className="text-xs bg-blue-500 text-white rounded px-1">
+                              Event
+                            </div>
+                          )}
+                        </div>
+                      );
+                    }
+                    return days;
+                  })()}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
           <TabsContent value="forms">
             <Card>
               <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle>Forms</CardTitle>
-                <Button variant="outline">
+                <CardTitle>Forms & Responses</CardTitle>
+                <Button variant="outline" onClick={() => window.open('/api/admin/export/responses', '_blank')}>
                   <Download className="h-4 w-4 mr-2" />
-                  Export Data
+                  Export Responses
                 </Button>
               </CardHeader>
               <CardContent>
+                <div className="grid md:grid-cols-2 gap-6 mb-6">
+                  <Card>
+                    <CardContent className="p-4 text-center">
+                      <div className="text-2xl font-bold text-blue-600">{stats.totalForms}</div>
+                      <div className="text-sm text-gray-600">Active Forms</div>
+                    </CardContent>
+                  </Card>
+                  <Card>
+                    <CardContent className="p-4 text-center">
+                      <div className="text-2xl font-bold text-green-600">{stats.totalResponses}</div>
+                      <div className="text-sm text-gray-600">Total Responses</div>
+                    </CardContent>
+                  </Card>
+                </div>
                 <div className="space-y-4">
                   {Array.isArray(forms) ? forms.map((form: any) => (
                     <div key={form.id} className="flex items-center justify-between p-4 border rounded-lg">
@@ -275,68 +436,67 @@ export default function AdminDashboard() {
                         <h3 className="font-medium">{form.title}</h3>
                         <p className="text-sm text-gray-600">{form.description}</p>
                       </div>
-                      <Button variant="outline" size="sm">View</Button>
+                      <Button variant="outline" size="sm">
+                        <Eye className="h-4 w-4 mr-2" />
+                        View
+                      </Button>
                     </div>
-                  )) : null}
+                  )) : <div className="text-gray-500">No forms found</div>}
                 </div>
               </CardContent>
             </Card>
           </TabsContent>
 
-          <TabsContent value="payments">
+          <TabsContent value="contacts">
             <Card>
               <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle>Payment Management</CardTitle>
-                <Button variant="outline" onClick={() => window.open('/api/admin/export/payments', '_blank')}>
-                  <Download className="h-4 w-4 mr-2" />
-                  Export Payments
-                </Button>
+                <CardTitle>Contact Management</CardTitle>
+                <div className="flex gap-2">
+                  <Button variant="outline" onClick={() => window.open('/api/admin/export/contacts', '_blank')}>
+                    <Download className="h-4 w-4 mr-2" />
+                    Export Contacts
+                  </Button>
+                  <Button onClick={handleBulkReply}>
+                    <MessageSquare className="h-4 w-4 mr-2" />
+                    Bulk Reply
+                  </Button>
+                </div>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <div className="grid md:grid-cols-2 gap-6 mb-6">
                   <Card>
                     <CardContent className="p-4 text-center">
-                      <div className="text-2xl font-bold text-green-600">₹45,320</div>
-                      <div className="text-sm text-gray-600">Total Revenue</div>
+                      <div className="text-2xl font-bold text-orange-600">{stats.totalContacts}</div>
+                      <div className="text-sm text-gray-600">Total Contacts</div>
                     </CardContent>
                   </Card>
                   <Card>
                     <CardContent className="p-4 text-center">
-                      <div className="text-2xl font-bold text-blue-600">156</div>
-                      <div className="text-sm text-gray-600">Total Payments</div>
-                    </CardContent>
-                  </Card>
-                  <Card>
-                    <CardContent className="p-4 text-center">
-                      <div className="text-2xl font-bold text-orange-600">₹290</div>
-                      <div className="text-sm text-gray-600">Average Payment</div>
+                      <div className="text-2xl font-bold text-red-600">
+                        {Array.isArray(contacts) ? contacts.filter((c: any) => !c.responded).length : 0}
+                      </div>
+                      <div className="text-sm text-gray-600">Pending Responses</div>
                     </CardContent>
                   </Card>
                 </div>
                 <div className="space-y-4">
-                  {[
-                    { id: "PAY001", user: "John Doe", amount: "₹999", date: "2024-01-15", status: "Completed" },
-                    { id: "PAY002", user: "Jane Smith", amount: "₹499", date: "2024-01-14", status: "Completed" },
-                    { id: "PAY003", user: "Bob Johnson", amount: "₹1299", date: "2024-01-13", status: "Pending" }
-                  ].map((payment) => (
-                    <div key={payment.id} className="flex items-center justify-between p-4 border rounded-lg">
+                  {Array.isArray(contacts) ? contacts.slice(0, 10).map((contact: any) => (
+                    <div key={contact.id} className="flex items-center justify-between p-4 border rounded-lg">
                       <div>
-                        <h3 className="font-medium">{payment.id}</h3>
-                        <p className="text-sm text-gray-600">{payment.user}</p>
-                        <p className="text-xs text-gray-500">{payment.date}</p>
+                        <h3 className="font-medium">{contact.name}</h3>
+                        <p className="text-sm text-gray-600">{contact.email}</p>
+                        <p className="text-xs text-gray-500">{contact.message?.substring(0, 100)}...</p>
                       </div>
-                      <div className="text-right">
-                        <div className="font-medium">{payment.amount}</div>
-                        <span className={`text-xs px-2 py-1 rounded ${
-                          payment.status === 'Completed' 
-                            ? 'bg-green-100 text-green-800' 
-                            : 'bg-yellow-100 text-yellow-800'
-                        }`}>
-                          {payment.status}
-                        </span>
+                      <div className="flex items-center gap-2">
+                        <Badge variant={contact.responded ? 'default' : 'destructive'}>
+                          {contact.responded ? 'Replied' : 'Pending'}
+                        </Badge>
+                        <Button variant="outline" size="sm">
+                          <Edit className="h-4 w-4" />
+                        </Button>
                       </div>
                     </div>
-                  ))}
+                  )) : <div className="text-gray-500">No contacts found</div>}
                 </div>
               </CardContent>
             </Card>
@@ -345,19 +505,8 @@ export default function AdminDashboard() {
       </div>
 
       {/* Create User Dialog */}
-      {console.log('Rendering Create User Dialog with state:', showCreateUserDialog)}
       <Dialog open={showCreateUserDialog} onOpenChange={setShowCreateUserDialog}>
-        <DialogContent style={{ 
-          position: 'fixed', 
-          top: '50%', 
-          left: '50%', 
-          transform: 'translate(-50%, -50%)',
-          zIndex: 1000000,
-          background: 'white',
-          border: '2px solid red',
-          padding: '20px',
-          borderRadius: '8px'
-        }}>
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>Create New User</DialogTitle>
             <DialogDescription>Add a new user to the platform</DialogDescription>
@@ -414,24 +563,13 @@ export default function AdminDashboard() {
       </Dialog>
 
       {/* Create Event Dialog */}
-      {console.log('Rendering Create Event Dialog with state:', showCreateEventDialog)}
       <Dialog open={showCreateEventDialog} onOpenChange={setShowCreateEventDialog}>
-        <DialogContent style={{ 
-          position: 'fixed', 
-          top: '50%', 
-          left: '50%', 
-          transform: 'translate(-50%, -50%)',
-          zIndex: 1000000,
-          background: 'white',
-          border: '2px solid blue',
-          padding: '20px',
-          borderRadius: '8px'
-        }}>
+        <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle>Create New Event</DialogTitle>
             <DialogDescription>Create a new webinar or workshop</DialogDescription>
           </DialogHeader>
-          <div className="space-y-4">
+          <div className="grid grid-cols-2 gap-4">
             <div>
               <Label htmlFor="title">Event Title</Label>
               <Input
@@ -442,6 +580,15 @@ export default function AdminDashboard() {
               />
             </div>
             <div>
+              <Label htmlFor="price">Price</Label>
+              <Input
+                id="price"
+                placeholder="₹999 or Free"
+                value={newEvent.price}
+                onChange={(e) => setNewEvent(prev => ({ ...prev, price: e.target.value }))}
+              />
+            </div>
+            <div className="col-span-2">
               <Label htmlFor="description">Description</Label>
               <Textarea
                 id="description"
@@ -469,12 +616,32 @@ export default function AdminDashboard() {
               />
             </div>
             <div>
-              <Label htmlFor="price">Price</Label>
+              <Label htmlFor="maxAttendees">Max Attendees</Label>
               <Input
-                id="price"
-                placeholder="₹999 or Free"
-                value={newEvent.price}
-                onChange={(e) => setNewEvent(prev => ({ ...prev, price: e.target.value }))}
+                id="maxAttendees"
+                type="number"
+                placeholder="50"
+                value={newEvent.maxAttendees}
+                onChange={(e) => setNewEvent(prev => ({ ...prev, maxAttendees: parseInt(e.target.value) || 50 }))}
+              />
+            </div>
+            <div>
+              <Label htmlFor="duration">Duration (minutes)</Label>
+              <Input
+                id="duration"
+                type="number"
+                placeholder="120"
+                value={newEvent.duration}
+                onChange={(e) => setNewEvent(prev => ({ ...prev, duration: parseInt(e.target.value) || 120 }))}
+              />
+            </div>
+            <div className="col-span-2">
+              <Label htmlFor="zoomLink">Zoom Link</Label>
+              <Input
+                id="zoomLink"
+                placeholder="https://zoom.us/j/..."
+                value={newEvent.zoomLink}
+                onChange={(e) => setNewEvent(prev => ({ ...prev, zoomLink: e.target.value }))}
               />
             </div>
           </div>
