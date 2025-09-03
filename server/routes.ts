@@ -394,35 +394,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
         // Send personalized emails based on registration type
         if (registrationType === 'webinar') {
           try {
+            console.log('📧 WEBINAR EMAIL - User from form:', userData.fullName, 'Email from form:', userData.email);
             const emailContent = generateWebinarWelcomeEmail(userData.fullName, userData.email);
             const emailResult = await sendEmail({
-              to: userData.email,
-              from: 'noreply.happinezwithin@gmail.com', // Verified sender email
+              to: userData.email, // This should be the email user entered in form
+              from: 'noreply.happinezwithin@gmail.com',
               subject: emailContent.subject,
               html: emailContent.html,
               text: emailContent.text
             });
             if (emailResult) {
-              console.log('✅ Welcome email sent successfully to:', userData.email);
+              console.log('✅ Welcome email sent successfully to USER EMAIL:', userData.email);
             }
           } catch (emailError) {
             console.error('Failed to send welcome email:', emailError);
           }
         } else if (registrationType === 'consultancy') {
           try {
+            console.log('📧 CONSULTANCY EMAIL - User from form:', userData.fullName, 'Email from form:', userData.email);
             const emailContent = generatePersonalizedConsultancyEmail(
               userData.fullName, 
               userData.email, 
               userData.concernCategory || 'self-growth'
             );
             await sendEmail({
-              to: userData.email,
-              from: 'noreply.happinezwithin@gmail.com', // Verified sender email
+              to: userData.email, // This should be the email user entered in form
+              from: 'noreply.happinezwithin@gmail.com',
               subject: emailContent.subject,
               html: emailContent.html,
               text: emailContent.text
             });
-            console.log('Personalized consultancy email sent successfully to:', userData.email);
+            console.log('✅ Consultancy email sent successfully to USER EMAIL:', userData.email);
           } catch (emailError) {
             console.error('Failed to send consultancy email:', emailError);
           }
