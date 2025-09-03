@@ -6,32 +6,33 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(310, 40%, 98%);
-  --foreground: hsl(245, 25%, 27%);
+  --background: hsl(0, 0%, 99%);
+  --foreground: hsl(222, 25%, 27%);
   --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(245, 25%, 27%);
-  --primary: hsl(270, 70%, 60%);
+  --card-foreground: hsl(222, 25%, 27%);
+  --primary: hsl(220, 70%, 50%);
   --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(280, 65%, 55%);
+  --secondary: hsl(200, 70%, 50%);
   --secondary-foreground: hsl(0, 0%, 100%);
-  --muted: hsl(310, 25%, 95%);
-  --muted-foreground: hsl(245, 15%, 47%);
-  --accent: hsl(310, 35%, 92%);
-  --accent-foreground: hsl(270, 70%, 60%);
-  --border: hsl(310, 30%, 90%);
-  --input: hsl(310, 25%, 95%);
-  --ring: hsl(270, 70%, 60%);
+  --muted: hsl(210, 25%, 95%);
+  --muted-foreground: hsl(222, 15%, 47%);
+  --accent: hsl(210, 35%, 92%);
+  --accent-foreground: hsl(220, 70%, 50%);
+  --border: hsl(214, 30%, 90%);
+  --input: hsl(214, 25%, 95%);
+  --ring: hsl(220, 70%, 50%);
   --radius: 16px;
   --font-sans: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Gujarati', system-ui, sans-serif;
   --font-serif: 'Playfair Display', 'Noto Sans Devanagari', 'Noto Sans Gujarati', serif;
   --font-mono: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Gujarati', system-ui, sans-serif;
   
-  /* New Happinez Within Brand Colors */
-  --gradient-rainbow: linear-gradient(135deg, #ff6b6b 0%, #ffa726 20%, #ffeb3b 40%, #66bb6a 60%, #42a5f5 80%, #ab47bc 100%);
-  --gradient-cta: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
-  --gradient-purple: linear-gradient(135deg, #8b5cf6 0%, #a855f7 50%, #c084fc 100%);
-  --gradient-bg-light: linear-gradient(135deg, #f8f0ff 0%, #ede8ff 50%, #f3e8ff 100%);
-  --color-footer-dark: hsl(220, 25%, 12%);
+  /* Happinez Within Rainbow Brand Colors */
+  --gradient-rainbow: linear-gradient(90deg, #ff4757 0%, #ff6348 16%, #ffa502 32%, #2ed573 48%, #3742fa 64%, #a55eea 80%, #fd79a8 100%);
+  --gradient-logo: linear-gradient(90deg, #ff4757 0%, #ff6348 16%, #ffa502 32%, #2ed573 48%, #3742fa 64%, #a55eea 80%, #fd79a8 100%);
+  --gradient-cta: linear-gradient(135deg, #ff6348 0%, #ff4757 100%);
+  --gradient-soft: linear-gradient(135deg, #fefefe 0%, #f8fafc 50%, #f1f5f9 100%);
+  --gradient-hero: linear-gradient(135deg, rgba(255, 71, 87, 0.05) 0%, rgba(42, 181, 115, 0.05) 50%, rgba(55, 66, 250, 0.05) 100%);
+  --color-footer-dark: hsl(222, 25%, 12%);
 }
 
 .dark {
@@ -57,15 +58,15 @@
 }
 
 body {
-  background: linear-gradient(135deg, #f8f0ff 0%, #ede8ff 50%, #f3e8ff 100%);
+  background: linear-gradient(135deg, #fefefe 0%, #f8fafc 50%, #f1f5f9 100%);
   color: var(--foreground);
   font-family: var(--font-sans);
   min-height: 100vh;
 }
 
-/* Modern calming gradient backgrounds */
+/* Hero section with subtle rainbow gradient */
 .gradient-hero {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--gradient-hero);
   position: relative;
   overflow: hidden;
 }
@@ -77,7 +78,7 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+  background: var(--gradient-hero);
   z-index: 1;
 }
 
@@ -98,7 +99,7 @@ body {
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--gradient-logo);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
