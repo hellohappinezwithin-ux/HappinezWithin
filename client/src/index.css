@@ -1,31 +1,28 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: hsl(45, 25%, 96%);
-  --foreground: hsl(220, 9%, 22%);
+  --background: hsl(210, 40%, 98%);
+  --foreground: hsl(215, 25%, 27%);
   --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(220, 9%, 22%);
-  --primary: hsl(262, 80%, 60%);
+  --card-foreground: hsl(215, 25%, 27%);
+  --primary: hsl(220, 90%, 56%);
   --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(26, 95%, 62%);
+  --secondary: hsl(195, 85%, 41%);
   --secondary-foreground: hsl(0, 0%, 100%);
-  --muted: hsl(45, 15%, 94%);
-  --muted-foreground: hsl(220, 9%, 46%);
-  --accent: hsl(45, 20%, 92%);
-  --accent-foreground: hsl(262, 80%, 60%);
-  --border: hsl(45, 15%, 88%);
-  --input: hsl(45, 15%, 92%);
-  --ring: hsl(262, 80%, 60%);
-  --radius: 12px;
+  --muted: hsl(210, 25%, 95%);
+  --muted-foreground: hsl(215, 15%, 47%);
+  --accent: hsl(210, 35%, 92%);
+  --accent-foreground: hsl(220, 90%, 56%);
+  --border: hsl(210, 30%, 90%);
+  --input: hsl(210, 25%, 95%);
+  --ring: hsl(220, 90%, 56%);
+  --radius: 16px;
   --font-sans: 'Inter', system-ui, sans-serif;
-  --font-serif: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', serif;
   --font-mono: 'Inter', system-ui, sans-serif;
-  --ivory-light: hsl(45, 30%, 98%);
-  --ivory-medium: hsl(45, 25%, 95%);
-  --ivory-dark: hsl(45, 20%, 92%);
 }
 
 .dark {
@@ -51,35 +48,44 @@
 }
 
 body {
-  background: linear-gradient(135deg, var(--ivory-light) 0%, var(--ivory-medium) 100%);
+  background: linear-gradient(135deg, #f8faff 0%, #e6f3ff 100%);
   color: var(--foreground);
   font-family: var(--font-sans);
   min-height: 100vh;
 }
 
-/* Light ivory gradient backgrounds matching original website */
-.gradient-bg {
-  background: linear-gradient(135deg, #f8f5f0 0%, #ede7d9 100%);
-}
-
+/* Modern calming gradient backgrounds */
 .gradient-hero {
-  background: linear-gradient(135deg, #faf8f5 0%, #f0ede7 50%, #e8e2d6 100%);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+  overflow: hidden;
 }
 
-.gradient-ivory {
-  background: linear-gradient(135deg, #faf8f5 0%, #f0ede7 100%);
-}
-
-.gradient-cream {
-  background: linear-gradient(135deg, #f8f5f0 0%, #ede7d9 100%);
+.gradient-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+  z-index: 1;
 }
 
 .gradient-light {
-  background: linear-gradient(135deg, #ffffff 0%, #faf8f5 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+}
+
+.gradient-calm {
+  background: linear-gradient(135deg, #e6f3ff 0%, #cce7ff 100%);
+}
+
+.gradient-soft {
+  background: linear-gradient(135deg, #f0f4ff 0%, #e1ecff 100%);
 }
 
 .gradient-warm {
-  background: linear-gradient(135deg, #f5f2ed 0%, #ebe6d8 100%);
+  background: linear-gradient(135deg, #fff7ed 0%, #ffecd1 100%);
 }
 
 .gradient-text {
@@ -90,12 +96,44 @@ body {
   color: transparent;
 }
 
-.gradient-text-warm {
-  background: linear-gradient(135deg, #8B7355 0%, #A68B5B 100%);
+.gradient-text-ocean {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   color: transparent;
+}
+
+.floating {
+  animation: float 6s ease-in-out infinite;
+}
+
+.floating-delay {
+  animation: float 6s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+.floating-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-30px); }
+}
+
+.pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(102, 126, 234, 0.6); }
 }
 
 .shadow-card {

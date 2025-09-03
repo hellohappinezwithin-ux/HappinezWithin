@@ -40,15 +40,11 @@ export default function Navbar() {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-3" data-testid="nav-logo">
-            <div className="gradient-border-warm">
-              <div className="gradient-border-content p-1">
-                <img 
-                  src={logoUrl} 
-                  alt="Happinez Within Logo" 
-                  className="h-10 w-auto"
-                />
-              </div>
-            </div>
+            <img 
+              src={logoUrl} 
+              alt="Happinez Within Logo" 
+              className="h-12 w-auto filter drop-shadow-sm"
+            />
           </Link>
           
           {/* Desktop Navigation */}

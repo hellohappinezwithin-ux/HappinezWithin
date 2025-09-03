@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { FaInstagram, FaFacebook, FaYoutube, FaLinkedin, FaWhatsapp, FaEnvelope, FaPhone } from 'react-icons/fa';
+import { FaInstagram, FaFacebook, FaYoutube, FaLinkedin, FaEnvelope, FaPhone } from 'react-icons/fa';
 import { SiLinktree } from 'react-icons/si';
 import logoUrl from '../assets/logo.png';
 
@@ -119,12 +119,6 @@ export default function Footer() {
                 <a href="tel:+14705018240" className="flex items-center hover:text-primary transition-colors" data-testid="footer-phone-us">
                   <FaPhone className="h-4 w-4 mr-3" />
                   +1 (470) 501-8240
-                </a>
-              </li>
-              <li>
-                <a href="https://wa.me/919876543210" className="flex items-center hover:text-primary transition-colors" data-testid="footer-whatsapp">
-                  <FaWhatsapp className="h-4 w-4 mr-3" />
-                  WhatsApp Support
                 </a>
               </li>
             </ul>
