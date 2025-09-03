@@ -68,15 +68,16 @@ export default function Navbar() {
             
             <LanguageSwitcher />
             
+            <Button 
+              asChild 
+              className="bg-gradient-to-r from-rose-500 to-pink-500 text-white px-6 py-2 rounded-2xl text-sm hover:from-rose-600 hover:to-pink-600 shadow-sm"
+              data-testid="nav-register-webinar"
+            >
+              <Link href="/events">Register for Webinar</Link>
+            </Button>
+            
             {isAuthenticated ? (
-              <div className="flex items-center gap-4">
-                <Button 
-                  asChild 
-                  className="bg-gradient-to-r from-rose-500 to-pink-500 text-white px-6 py-2 rounded-2xl text-sm hover:from-rose-600 hover:to-pink-600 shadow-sm"
-                  data-testid="nav-register-webinar"
-                >
-                  <Link href="/events">Register for Webinar</Link>
-                </Button>
+              <div className="flex items-center gap-4">{/* Removed the button from here */}
                 
                 {user?.isAdmin && (
                   <Link href="/admin">
@@ -131,27 +132,18 @@ export default function Navbar() {
                 </DropdownMenu>
               </div>
             ) : (
-              <div className="flex items-center gap-3">
-                <Button 
-                  asChild 
-                  className="bg-primary text-white px-6 py-2 rounded-2xl text-sm hover:bg-primary/90"
-                  data-testid="nav-register-webinar"
-                >
-                  <a href="/api/login">Register for Webinar</a>
-                </Button>
-                <Button 
-                  asChild 
-                  variant="ghost"
-                  size="sm"
-                  className="flex items-center gap-2 text-slate-700 hover:text-indigo-600"
-                  data-testid="nav-login"
-                >
-                  <a href="/api/login" className="flex items-center gap-2">
-                    <User className="h-4 w-4" />
-                    <span className="heading-secondary">Login</span>
-                  </a>
-                </Button>
-              </div>
+              <Button 
+                asChild 
+                variant="ghost"
+                size="sm"
+                className="flex items-center gap-2 text-slate-700 hover:text-indigo-600"
+                data-testid="nav-login"
+              >
+                <a href="/api/login" className="flex items-center gap-2">
+                  <User className="h-4 w-4" />
+                  <span className="heading-secondary">Login</span>
+                </a>
+              </Button>
             )}
             
           </div>
@@ -186,6 +178,14 @@ export default function Navbar() {
                     {item.name}
                   </Link>
                 ))}
+                
+                <Button 
+                  asChild 
+                  className="w-full bg-gradient-to-r from-rose-500 to-pink-500 text-white hover:from-rose-600 hover:to-pink-600 rounded-lg py-3 text-base font-medium shadow-sm mt-4"
+                  data-testid="nav-mobile-register-webinar-always"
+                >
+                  <Link href="/events" onClick={() => setIsOpen(false)}>Register for Webinar</Link>
+                </Button>
                 
                 {isAuthenticated ? (
                   <div className="pt-4 border-t border-slate-200 bg-slate-50 rounded-lg p-3 mt-4">
@@ -235,15 +235,8 @@ export default function Navbar() {
                     </a>
                   </div>
                 ) : (
-                  <div className="pt-4 border-t border-slate-200 bg-slate-50 rounded-lg p-4 mt-4">
+                  <div className="pt-4 border-t border-slate-200 bg-slate-50 rounded-lg p-4 mt-4">{/* Removed duplicate register button */}
                     <div className="space-y-3">
-                      <Button 
-                        asChild 
-                        className="w-full bg-gradient-to-r from-rose-500 to-pink-500 text-white hover:from-rose-600 hover:to-pink-600 rounded-lg py-3 text-base font-medium shadow-sm"
-                        data-testid="nav-mobile-register-webinar"
-                      >
-                        <a href="/api/login">Register for Webinar</a>
-                      </Button>
                       <Button 
                         asChild 
                         variant="outline"
