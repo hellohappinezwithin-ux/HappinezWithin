@@ -187,7 +187,13 @@ export default function AdminDashboard() {
             <Card>
               <CardHeader className="flex flex-row items-center justify-between">
                 <CardTitle>User Management</CardTitle>
-                <Button onClick={() => setShowCreateUserDialog(true)}>
+                <Button 
+                  onClick={() => {
+                    console.log('Add User clicked, opening dialog');
+                    setShowCreateUserDialog(true);
+                    console.log('Dialog state set to true');
+                  }}
+                >
                   <Plus className="h-4 w-4 mr-2" />
                   Add User
                 </Button>
@@ -222,7 +228,13 @@ export default function AdminDashboard() {
             <Card>
               <CardHeader className="flex flex-row items-center justify-between">
                 <CardTitle>Events & Webinars</CardTitle>
-                <Button onClick={() => setShowCreateEventDialog(true)}>
+                <Button 
+                  onClick={() => {
+                    console.log('Create Event clicked, opening dialog');
+                    setShowCreateEventDialog(true);
+                    console.log('Event dialog state set to true');
+                  }}
+                >
                   <Plus className="h-4 w-4 mr-2" />
                   Create Event
                 </Button>
@@ -333,8 +345,19 @@ export default function AdminDashboard() {
       </div>
 
       {/* Create User Dialog */}
+      {console.log('Rendering Create User Dialog with state:', showCreateUserDialog)}
       <Dialog open={showCreateUserDialog} onOpenChange={setShowCreateUserDialog}>
-        <DialogContent>
+        <DialogContent style={{ 
+          position: 'fixed', 
+          top: '50%', 
+          left: '50%', 
+          transform: 'translate(-50%, -50%)',
+          zIndex: 1000000,
+          background: 'white',
+          border: '2px solid red',
+          padding: '20px',
+          borderRadius: '8px'
+        }}>
           <DialogHeader>
             <DialogTitle>Create New User</DialogTitle>
             <DialogDescription>Add a new user to the platform</DialogDescription>
@@ -391,8 +414,19 @@ export default function AdminDashboard() {
       </Dialog>
 
       {/* Create Event Dialog */}
+      {console.log('Rendering Create Event Dialog with state:', showCreateEventDialog)}
       <Dialog open={showCreateEventDialog} onOpenChange={setShowCreateEventDialog}>
-        <DialogContent>
+        <DialogContent style={{ 
+          position: 'fixed', 
+          top: '50%', 
+          left: '50%', 
+          transform: 'translate(-50%, -50%)',
+          zIndex: 1000000,
+          background: 'white',
+          border: '2px solid blue',
+          padding: '20px',
+          borderRadius: '8px'
+        }}>
           <DialogHeader>
             <DialogTitle>Create New Event</DialogTitle>
             <DialogDescription>Create a new webinar or workshop</DialogDescription>
