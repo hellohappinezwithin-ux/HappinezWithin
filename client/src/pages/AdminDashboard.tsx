@@ -1170,7 +1170,7 @@ export default function AdminDashboard() {
               </CardHeader>
               <CardContent className="p-6">
                 <div className="space-y-4">
-                  {webinars.slice(0, 3).map((webinar: any) => (
+                  {Array.isArray(webinars) && webinars.slice(0, 3).map((webinar: any) => (
                     <div key={webinar.id} className="flex items-center justify-between p-4 border border-cyan-200 rounded-lg hover:bg-cyan-50 transition-colors">
                       <div className="flex items-center gap-4">
                         <div className="w-12 h-12 bg-gradient-to-r from-teal-400 to-cyan-500 rounded-full flex items-center justify-center text-white font-semibold">

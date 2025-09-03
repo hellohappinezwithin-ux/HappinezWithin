@@ -567,6 +567,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Add alias route for webinar-registrations to match frontend expectations
+  app.get('/api/webinar-registrations', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      
+      if (!user?.isAdmin) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+
+      const registrations = await storage.getAllWebinarRegistrations();
+      res.json(registrations);
+    } catch (error) {
+      console.error("Error fetching webinar registrations:", error);
+      res.status(500).json({ message: "Failed to fetch registrations" });
+    }
+  });
+
   // Contact routes
   app.post('/api/contact', async (req, res) => {
     try {
