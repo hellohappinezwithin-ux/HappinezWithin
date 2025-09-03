@@ -83,7 +83,7 @@ export default function Navbar() {
                     <Button variant="ghost" size="sm" className="relative h-8 w-8 rounded-full" data-testid="nav-user-menu">
                       <Avatar className="h-8 w-8">
                         <AvatarImage src={user?.profileImageUrl || ""} />
-                        <AvatarFallback className="gradient-bg text-white">
+                        <AvatarFallback className="bg-primary text-white">
                           {user?.firstName?.[0] || user?.email?.[0]?.toUpperCase() || "U"}
                         </AvatarFallback>
                       </Avatar>
@@ -121,7 +121,7 @@ export default function Navbar() {
               <div className="flex items-center gap-3">
                 <Button 
                   asChild 
-                  className="glass-button px-6 py-2 rounded-2xl text-sm"
+                  className="bg-primary text-white px-6 py-2 rounded-2xl text-sm hover:bg-primary/90"
                   data-testid="nav-register-webinar"
                 >
                   <a href="/api/login">Register for Webinar</a>
@@ -173,7 +173,7 @@ export default function Navbar() {
                     <div className="flex items-center gap-3 px-3 py-2">
                       <Avatar className="h-8 w-8">
                         <AvatarImage src={user?.profileImageUrl || ""} />
-                        <AvatarFallback className="btn-gradient text-white">
+                        <AvatarFallback className="bg-primary text-white">
                           {user?.firstName?.[0] || user?.email?.[0]?.toUpperCase() || "U"}
                         </AvatarFallback>
                       </Avatar>
@@ -220,7 +220,7 @@ export default function Navbar() {
                     <div className="space-y-2">
                       <Button 
                         asChild 
-                        className="w-full btn-cta-orange text-white"
+                        className="w-full bg-primary text-white hover:bg-primary/90"
                         data-testid="nav-mobile-register-webinar"
                       >
                         <a href="/api/login">Register for Webinar</a>

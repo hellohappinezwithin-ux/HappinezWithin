@@ -42,39 +42,21 @@ function Router() {
       <Navbar />
       <main className="flex-1">
         <Switch>
-          {!isAuthenticated ? (
+          <Route path="/" component={Landing} />
+          <Route path="/about" component={About} />
+          <Route path="/services" component={Services} />
+          <Route path="/events" component={Events} />
+          <Route path="/contact" component={Contact} />
+          <Route path="/personal-consultancy" component={PersonalConsultancy} />
+          <Route path="/webinar-registration" component={WebinarRegistration} />
+          <Route path="/event-registration" component={EventRegistration} />
+          <Route path="/register" component={UnifiedRegistration} />
+          <Route path="/payment" component={PaymentPage} />
+          <Route path="/registration-success" component={RegistrationSuccess} />
+          <Route path="/privacy-policy" component={PrivacyPolicy} />
+          <Route path="/refund-policy" component={RefundPolicy} />
+          {isAuthenticated && (
             <>
-              <Route path="/" component={Landing} />
-              <Route path="/about" component={About} />
-              <Route path="/services" component={Services} />
-              <Route path="/events" component={Events} />
-
-              <Route path="/contact" component={Contact} />
-              <Route path="/personal-consultancy" component={PersonalConsultancy} />
-              <Route path="/webinar-registration" component={WebinarRegistration} />
-              <Route path="/event-registration" component={EventRegistration} />
-              <Route path="/register" component={UnifiedRegistration} />
-              <Route path="/payment" component={PaymentPage} />
-              <Route path="/registration-success" component={RegistrationSuccess} />
-              <Route path="/privacy-policy" component={PrivacyPolicy} />
-              <Route path="/refund-policy" component={RefundPolicy} />
-            </>
-          ) : (
-            <>
-              <Route path="/" component={Home} />
-              <Route path="/about" component={About} />
-              <Route path="/services" component={Services} />
-              <Route path="/events" component={Events} />
-
-              <Route path="/contact" component={Contact} />
-              <Route path="/personal-consultancy" component={PersonalConsultancy} />
-              <Route path="/webinar-registration" component={WebinarRegistration} />
-              <Route path="/event-registration" component={EventRegistration} />
-              <Route path="/register" component={UnifiedRegistration} />
-              <Route path="/payment" component={PaymentPage} />
-              <Route path="/registration-success" component={RegistrationSuccess} />
-              <Route path="/privacy-policy" component={PrivacyPolicy} />
-              <Route path="/refund-policy" component={RefundPolicy} />
               <Route path="/dashboard" component={UserDashboard} />
               {user?.isAdmin && (
                 <>
