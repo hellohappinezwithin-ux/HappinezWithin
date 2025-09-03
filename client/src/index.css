@@ -175,15 +175,15 @@ body {
 
 @keyframes float-slow {
   0%, 100% { 
-    transform: translateY(0px) translateX(0px) scale(1) rotate(0deg);
+    transform: translateY(0px) translateX(0px) scale(1);
     opacity: 0.5;
   }
   33% { 
-    transform: translateY(-20px) translateX(15px) scale(1.15) rotate(120deg);
+    transform: translateY(-20px) translateX(15px) scale(1.05);
     opacity: 0.8;
   }
   66% { 
-    transform: translateY(-35px) translateX(-10px) scale(0.85) rotate(240deg);
+    transform: translateY(-35px) translateX(-10px) scale(0.95);
     opacity: 0.6;
   }
 }
