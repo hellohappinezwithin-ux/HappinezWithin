@@ -75,7 +75,6 @@ export default function AdminDashboard() {
         const data = await formApi.getAll();
         return Array.isArray(data) ? data : [];
       } catch (error) {
-        console.error("Error fetching forms:", error);
         return [];
       }
     },
@@ -89,7 +88,6 @@ export default function AdminDashboard() {
         const data = await response.json();
         return Array.isArray(data) ? data : [];
       } catch (error) {
-        console.error("Error fetching responses:", error);
         return [];
       }
     },
@@ -108,7 +106,6 @@ export default function AdminDashboard() {
         const data = await response.json();
         return Array.isArray(data) ? data : [];
       } catch (error) {
-        console.error("Error fetching registrations:", error);
         return [];
       }
     },

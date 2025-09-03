@@ -269,7 +269,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ message: "Webinar deleted successfully" });
     } catch (error) {
       console.error("Error deleting webinar:", error);
-      res.status(400).json({ message: "Failed to delete webinar", error: error.message });
+      res.status(400).json({ message: "Failed to delete webinar", error: error instanceof Error ? error.message : String(error) });
     }
   });
 

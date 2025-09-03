@@ -107,7 +107,6 @@ export default function EventRegistration() {
         description: "Please try again or contact support if the issue persists.",
         variant: "destructive",
       });
-      console.error("Registration error:", error);
     },
   });
 
