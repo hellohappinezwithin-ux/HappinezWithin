@@ -14,10 +14,21 @@ if (!process.env.REPLIT_DOMAINS) {
 
 const getOidcConfig = memoize(
   async () => {
-    return await client.discovery(
-      new URL(process.env.ISSUER_URL ?? "https://replit.com/oidc"),
-      process.env.REPL_ID!
-    );
+    try {
+      const issuerUrl = process.env.ISSUER_URL ?? "https://replit.com/oidc";
+      console.log(`🔐 Initializing OIDC with issuer: ${issuerUrl}, client_id: ${process.env.REPL_ID}`);
+      
+      const config = await client.discovery(
+        new URL(issuerUrl),
+        process.env.REPL_ID!
+      );
+      
+      console.log("✅ OIDC configuration successful");
+      return config;
+    } catch (error) {
+      console.error("❌ Failed to initialize OIDC configuration:", error);
+      throw error;
+    }
   },
   { maxAge: 3600 * 1000 }
 );
@@ -31,6 +42,10 @@ export function getSession() {
     ttl: sessionTtl,
     tableName: "sessions",
   });
+  
+  // Determine if we're in production/secure environment
+  const isProduction = process.env.NODE_ENV === 'production' || process.env.REPLIT_DEPLOYMENT === '1';
+  
   return session({
     secret: process.env.SESSION_SECRET!,
     store: sessionStore,
@@ -38,8 +53,9 @@ export function getSession() {
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
-      secure: true,
+      secure: isProduction, // Only require HTTPS in production
       maxAge: sessionTtl,
+      sameSite: isProduction ? 'none' : 'lax', // Allow cross-site in production for OAuth
     },
   });
 }
@@ -130,17 +146,31 @@ export async function setupAuth(app: Express) {
 export const isAuthenticated: RequestHandler = async (req, res, next) => {
   const user = req.user as any;
 
-  if (!req.isAuthenticated() || !user.expires_at) {
+  // Check if user is authenticated at all
+  if (!req.isAuthenticated()) {
+    console.log("🔒 Authentication check failed: User not authenticated");
+    return res.status(401).json({ message: "Unauthorized" });
+  }
+
+  // Check if user object exists and has required fields
+  if (!user || !user.expires_at) {
+    console.log("🔒 Authentication check failed: Missing user data or expiration");
     return res.status(401).json({ message: "Unauthorized" });
   }
 
   const now = Math.floor(Date.now() / 1000);
+  
+  // If token is still valid, proceed
   if (now <= user.expires_at) {
+    console.log(`✅ Authentication successful for user: ${user.claims?.email || 'unknown'}`);
     return next();
   }
 
+  console.log("🔄 Token expired, attempting refresh...");
+  
   const refreshToken = user.refresh_token;
   if (!refreshToken) {
+    console.log("❌ No refresh token available");
     res.status(401).json({ message: "Unauthorized" });
     return;
   }
@@ -149,8 +179,10 @@ export const isAuthenticated: RequestHandler = async (req, res, next) => {
     const config = await getOidcConfig();
     const tokenResponse = await client.refreshTokenGrant(config, refreshToken);
     updateUserSession(user, tokenResponse);
+    console.log("✅ Token refresh successful");
     return next();
   } catch (error) {
+    console.error("❌ Token refresh failed:", error);
     res.status(401).json({ message: "Unauthorized" });
     return;
   }
