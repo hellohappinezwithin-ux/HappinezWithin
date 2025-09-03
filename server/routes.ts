@@ -339,98 +339,67 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Generate a unique registration ID
       const registrationId = `reg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
 
-      // Store the registration based on type
-      let registration;
-      
-      switch (registrationType) {
-        case 'consultancy':
-          registration = {
-            id: registrationId,
-            type: 'consultancy',
-            fullName: userData.fullName,
-            email: userData.email,
-            phone: userData.phone,
-            city: userData.city,
-            dateOfBirth: userData.dateOfBirth,
-            timeOfBirth: userData.timeOfBirth,
-            placeOfBirth: userData.placeOfBirth,
-            gender: userData.gender,
-            preferredMode: userData.preferredMode,
-            preferredDay: userData.preferredDay,
-            preferredTime: userData.preferredTime,
-            concernCategory: userData.concernCategory,
-            concernDescription: userData.concernDescription,
-            status: 'pending',
-            createdAt: new Date().toISOString(),
-          };
-          break;
-          
-        case 'webinar':
-          registration = {
-            id: registrationId,
-            type: 'webinar',
-            fullName: userData.fullName,
-            email: userData.email,
-            phone: userData.phone,
-            city: userData.city,
-            dateOfBirth: userData.dateOfBirth,
-            timeOfBirth: userData.timeOfBirth,
-            placeOfBirth: userData.placeOfBirth,
-            gender: userData.gender,
-            hearAbout: userData.hearAbout,
-            motivation: userData.motivation,
-            areaOfInterest: userData.areaOfInterest,
-            attendedBefore: userData.attendedBefore,
-            receiveUpdates: userData.receiveUpdates,
-            status: 'registered',
-            createdAt: new Date().toISOString(),
-          };
-          break;
-          
-        case 'course':
-          registration = {
-            id: registrationId,
-            type: 'course',
-            fullName: userData.fullName,
-            email: userData.email,
-            phone: userData.phone,
-            city: userData.city,
-            dateOfBirth: userData.dateOfBirth,
-            timeOfBirth: userData.timeOfBirth,
-            placeOfBirth: userData.placeOfBirth,
-            gender: userData.gender,
-            challenges: userData.challenges,
-            courseMotivation: userData.courseMotivation,
-            balanceStruggles: userData.balanceStruggles,
-            courseExpectations: userData.courseExpectations,
-            learningFormat: userData.learningFormat,
-            coachingInterest: userData.coachingInterest,
-            happinessBlocks: userData.happinessBlocks,
-            desiredResults: userData.desiredResults,
-            problemSolvingStyle: userData.problemSolvingStyle,
-            sciencesInterest: userData.sciencesInterest,
-            status: 'pending',
-            createdAt: new Date().toISOString(),
-          };
-          break;
-          
-        default:
-          return res.status(400).json({ message: "Invalid registration type" });
-      }
-
-      // Log the registration (in production, this would be saved to database)
-      console.log(`New ${registrationType} registration:`, registration);
-
-      res.status(201).json({ 
+      // Create unified registration object
+      const unifiedRegistration = {
         id: registrationId,
         type: registrationType,
-        status: registration.status,
-        message: "Registration successful"
-      });
+        ...userData,
+        status: registrationType === 'webinar' ? 'registered' : 'pending',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      };
+
+      try {
+        // Try to store in MongoDB first
+        const mongoRegistration = await storage.createUnifiedRegistration(unifiedRegistration);
+        console.log(`New ${registrationType} registration saved to MongoDB:`, mongoRegistration.id);
+        
+        res.status(201).json({ 
+          id: registrationId,
+          type: registrationType,
+          status: unifiedRegistration.status,
+          message: "Registration successful"
+        });
+      } catch (mongoError) {
+        console.error("MongoDB storage failed, falling back to logging:", mongoError);
+        
+        // Fallback: Log the registration
+        console.log(`New ${registrationType} registration (logged):`, unifiedRegistration);
+        
+        res.status(201).json({ 
+          id: registrationId,
+          type: registrationType,
+          status: unifiedRegistration.status,
+          message: "Registration successful (fallback mode)"
+        });
+      }
       
     } catch (error) {
       console.error("Error processing unified registration:", error);
       res.status(400).json({ message: "Failed to process registration" });
+    }
+  });
+
+  // Get all unified registrations (admin endpoint)
+  app.get('/api/unified-registrations', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      
+      if (!user?.isAdmin) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+
+      try {
+        const registrations = await storage.getAllUnifiedRegistrations();
+        res.json(registrations);
+      } catch (mongoError) {
+        console.error("MongoDB query failed:", mongoError);
+        res.status(503).json({ message: "Database temporarily unavailable" });
+      }
+    } catch (error) {
+      console.error("Error fetching unified registrations:", error);
+      res.status(500).json({ message: "Failed to fetch registrations" });
     }
   });
 

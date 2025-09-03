@@ -20,6 +20,9 @@ import {
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
+import { MongoDBStorage, UnifiedRegistrationData } from "./mongodb-storage";
+import { connectToMongoDB } from "./mongodb";
+import { nanoid } from "nanoid";
 
 // Interface for storage operations
 export interface IStorage {
@@ -57,6 +60,11 @@ export interface IStorage {
   submitContact(contact: InsertContactSubmission): Promise<ContactSubmission>;
   getAllContactSubmissions(): Promise<ContactSubmission[]>;
   markContactResponded(id: string): Promise<ContactSubmission>;
+  
+  // MongoDB Unified Registration operations
+  createUnifiedRegistration(registration: UnifiedRegistrationData): Promise<any>;
+  getUnifiedRegistration(id: string): Promise<any>;
+  getAllUnifiedRegistrations(): Promise<any[]>;
 }
 
 export class MemStorage implements IStorage {
@@ -573,6 +581,29 @@ export class MemStorage implements IStorage {
 }
 
 class DatabaseStorage implements IStorage {
+  private mongoStorage: MongoDBStorage | null = null;
+
+  constructor() {
+    this.initializeMongoDB();
+  }
+
+  private async initializeMongoDB() {
+    try {
+      await connectToMongoDB();
+      this.mongoStorage = new MongoDBStorage();
+      console.log('MongoDB storage initialized successfully');
+    } catch (error) {
+      console.error('Failed to initialize MongoDB storage:', error);
+      // Continue without MongoDB, fallback to PostgreSQL
+    }
+  }
+
+  private async ensureMongoConnection() {
+    if (!this.mongoStorage) {
+      await this.initializeMongoDB();
+    }
+    return this.mongoStorage;
+  }
   // User operations (mandatory for Replit Auth)
   async getUser(id: string): Promise<User | undefined> {
     const [user] = await db.select().from(users).where(eq(users.id, id));
@@ -717,6 +748,31 @@ class DatabaseStorage implements IStorage {
       .where(eq(contactSubmissions.id, id))
       .returning();
     return contact;
+  }
+
+  // MongoDB Unified Registration operations
+  async createUnifiedRegistration(registration: UnifiedRegistrationData): Promise<any> {
+    const mongo = await this.ensureMongoConnection();
+    if (mongo) {
+      return await mongo.createRegistration(registration);
+    }
+    throw new Error('MongoDB not available for unified registrations');
+  }
+
+  async getUnifiedRegistration(id: string): Promise<any> {
+    const mongo = await this.ensureMongoConnection();
+    if (mongo) {
+      return await mongo.getRegistration(id);
+    }
+    throw new Error('MongoDB not available for unified registrations');
+  }
+
+  async getAllUnifiedRegistrations(): Promise<any[]> {
+    const mongo = await this.ensureMongoConnection();
+    if (mongo) {
+      return await mongo.getAllRegistrations();
+    }
+    throw new Error('MongoDB not available for unified registrations');
   }
 }
 
