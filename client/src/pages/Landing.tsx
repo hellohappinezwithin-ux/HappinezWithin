@@ -161,8 +161,8 @@ export default function Landing() {
 
   // Remove sample testimonials - will be replaced with real testimonials later
 
-  // Use real events from API with type safety
-  const upcomingEvents = Array.isArray(eventsData) ? eventsData.slice(0, 3) : [];
+  // Only show admin-created webinars, limit to 4 for landing page
+  const upcomingEvents = Array.isArray(eventsData) ? eventsData.filter(event => event.isActive).slice(0, 4) : [];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-orange-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">

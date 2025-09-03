@@ -29,17 +29,6 @@ export default function Events() {
 
 
 
-  const recentActivities = [
-    {
-      id: 1,
-      title: "Life Transformation Seminar",
-      description: "3-day intensive program that transformed 150+ lives with practical healing techniques.",
-      date: "Wednesday, July 9, 2025",
-      attendees: 150,
-      rating: 4.9,
-      image: "https://images.unsplash.com/photo-1559027615-cd4628902d4a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400"
-    }
-  ];
 
   if (isLoading) {
     return (
@@ -190,49 +179,6 @@ export default function Events() {
           </section>
         )}
 
-        {/* Recent Activities */}
-        <section className="mb-16">
-          <h2 className="text-3xl font-bold text-center mb-12 gradient-text">{t('events.recent')}</h2>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {recentActivities.map((activity) => (
-              <Card key={activity.id} className="shadow-card overflow-hidden" data-testid={`recent-activity-${activity.id}`}>
-                <img 
-                  src={activity.image} 
-                  alt={activity.title}
-                  className="w-full h-48 object-cover"
-                />
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-2 mb-4">
-                    <div className="flex items-center gap-1">
-                      {[...Array(5)].map((_, i) => (
-                        <Star 
-                          key={i} 
-                          className={`h-4 w-4 ${i < Math.floor(activity.rating) ? 'text-pink-500 fill-current' : 'text-gray-300'}`} 
-                        />
-                      ))}
-                      <span className="text-sm font-medium ml-1">{activity.rating}</span>
-                    </div>
-                  </div>
-                  
-                  <h3 className="text-xl font-bold mb-3">{activity.title}</h3>
-                  <p className="text-muted-foreground mb-4 text-sm leading-relaxed">{activity.description}</p>
-                  
-                  <div className="flex items-center justify-between text-sm text-muted-foreground">
-                    <div className="flex items-center gap-2">
-                      <Calendar className="h-4 w-4" />
-                      <span>{activity.date}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Users className="h-4 w-4" />
-                      <span>{activity.attendees} attended</span>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </section>
 
         {/* Event Benefits */}
         <section className="mb-16">
