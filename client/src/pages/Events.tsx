@@ -93,7 +93,69 @@ export default function Events() {
           </div>
         </section>
 
-
+        {/* Backend Created Events/Webinars */}
+        {Array.isArray(webinars) && webinars.length > 0 && (
+          <section className="mb-16">
+            <h2 className="text-3xl font-bold text-center mb-12 gradient-text">Upcoming Events</h2>
+            
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {webinars.map((webinar: Webinar) => (
+                <Card key={webinar.id} className="shadow-card card-hover" data-testid={`event-${webinar.id}`}>
+                  {webinar.imagePath && (
+                    <img 
+                      src={webinar.imagePath} 
+                      alt={webinar.title}
+                      className="w-full h-48 object-cover"
+                    />
+                  )}
+                  <CardContent className="p-6">
+                    <div className="flex items-center gap-2 mb-4">
+                      <Badge className="bg-primary text-primary-foreground">
+                        {webinar.isOnline ? 'Online' : 'In-Person'}
+                      </Badge>
+                      {webinar.isFeatured && (
+                        <Badge variant="secondary">⭐ Featured</Badge>
+                      )}
+                      <Badge className="bg-green-100 text-green-700">{webinar.price}</Badge>
+                    </div>
+                    
+                    <h3 className="text-xl font-bold mb-3">{webinar.title}</h3>
+                    <p className="text-muted-foreground mb-4 text-sm leading-relaxed">{webinar.description}</p>
+                    
+                    <div className="space-y-2 mb-6">
+                      <div className="flex items-center gap-2 text-sm">
+                        <Calendar className="h-4 w-4 text-primary" />
+                        <span>{new Date(webinar.date).toLocaleDateString()}</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-sm">
+                        <Clock className="h-4 w-4 text-primary" />
+                        <span>{webinar.duration} minutes</span>
+                      </div>
+                      {webinar.maxAttendees && (
+                        <div className="flex items-center gap-2 text-sm">
+                          <Users className="h-4 w-4 text-primary" />
+                          <span>Max {webinar.maxAttendees} attendees</span>
+                        </div>
+                      )}
+                      {webinar.location && (
+                        <div className="flex items-center gap-2 text-sm">
+                          <MapPin className="h-4 w-4 text-primary" />
+                          <span>{webinar.location}</span>
+                        </div>
+                      )}
+                    </div>
+                    
+                    <div className="flex gap-2">
+                      <Button className="flex-1 gradient-bg text-white">
+                        {webinar.ctaButtonText || 'Register Now'}
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Recent Activities */}
         <section className="mb-16">
