@@ -35,10 +35,9 @@ export async function sendEmail(params: EmailParams): Promise<boolean> {
       msg.text = params.text;
     }
 
-    // Use a default verified sender if the from address is not verified
-    if (params.from.includes('happinezwithin.com')) {
-      // For now, use the SendGrid API key owner's email or a verified sender
-      msg.from = 'admin@happinezwithin.com'; // This should be changed to a verified domain
+    // Ensure we use the verified Gmail sender address
+    if (params.from.includes('happinezwithin') && !params.from.includes('gmail.com')) {
+      msg.from = 'noreply.happinezwithin@gmail.com'; // Use verified Gmail address
     }
     
     console.log('Attempting to send email to:', params.to, 'from:', msg.from);
