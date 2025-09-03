@@ -504,153 +504,193 @@ export default function AdminDashboard() {
         </Tabs>
       </div>
 
-      {/* Create User Dialog */}
-      <Dialog open={showCreateUserDialog} onOpenChange={setShowCreateUserDialog}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Create New User</DialogTitle>
-            <DialogDescription>Add a new user to the platform</DialogDescription>
-          </DialogHeader>
-          <div className="space-y-4">
-            <div>
-              <Label htmlFor="name">Full Name</Label>
-              <Input
-                id="name"
-                placeholder="Enter full name"
-                value={newUser.name}
-                onChange={(e) => setNewUser(prev => ({ ...prev, name: e.target.value }))}
-              />
+      {/* Create User Modal - Simple Custom Modal */}
+      {showCreateUserDialog && (
+        <div 
+          className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[9999]"
+          onClick={() => setShowCreateUserDialog(false)}
+        >
+          <div 
+            className="bg-white p-6 rounded-lg shadow-xl max-w-md w-full mx-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 className="text-xl font-bold mb-4">Create New User</h2>
+            <p className="text-gray-600 mb-4">Add a new user to the platform</p>
+            
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium mb-1">Full Name</label>
+                <input
+                  type="text"
+                  className="w-full p-2 border rounded"
+                  placeholder="Enter full name"
+                  value={newUser.name}
+                  onChange={(e) => setNewUser(prev => ({ ...prev, name: e.target.value }))}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Email</label>
+                <input
+                  type="email"
+                  className="w-full p-2 border rounded"
+                  placeholder="user@example.com"
+                  value={newUser.email}
+                  onChange={(e) => setNewUser(prev => ({ ...prev, email: e.target.value }))}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Password</label>
+                <input
+                  type="password"
+                  className="w-full p-2 border rounded"
+                  placeholder="Enter password"
+                  value={newUser.password}
+                  onChange={(e) => setNewUser(prev => ({ ...prev, password: e.target.value }))}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">User Type</label>
+                <select
+                  className="w-full p-2 border rounded"
+                  value={newUser.type}
+                  onChange={(e) => setNewUser(prev => ({ ...prev, type: e.target.value }))}
+                >
+                  <option value="Free">Free</option>
+                  <option value="Premium">Premium</option>
+                  <option value="Admin">Admin</option>
+                </select>
+              </div>
             </div>
-            <div>
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="user@example.com"
-                value={newUser.email}
-                onChange={(e) => setNewUser(prev => ({ ...prev, email: e.target.value }))}
-              />
-            </div>
-            <div>
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                type="password"
-                placeholder="Enter password"
-                value={newUser.password}
-                onChange={(e) => setNewUser(prev => ({ ...prev, password: e.target.value }))}
-              />
-            </div>
-            <div>
-              <Label htmlFor="type">User Type</Label>
-              <Select value={newUser.type} onValueChange={(value) => setNewUser(prev => ({ ...prev, type: value }))}>
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="Free">Free</SelectItem>
-                  <SelectItem value="Premium">Premium</SelectItem>
-                  <SelectItem value="Admin">Admin</SelectItem>
-                </SelectContent>
-              </Select>
+            
+            <div className="flex justify-end gap-2 mt-6">
+              <button 
+                className="px-4 py-2 border rounded hover:bg-gray-50"
+                onClick={() => setShowCreateUserDialog(false)}
+              >
+                Cancel
+              </button>
+              <button 
+                className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+                onClick={handleCreateUser}
+              >
+                Create User
+              </button>
             </div>
           </div>
-          <div className="flex justify-end gap-2 mt-4">
-            <Button variant="outline" onClick={() => setShowCreateUserDialog(false)}>Cancel</Button>
-            <Button onClick={handleCreateUser}>Create User</Button>
-          </div>
-        </DialogContent>
-      </Dialog>
+        </div>
+      )}
 
-      {/* Create Event Dialog */}
-      <Dialog open={showCreateEventDialog} onOpenChange={setShowCreateEventDialog}>
-        <DialogContent className="max-w-2xl">
-          <DialogHeader>
-            <DialogTitle>Create New Event</DialogTitle>
-            <DialogDescription>Create a new webinar or workshop</DialogDescription>
-          </DialogHeader>
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <Label htmlFor="title">Event Title</Label>
-              <Input
-                id="title"
-                placeholder="Enter event title"
-                value={newEvent.title}
-                onChange={(e) => setNewEvent(prev => ({ ...prev, title: e.target.value }))}
-              />
+      {/* Create Event Modal - Simple Custom Modal */}
+      {showCreateEventDialog && (
+        <div 
+          className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[9999]"
+          onClick={() => setShowCreateEventDialog(false)}
+        >
+          <div 
+            className="bg-white p-6 rounded-lg shadow-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 className="text-xl font-bold mb-4">Create New Event</h2>
+            <p className="text-gray-600 mb-4">Create a new webinar or workshop</p>
+            
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium mb-1">Event Title</label>
+                <input
+                  type="text"
+                  className="w-full p-2 border rounded"
+                  placeholder="Enter event title"
+                  value={newEvent.title}
+                  onChange={(e) => setNewEvent(prev => ({ ...prev, title: e.target.value }))}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Price</label>
+                <input
+                  type="text"
+                  className="w-full p-2 border rounded"
+                  placeholder="₹999 or Free"
+                  value={newEvent.price}
+                  onChange={(e) => setNewEvent(prev => ({ ...prev, price: e.target.value }))}
+                />
+              </div>
+              <div className="col-span-2">
+                <label className="block text-sm font-medium mb-1">Description</label>
+                <textarea
+                  className="w-full p-2 border rounded"
+                  rows={3}
+                  placeholder="Enter event description"
+                  value={newEvent.description}
+                  onChange={(e) => setNewEvent(prev => ({ ...prev, description: e.target.value }))}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Date</label>
+                <input
+                  type="date"
+                  className="w-full p-2 border rounded"
+                  value={newEvent.date}
+                  onChange={(e) => setNewEvent(prev => ({ ...prev, date: e.target.value }))}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Time</label>
+                <input
+                  type="time"
+                  className="w-full p-2 border rounded"
+                  value={newEvent.time}
+                  onChange={(e) => setNewEvent(prev => ({ ...prev, time: e.target.value }))}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Max Attendees</label>
+                <input
+                  type="number"
+                  className="w-full p-2 border rounded"
+                  placeholder="50"
+                  value={newEvent.maxAttendees}
+                  onChange={(e) => setNewEvent(prev => ({ ...prev, maxAttendees: parseInt(e.target.value) || 50 }))}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Duration (minutes)</label>
+                <input
+                  type="number"
+                  className="w-full p-2 border rounded"
+                  placeholder="120"
+                  value={newEvent.duration}
+                  onChange={(e) => setNewEvent(prev => ({ ...prev, duration: parseInt(e.target.value) || 120 }))}
+                />
+              </div>
+              <div className="col-span-2">
+                <label className="block text-sm font-medium mb-1">Zoom Link</label>
+                <input
+                  type="text"
+                  className="w-full p-2 border rounded"
+                  placeholder="https://zoom.us/j/..."
+                  value={newEvent.zoomLink}
+                  onChange={(e) => setNewEvent(prev => ({ ...prev, zoomLink: e.target.value }))}
+                />
+              </div>
             </div>
-            <div>
-              <Label htmlFor="price">Price</Label>
-              <Input
-                id="price"
-                placeholder="₹999 or Free"
-                value={newEvent.price}
-                onChange={(e) => setNewEvent(prev => ({ ...prev, price: e.target.value }))}
-              />
-            </div>
-            <div className="col-span-2">
-              <Label htmlFor="description">Description</Label>
-              <Textarea
-                id="description"
-                placeholder="Enter event description"
-                value={newEvent.description}
-                onChange={(e) => setNewEvent(prev => ({ ...prev, description: e.target.value }))}
-              />
-            </div>
-            <div>
-              <Label htmlFor="date">Date</Label>
-              <Input
-                id="date"
-                type="date"
-                value={newEvent.date}
-                onChange={(e) => setNewEvent(prev => ({ ...prev, date: e.target.value }))}
-              />
-            </div>
-            <div>
-              <Label htmlFor="time">Time</Label>
-              <Input
-                id="time"
-                type="time"
-                value={newEvent.time}
-                onChange={(e) => setNewEvent(prev => ({ ...prev, time: e.target.value }))}
-              />
-            </div>
-            <div>
-              <Label htmlFor="maxAttendees">Max Attendees</Label>
-              <Input
-                id="maxAttendees"
-                type="number"
-                placeholder="50"
-                value={newEvent.maxAttendees}
-                onChange={(e) => setNewEvent(prev => ({ ...prev, maxAttendees: parseInt(e.target.value) || 50 }))}
-              />
-            </div>
-            <div>
-              <Label htmlFor="duration">Duration (minutes)</Label>
-              <Input
-                id="duration"
-                type="number"
-                placeholder="120"
-                value={newEvent.duration}
-                onChange={(e) => setNewEvent(prev => ({ ...prev, duration: parseInt(e.target.value) || 120 }))}
-              />
-            </div>
-            <div className="col-span-2">
-              <Label htmlFor="zoomLink">Zoom Link</Label>
-              <Input
-                id="zoomLink"
-                placeholder="https://zoom.us/j/..."
-                value={newEvent.zoomLink}
-                onChange={(e) => setNewEvent(prev => ({ ...prev, zoomLink: e.target.value }))}
-              />
+            
+            <div className="flex justify-end gap-2 mt-6">
+              <button 
+                className="px-4 py-2 border rounded hover:bg-gray-50"
+                onClick={() => setShowCreateEventDialog(false)}
+              >
+                Cancel
+              </button>
+              <button 
+                className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600"
+                onClick={handleCreateEvent}
+              >
+                Create Event
+              </button>
             </div>
           </div>
-          <div className="flex justify-end gap-2 mt-4">
-            <Button variant="outline" onClick={() => setShowCreateEventDialog(false)}>Cancel</Button>
-            <Button onClick={handleCreateEvent}>Create Event</Button>
-          </div>
-        </DialogContent>
-      </Dialog>
+        </div>
+      )}
     </div>
   );
 }
