@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -26,69 +27,71 @@ import {
 } from "lucide-react";
 
 export default function Landing() {
+  const { t } = useTranslation();
+  
   const services = [
     {
       icon: Mic,
-      title: "Motivational Speaking",
-      category: "Speaking",
-      description: "Keynote sessions for schools, colleges, and corporates. Inspiring talks for youth, professionals, and entrepreneurs."
+      title: t('services.items.motivational_speaking.title'),
+      category: t('services.categories.speaking'),
+      description: t('services.items.motivational_speaking.description')
     },
     {
       icon: UsersRound,
-      title: "Life Coaching & Personal Counseling",
-      category: "Coaching",
-      description: "One-on-one coaching to overcome life's challenges. Self-growth and mindset transformation."
+      title: t('services.items.life_coaching.title'),
+      category: t('services.categories.coaching'),
+      description: t('services.items.life_coaching.description')
     },
     {
       icon: BarChart3,
-      title: "Full Life Analysis Report",
-      category: "Analysis",
-      description: "Personalized report using aura scanning, chakra healing, astrology, numerology. Identifying root causes of stress and roadblocks."
+      title: t('services.items.life_analysis.title'),
+      category: t('services.categories.analysis'),
+      description: t('services.items.life_analysis.description')
     },
     {
       icon: Sparkles,
-      title: "Aura Scanning & Chakra Healing",
-      category: "Healing",
-      description: "Holistic healing sessions to balance energy and emotions. Techniques to restore inner peace and positivity."
+      title: t('services.items.aura_healing.title'),
+      category: t('services.categories.healing'),
+      description: t('services.items.aura_healing.description')
     },
     {
       icon: Star,
-      title: "Astrology & Numerology Consultation",
-      category: "Consultation",
-      description: "Personalized guidance for life decisions and relationships. Detailed horoscope and numerology analysis."
+      title: t('services.items.astrology.title'),
+      category: t('services.categories.consultation'),
+      description: t('services.items.astrology.description')
     },
     {
       icon: Heart,
-      title: "Guided Meditation Sessions",
-      category: "Meditation",
-      description: "Stress relief, focus, and emotional healing. Group and individual meditation guidance."
+      title: t('services.items.meditation.title'),
+      category: t('services.categories.meditation'),
+      description: t('services.items.meditation.description')
     }
   ];
 
   const beneficiaries = [
     {
       icon: GraduationCap,
-      title: "Students & Professionals",
-      description: "Overcome exam stress, build confidence, and achieve career clarity with personalized guidance and motivation.",
-      features: ["Academic Performance", "Career Growth", "Stress Management"]
+      title: t('beneficiaries.groups.students.title'),
+      description: t('beneficiaries.groups.students.description'),
+      features: t('beneficiaries.groups.students.features', { returnObjects: true }) as string[]
     },
     {
       icon: Heart,
-      title: "Couples & Families",
-      description: "Strengthen relationships, improve communication, and create lasting harmony in your personal connections.",
-      features: ["Relationship Healing", "Family Bonds", "Communication Skills"]
+      title: t('beneficiaries.groups.couples.title'),
+      description: t('beneficiaries.groups.couples.description'),
+      features: t('beneficiaries.groups.couples.features', { returnObjects: true }) as string[]
     },
     {
       icon: Users,
-      title: "Entrepreneurs & Leaders",
-      description: "Develop leadership skills, overcome challenges, and achieve sustainable success in your ventures.",
-      features: ["Leadership Development", "Business Growth", "Decision Making"]
+      title: t('beneficiaries.groups.entrepreneurs.title'),
+      description: t('beneficiaries.groups.entrepreneurs.description'),
+      features: t('beneficiaries.groups.entrepreneurs.features', { returnObjects: true }) as string[]
     },
     {
       icon: Sparkles,
-      title: "Spiritual Seekers",
-      description: "Deepen your spiritual journey, find inner peace, and connect with your higher purpose through guided practices.",
-      features: ["Inner Peace", "Spiritual Growth", "Purpose Discovery"]
+      title: t('beneficiaries.groups.seekers.title'),
+      description: t('beneficiaries.groups.seekers.description'),
+      features: t('beneficiaries.groups.seekers.features', { returnObjects: true }) as string[]
     }
   ];
 
@@ -154,21 +157,21 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
           <div className="text-center">
             <h1 className="text-5xl lg:text-7xl font-serif font-bold mb-6 leading-tight">
-              Transform Your Life
-              <span className="block text-blue-200">Find Your Purpose</span>
+              {t('hero.title')}
+              <span className="block text-blue-200">{t('hero.subtitle')}</span>
             </h1>
             <p className="text-xl lg:text-2xl mb-8 text-blue-100 max-w-3xl mx-auto leading-relaxed">
-              Join thousands who have discovered inner peace, healed relationships, and unlocked their true potential with Tushar Mehta's holistic approach to life transformation.
+              {t('hero.description')}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
               <Link href="/personal-consultancy">
                 <Button size="lg" className="bg-white text-blue-600 hover:bg-blue-50 px-8 py-4 rounded-full text-lg font-semibold pulse-glow" data-testid="hero-book-consultation">
-                  Start Your Journey
+                  {t('hero.cta_primary')}
                 </Button>
               </Link>
               <Link href="/events">
                 <Button variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-blue-600 px-8 py-4 rounded-full text-lg font-semibold" data-testid="hero-upcoming-events">
-                  Explore Events
+                  {t('hero.cta_secondary')}
                 </Button>
               </Link>
             </div>
@@ -177,19 +180,19 @@ export default function Landing() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
               <div className="text-center">
                 <div className="text-3xl font-bold text-white mb-2">10,000+</div>
-                <div className="text-blue-200 text-sm">Lives Transformed</div>
+                <div className="text-blue-200 text-sm">{t('hero.stats.lives_transformed')}</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-white mb-2">500+</div>
-                <div className="text-blue-200 text-sm">Workshops Conducted</div>
+                <div className="text-blue-200 text-sm">{t('hero.stats.workshops')}</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-white mb-2">15+</div>
-                <div className="text-blue-200 text-sm">Years Experience</div>
+                <div className="text-blue-200 text-sm">{t('hero.stats.experience')}</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-white mb-2">50+</div>
-                <div className="text-blue-200 text-sm">Corporate Trainings</div>
+                <div className="text-blue-200 text-sm">{t('hero.stats.trainings')}</div>
               </div>
             </div>
           </div>
@@ -201,10 +204,10 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl lg:text-5xl font-serif font-bold mb-6 gradient-text">
-              Our Services
+              {t('services.title')}
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Comprehensive healing and transformation services designed to help you discover your true potential and create lasting positive change.
+              {t('services.description')}
             </p>
           </div>
           
@@ -237,7 +240,7 @@ export default function Landing() {
           <div className="text-center mt-12">
             <Link href="/services">
               <Button size="lg" variant="outline" className="px-8 py-4 rounded-full border-2 hover:bg-blue-50" data-testid="services-view-all">
-                View All Services
+                {t('services.view_all')}
               </Button>
             </Link>
           </div>
@@ -249,10 +252,10 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl lg:text-5xl font-serif font-bold mb-6 gradient-text">
-              Who Can Benefit
+              {t('beneficiaries.title')}
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Our holistic approach helps individuals from all walks of life transform their challenges into opportunities for growth and healing.
+              {t('beneficiaries.description')}
             </p>
           </div>
           
@@ -295,10 +298,10 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl lg:text-5xl font-serif font-bold mb-6 gradient-text">
-              Success Stories
+              {t('testimonials.title')}
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Hear from those whose lives have been transformed through our holistic healing and life coaching approach.
+              {t('testimonials.description')}
             </p>
           </div>
           
@@ -337,10 +340,10 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl lg:text-5xl font-serif font-bold mb-6 gradient-text">
-              Upcoming Events
+              {t('events.title')}
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Join our transformative workshops and healing sessions. Experience the power of collective growth and healing.
+              {t('events.description')}
             </p>
           </div>
           
@@ -360,7 +363,7 @@ export default function Landing() {
                   </div>
                   <div className="absolute top-4 right-4">
                     <Badge variant="destructive">
-                      {event.seatsLeft} seats left
+                      {event.seatsLeft} {t('events.seats_left')}
                     </Badge>
                   </div>
                 </div>
@@ -387,7 +390,7 @@ export default function Landing() {
                   </div>
                   <Link href="/webinar-registration">
                     <Button className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:shadow-lg" data-testid={`event-register-${event.id}`}>
-                      Register Now
+                      {t('events.register')}
                     </Button>
                   </Link>
                 </CardContent>
@@ -398,7 +401,7 @@ export default function Landing() {
           <div className="text-center mt-12">
             <Link href="/events">
               <Button size="lg" variant="outline" className="px-8 py-4 rounded-full border-2 hover:bg-blue-50" data-testid="events-view-all">
-                View All Events
+                {t('events.view_all')}
               </Button>
             </Link>
           </div>
@@ -415,21 +418,20 @@ export default function Landing() {
         
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 text-center">
           <h2 className="text-4xl lg:text-5xl font-serif font-bold mb-6 text-white">
-            Ready to Transform Your Life?
+            {t('cta.title')}
           </h2>
           <p className="text-xl text-blue-100 mb-8 leading-relaxed">
-            Take the first step towards inner peace, stronger relationships, and unlimited potential. 
-            Your journey to happiness and fulfillment starts now.
+            {t('cta.description')}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/personal-consultancy">
               <Button size="lg" className="bg-white text-blue-600 hover:bg-blue-50 px-8 py-4 rounded-full text-lg font-semibold pulse-glow" data-testid="cta-book-session">
-                Book Your Session
+                {t('cta.book_session')}
               </Button>
             </Link>
             <Link href="/contact">
               <Button variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-blue-600 px-8 py-4 rounded-full text-lg font-semibold" data-testid="cta-contact">
-                Contact Us
+                {t('cta.contact_us')}
               </Button>
             </Link>
           </div>

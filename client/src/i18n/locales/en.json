@@ -1,0 +1,132 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "events": "Events",
+    "contact": "Contact",
+    "admin": "Admin",
+    "login": "Log In",
+    "logout": "Log Out"
+  },
+  "hero": {
+    "title": "Transform Your Life",
+    "subtitle": "Find Your Purpose",
+    "description": "Join thousands who have discovered inner peace, healed relationships, and unlocked their true potential with Tushar Mehta's holistic approach to life transformation.",
+    "cta_primary": "Start Your Journey",
+    "cta_secondary": "Explore Events",
+    "stats": {
+      "lives_transformed": "Lives Transformed",
+      "workshops": "Workshops Conducted", 
+      "experience": "Years Experience",
+      "trainings": "Corporate Trainings"
+    }
+  },
+  "services": {
+    "title": "Our Services",
+    "description": "Comprehensive healing and transformation services designed to help you discover your true potential and create lasting positive change.",
+    "view_all": "View All Services",
+    "categories": {
+      "speaking": "Speaking",
+      "coaching": "Coaching",
+      "analysis": "Analysis",
+      "healing": "Healing",
+      "consultation": "Consultation",
+      "meditation": "Meditation"
+    },
+    "items": {
+      "motivational_speaking": {
+        "title": "Motivational Speaking",
+        "description": "Keynote sessions for schools, colleges, and corporates. Inspiring talks for youth, professionals, and entrepreneurs."
+      },
+      "life_coaching": {
+        "title": "Life Coaching & Personal Counseling",
+        "description": "One-on-one coaching to overcome life's challenges. Self-growth and mindset transformation."
+      },
+      "life_analysis": {
+        "title": "Full Life Analysis Report",
+        "description": "Personalized report using aura scanning, chakra healing, astrology, numerology. Identifying root causes of stress and roadblocks."
+      },
+      "aura_healing": {
+        "title": "Aura Scanning & Chakra Healing",
+        "description": "Holistic healing sessions to balance energy and emotions. Techniques to restore inner peace and positivity."
+      },
+      "astrology": {
+        "title": "Astrology & Numerology Consultation",
+        "description": "Personalized guidance for life decisions and relationships. Detailed horoscope and numerology analysis."
+      },
+      "meditation": {
+        "title": "Guided Meditation Sessions",
+        "description": "Stress relief, focus, and emotional healing. Group and individual meditation guidance."
+      }
+    }
+  },
+  "beneficiaries": {
+    "title": "Who Can Benefit",
+    "description": "Our holistic approach helps individuals from all walks of life transform their challenges into opportunities for growth and healing.",
+    "groups": {
+      "students": {
+        "title": "Students & Professionals",
+        "description": "Overcome exam stress, build confidence, and achieve career clarity with personalized guidance and motivation.",
+        "features": ["Academic Performance", "Career Growth", "Stress Management"]
+      },
+      "couples": {
+        "title": "Couples & Families",
+        "description": "Strengthen relationships, improve communication, and create lasting harmony in your personal connections.",
+        "features": ["Relationship Healing", "Family Bonds", "Communication Skills"]
+      },
+      "entrepreneurs": {
+        "title": "Entrepreneurs & Leaders",
+        "description": "Develop leadership skills, overcome challenges, and achieve sustainable success in your ventures.",
+        "features": ["Leadership Development", "Business Growth", "Decision Making"]
+      },
+      "seekers": {
+        "title": "Spiritual Seekers",
+        "description": "Deepen your spiritual journey, find inner peace, and connect with your higher purpose through guided practices.",
+        "features": ["Inner Peace", "Spiritual Growth", "Purpose Discovery"]
+      }
+    }
+  },
+  "testimonials": {
+    "title": "Success Stories",
+    "description": "Hear from those whose lives have been transformed through our holistic healing and life coaching approach."
+  },
+  "events": {
+    "title": "Upcoming Events",
+    "description": "Join our transformative workshops and healing sessions. Experience the power of collective growth and healing.",
+    "view_all": "View All Events",
+    "register": "Register Now",
+    "seats_left": "seats left"
+  },
+  "cta": {
+    "title": "Ready to Transform Your Life?",
+    "description": "Take the first step towards inner peace, stronger relationships, and unlimited potential. Your journey to happiness and fulfillment starts now.",
+    "book_session": "Book Your Session",
+    "contact_us": "Contact Us"
+  },
+  "forms": {
+    "full_name": "Full Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "whatsapp": "WhatsApp Number",
+    "age": "Age",
+    "age_group": "Age Group",
+    "gender": "Gender",
+    "occupation": "Occupation",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "required": "Required"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error occurred",
+    "success": "Success",
+    "close": "Close",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous"
+  }
+}

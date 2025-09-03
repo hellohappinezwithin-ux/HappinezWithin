@@ -18,6 +18,7 @@ import UserDashboard from "@/pages/UserDashboard";
 import AdminDashboard from "@/pages/AdminDashboard";
 import FormBuilder from "@/pages/FormBuilder";
 import NotFound from "@/pages/not-found";
+import "./i18n";
 
 
 function Router() {

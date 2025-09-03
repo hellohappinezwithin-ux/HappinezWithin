@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
+import { useTranslation } from 'react-i18next';
 import { Button } from "@/components/ui/button";
 import { 
   Sheet,
@@ -16,20 +17,22 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 import logoUrl from '../assets/logo.png';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [location] = useLocation();
   const { isAuthenticated, user } = useAuthContext();
+  const { t } = useTranslation();
 
   const navigation = [
-    { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Services", href: "/services" },
-    { name: "Events", href: "/events" },
+    { name: t('nav.home'), href: "/" },
+    { name: t('nav.about'), href: "/about" },
+    { name: t('nav.services'), href: "/services" },
+    { name: t('nav.events'), href: "/events" },
     { name: "Certificates", href: "/certificates" },
-    { name: "Contact", href: "/contact" },
+    { name: t('nav.contact'), href: "/contact" },
   ];
 
   const isActive = (path: string) => location === path;
@@ -51,25 +54,27 @@ export default function Navbar() {
           <div className="hidden md:flex items-center space-x-6">
             {navigation.map((item) => (
               <Link
-                key={item.name}
+                key={item.href}
                 href={item.href}
                 className={`transition-colors ${
                   isActive(item.href)
                     ? "text-primary font-semibold"
                     : "text-foreground hover:text-primary"
                 }`}
-                data-testid={`nav-${item.name.toLowerCase()}`}
+                data-testid={`nav-${item.href.replace('/', '')}`}
               >
                 {item.name}
               </Link>
             ))}
+            
+            <LanguageSwitcher />
             
             {isAuthenticated ? (
               <div className="flex items-center gap-4">
                 {user?.isAdmin && (
                   <Link href="/admin">
                     <Button variant="outline" size="sm" data-testid="nav-admin">
-                      Admin
+                      {t('nav.admin')}
                     </Button>
                   </Link>
                 )}
@@ -107,7 +112,7 @@ export default function Navbar() {
                     <DropdownMenuItem asChild>
                       <a href="/api/logout" className="flex items-center" data-testid="nav-logout">
                         <LogOut className="mr-2 h-4 w-4" />
-                        Log out
+                        {t('nav.logout')}
                       </a>
                     </DropdownMenuItem>
                   </DropdownMenuContent>
@@ -119,7 +124,7 @@ export default function Navbar() {
                 className="btn-gradient text-white"
                 data-testid="nav-login"
               >
-                <a href="/api/login">Login</a>
+                <a href="/api/login">{t('nav.login')}</a>
               </Button>
             )}
             
