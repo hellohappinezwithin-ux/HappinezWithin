@@ -104,9 +104,9 @@ export default function Footer() {
             <h4 className="font-bold mb-4">Contact Info</h4>
             <ul className="space-y-3 text-muted-foreground">
               <li>
-                <a href="mailto:info@happinezwithin.com" className="flex items-center hover:text-primary transition-colors" data-testid="footer-email">
+                <a href="mailto:happinezwithin@gmail.com" className="flex items-center hover:text-primary transition-colors" data-testid="footer-email">
                   <FaEnvelope className="h-4 w-4 mr-3" />
-                  info@happinezwithin.com
+                  happinezwithin@gmail.com
                 </a>
               </li>
               <li>
