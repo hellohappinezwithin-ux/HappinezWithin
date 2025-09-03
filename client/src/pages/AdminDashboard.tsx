@@ -45,7 +45,17 @@ export default function AdminDashboard() {
   const { isAuthenticated, isLoading, user } = useAuth();
   const { toast } = useToast();
   const [showCreateWebinarDialog, setShowCreateWebinarDialog] = useState(false);
+  const [showCreateUserDialog, setShowCreateUserDialog] = useState(false);
+  const [currentMonth, setCurrentMonth] = useState(new Date());
   const [activeTab, setActiveTab] = useState("overview");
+  const [newUser, setNewUser] = useState({
+    name: '',
+    email: '',
+    password: '',
+    type: 'Free',
+    status: 'Active'
+  });
+
   const [newWebinar, setNewWebinar] = useState({
     title: "",
     description: "",
@@ -56,6 +66,36 @@ export default function AdminDashboard() {
     maxAttendees: 50,
     zoomLink: ""
   });
+
+  // Handle user creation
+  const handleCreateUser = async () => {
+    try {
+      const result = await apiRequest("/api/admin/users", {
+        method: "POST",
+        body: newUser
+      });
+
+      toast({
+        title: "User Created Successfully",
+        description: `${newUser.name} has been added to the system.`,
+      });
+
+      setShowCreateUserDialog(false);
+      setNewUser({
+        name: '',
+        email: '',
+        password: '',
+        type: 'Free',
+        status: 'Active'
+      });
+    } catch (error: any) {
+      toast({
+        title: "Error Creating User",
+        description: error.message || "Failed to create user. Please try again.",
+        variant: "destructive",
+      });
+    }
+  };
 
   // Handle bulk reply functionality
   const handleBulkReply = async () => {
@@ -693,7 +733,7 @@ export default function AdminDashboard() {
                   <Download className="h-4 w-4" />
                   Export Users
                 </Button>
-                <Button className="bg-gradient-to-r from-emerald-500 to-green-400 text-white gap-2">
+                <Button className="bg-gradient-to-r from-emerald-500 to-green-400 text-white gap-2" onClick={() => setShowCreateUserDialog(true)}>
                   <Plus className="h-4 w-4" />
                   Add User
                 </Button>
@@ -1126,7 +1166,28 @@ export default function AdminDashboard() {
             {/* Calendar View */}
             <Card className="border-teal-200 shadow-lg">
               <CardHeader className="bg-gradient-to-r from-teal-50 to-cyan-50">
-                <CardTitle className="text-teal-700">Event Calendar</CardTitle>
+                <div className="flex justify-between items-center">
+                  <CardTitle className="text-teal-700">Event Calendar</CardTitle>
+                  <div className="flex items-center gap-2">
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1))}
+                    >
+                      ←
+                    </Button>
+                    <span className="text-lg font-semibold min-w-[120px] text-center">
+                      {currentMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+                    </span>
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1))}
+                    >
+                      →
+                    </Button>
+                  </div>
+                </div>
               </CardHeader>
               <CardContent className="p-6">
                 <div className="grid grid-cols-7 gap-4 mb-4">
@@ -1138,27 +1199,45 @@ export default function AdminDashboard() {
                 </div>
                 
                 <div className="grid grid-cols-7 gap-4">
-                  {Array.from({ length: 35 }).map((_, index) => {
-                    const dayNumber = index + 1;
-                    const hasEvent = [15, 20, 25].includes(dayNumber); // Sample event days
-                    return (
-                      <div
-                        key={index}
-                        className={`h-16 border rounded-lg p-2 cursor-pointer transition-colors ${
-                          hasEvent
-                            ? 'bg-gradient-to-br from-teal-100 to-cyan-100 border-teal-300 hover:from-teal-200 hover:to-cyan-200'
-                            : 'hover:bg-gray-50'
-                        }`}
-                      >
-                        <div className="text-sm text-gray-600">{dayNumber <= 31 ? dayNumber : ''}</div>
-                        {hasEvent && (
-                          <div className="text-xs bg-teal-500 text-white rounded px-1 mt-1">
-                            Event
+                  {(() => {
+                    const firstDay = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), 1);
+                    const lastDay = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 0);
+                    const startingDate = new Date(firstDay);
+                    startingDate.setDate(startingDate.getDate() - firstDay.getDay());
+                    
+                    const days = [];
+                    for (let i = 0; i < 42; i++) {
+                      const currentDate = new Date(startingDate);
+                      currentDate.setDate(startingDate.getDate() + i);
+                      
+                      const isCurrentMonth = currentDate.getMonth() === currentMonth.getMonth();
+                      const dayNumber = currentDate.getDate();
+                      const hasEvent = [15, 20, 25].includes(dayNumber) && isCurrentMonth; // Sample event days
+                      
+                      days.push(
+                        <div
+                          key={i}
+                          className={`h-16 border rounded-lg p-2 cursor-pointer transition-colors ${
+                            hasEvent
+                              ? 'bg-gradient-to-br from-teal-100 to-cyan-100 border-teal-300 hover:from-teal-200 hover:to-cyan-200'
+                              : isCurrentMonth
+                              ? 'hover:bg-gray-50 border-gray-200'
+                              : 'hover:bg-gray-25 border-gray-100 text-gray-400'
+                          }`}
+                        >
+                          <div className={`text-sm ${isCurrentMonth ? 'text-gray-600' : 'text-gray-300'}`}>
+                            {dayNumber}
                           </div>
-                        )}
-                      </div>
-                    );
-                  })}
+                          {hasEvent && (
+                            <div className="text-xs bg-teal-500 text-white rounded px-1 mt-1">
+                              Event
+                            </div>
+                          )}
+                        </div>
+                      );
+                    }
+                    return days;
+                  })()}
                 </div>
               </CardContent>
             </Card>
@@ -1327,6 +1406,96 @@ export default function AdminDashboard() {
           </Button>
           <Button onClick={handleCreateWebinar} className="bg-gradient-to-r from-purple-500 to-pink-400 text-white">
             Create Event
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+
+    {/* Create User Dialog */}
+    <Dialog open={showCreateUserDialog} onOpenChange={setShowCreateUserDialog}>
+      <DialogContent className="max-w-2xl">
+        <DialogHeader>
+          <DialogTitle>Create New User</DialogTitle>
+          <DialogDescription>
+            Add a new user to the Happinez Within platform.
+          </DialogDescription>
+        </DialogHeader>
+        <div className="grid gap-4 py-4">
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="user-name" className="text-right">
+              Name
+            </Label>
+            <Input
+              id="user-name"
+              placeholder="Enter full name"
+              className="col-span-3"
+              value={newUser.name}
+              onChange={(e) => setNewUser(prev => ({ ...prev, name: e.target.value }))}
+            />
+          </div>
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="user-email" className="text-right">
+              Email
+            </Label>
+            <Input
+              id="user-email"
+              type="email"
+              placeholder="user@example.com"
+              className="col-span-3"
+              value={newUser.email}
+              onChange={(e) => setNewUser(prev => ({ ...prev, email: e.target.value }))}
+            />
+          </div>
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="user-password" className="text-right">
+              Password
+            </Label>
+            <Input
+              id="user-password"
+              type="password"
+              placeholder="Enter password"
+              className="col-span-3"
+              value={newUser.password}
+              onChange={(e) => setNewUser(prev => ({ ...prev, password: e.target.value }))}
+            />
+          </div>
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="user-type" className="text-right">
+              User Type
+            </Label>
+            <Select value={newUser.type} onValueChange={(value) => setNewUser(prev => ({ ...prev, type: value }))}>
+              <SelectTrigger className="col-span-3">
+                <SelectValue placeholder="Select user type" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="Free">Free</SelectItem>
+                <SelectItem value="Premium">Premium</SelectItem>
+                <SelectItem value="Admin">Admin</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="user-status" className="text-right">
+              Status
+            </Label>
+            <Select value={newUser.status} onValueChange={(value) => setNewUser(prev => ({ ...prev, status: value }))}>
+              <SelectTrigger className="col-span-3">
+                <SelectValue placeholder="Select status" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="Active">Active</SelectItem>
+                <SelectItem value="Inactive">Inactive</SelectItem>
+                <SelectItem value="Suspended">Suspended</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+        <div className="flex justify-end gap-2">
+          <Button variant="outline" onClick={() => setShowCreateUserDialog(false)}>
+            Cancel
+          </Button>
+          <Button onClick={handleCreateUser} className="bg-gradient-to-r from-emerald-500 to-green-400 text-white">
+            Create User
           </Button>
         </div>
       </DialogContent>

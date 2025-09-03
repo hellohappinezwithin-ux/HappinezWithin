@@ -470,3 +470,17 @@ body {
   transform: translateY(-1px);
   box-shadow: 0 8px 20px -3px rgba(102, 126, 234, 0.4);
 }
+
+/* Dialog backdrop fix */
+[data-radix-dialog-overlay] {
+  background: rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(4px);
+  z-index: 9999 !important;
+}
+
+[data-radix-dialog-content] {
+  z-index: 10000 !important;
+  background: white !important;
+  border-radius: 8px !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+}
