@@ -36,12 +36,26 @@ import {
 import { Link } from "wouter";
 import { formApi, webinarApi, contactApi } from "@/lib/api";
 import { apiRequest } from "@/lib/queryClient";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export default function AdminDashboard() {
   const { isAuthenticated, isLoading, user } = useAuth();
   const { toast } = useToast();
   const [showCreateWebinarDialog, setShowCreateWebinarDialog] = useState(false);
   const [activeTab, setActiveTab] = useState("overview");
+  const [newWebinar, setNewWebinar] = useState({
+    title: "",
+    description: "",
+    date: "",
+    time: "",
+    duration: 120,
+    price: "",
+    maxAttendees: 50,
+    zoomLink: ""
+  });
 
   // Handle bulk reply functionality
   const handleBulkReply = async () => {
@@ -74,6 +88,54 @@ export default function AdminDashboard() {
       toast({
         title: "Error sending bulk reply",
         description: "Failed to send bulk replies. Please try again.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  // Handle create webinar
+  const handleCreateWebinar = async () => {
+    try {
+      if (!newWebinar.title || !newWebinar.description || !newWebinar.date || !newWebinar.time) {
+        toast({
+          title: "Missing information",
+          description: "Please fill in all required fields.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      const webinarData = {
+        ...newWebinar,
+        date: new Date(`${newWebinar.date}T${newWebinar.time}:00.000Z`),
+        isActive: true,
+        id: `webinar-${Date.now()}`
+      };
+
+      await apiRequest("POST", "/api/webinars", webinarData);
+      
+      toast({
+        title: "Webinar created",
+        description: `${newWebinar.title} has been successfully created.`,
+        variant: "default",
+      });
+
+      setShowCreateWebinarDialog(false);
+      setNewWebinar({
+        title: "",
+        description: "",
+        date: "",
+        time: "",
+        duration: 120,
+        price: "",
+        maxAttendees: 50,
+        zoomLink: ""
+      });
+    } catch (error) {
+      console.error("Error creating webinar:", error);
+      toast({
+        title: "Error creating webinar",
+        description: "Failed to create webinar. Please try again.",
         variant: "destructive",
       });
     }
@@ -373,6 +435,14 @@ export default function AdminDashboard() {
                 Events
               </TabsTrigger>
               <TabsTrigger 
+                value="schedule" 
+                className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-teal-500 data-[state=active]:to-cyan-400 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
+                data-testid="admin-tab-schedule"
+              >
+                <Clock className="h-4 w-4 mr-2" />
+                Schedule
+              </TabsTrigger>
+              <TabsTrigger 
                 value="forms" 
                 className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-orange-500 data-[state=active]:to-red-400 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-300"
                 data-testid="admin-tab-forms"
@@ -432,7 +502,11 @@ export default function AdminDashboard() {
                     </Button>
                   </Link>
                   
-                  <Button className="w-full bg-gradient-to-r from-purple-500 to-pink-400 hover:from-purple-600 hover:to-pink-500 text-white justify-start shadow-lg" data-testid="admin-quick-create-webinar">
+                  <Button 
+                    className="w-full bg-gradient-to-r from-purple-500 to-pink-400 hover:from-purple-600 hover:to-pink-500 text-white justify-start shadow-lg" 
+                    data-testid="admin-quick-create-webinar"
+                    onClick={() => setShowCreateWebinarDialog(true)}
+                  >
                     <Calendar className="h-4 w-4 mr-2" />
                     Create Event/Webinar
                   </Button>
@@ -676,7 +750,7 @@ export default function AdminDashboard() {
             <div className="flex justify-between items-center">
               <h2 className="text-3xl font-bold text-purple-700">Events & Webinars</h2>
               <div className="flex gap-2">
-                <Button variant="outline" className="gap-2">
+                <Button variant="outline" className="gap-2" onClick={() => setActiveTab("schedule")}>
                   <Calendar className="h-4 w-4" />
                   Schedule View
                 </Button>
@@ -1010,7 +1084,227 @@ export default function AdminDashboard() {
             </Card>
           </TabsContent>
 
+          {/* Schedule Tab Content */}
+          <TabsContent value="schedule" className="space-y-6">
+            <div className="flex justify-between items-center">
+              <h2 className="text-3xl font-bold text-teal-700">Event Schedule</h2>
+              <div className="flex gap-2">
+                <Button variant="outline" className="gap-2" onClick={() => setActiveTab("events")}>
+                  <Calendar className="h-4 w-4" />
+                  Back to Events
+                </Button>
+                <Button className="bg-gradient-to-r from-teal-500 to-cyan-400 text-white gap-2" onClick={() => setShowCreateWebinarDialog(true)}>
+                  <Plus className="h-4 w-4" />
+                  Add Event
+                </Button>
+              </div>
+            </div>
+
+            {/* Calendar View */}
+            <Card className="border-teal-200 shadow-lg">
+              <CardHeader className="bg-gradient-to-r from-teal-50 to-cyan-50">
+                <CardTitle className="text-teal-700">Event Calendar</CardTitle>
+              </CardHeader>
+              <CardContent className="p-6">
+                <div className="grid grid-cols-7 gap-4 mb-4">
+                  {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
+                    <div key={day} className="text-center font-semibold text-gray-600 py-2">
+                      {day}
+                    </div>
+                  ))}
+                </div>
+                
+                <div className="grid grid-cols-7 gap-4">
+                  {Array.from({ length: 35 }).map((_, index) => {
+                    const dayNumber = index + 1;
+                    const hasEvent = [15, 20, 25].includes(dayNumber); // Sample event days
+                    return (
+                      <div
+                        key={index}
+                        className={`h-16 border rounded-lg p-2 cursor-pointer transition-colors ${
+                          hasEvent
+                            ? 'bg-gradient-to-br from-teal-100 to-cyan-100 border-teal-300 hover:from-teal-200 hover:to-cyan-200'
+                            : 'hover:bg-gray-50'
+                        }`}
+                      >
+                        <div className="text-sm text-gray-600">{dayNumber <= 31 ? dayNumber : ''}</div>
+                        {hasEvent && (
+                          <div className="text-xs bg-teal-500 text-white rounded px-1 mt-1">
+                            Event
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Upcoming Events */}
+            <Card className="border-cyan-200 shadow-lg">
+              <CardHeader className="bg-gradient-to-r from-cyan-50 to-blue-50">
+                <CardTitle className="text-cyan-700">Upcoming Events</CardTitle>
+              </CardHeader>
+              <CardContent className="p-6">
+                <div className="space-y-4">
+                  {webinars.slice(0, 3).map((webinar: any) => (
+                    <div key={webinar.id} className="flex items-center justify-between p-4 border border-cyan-200 rounded-lg hover:bg-cyan-50 transition-colors">
+                      <div className="flex items-center gap-4">
+                        <div className="w-12 h-12 bg-gradient-to-r from-teal-400 to-cyan-500 rounded-full flex items-center justify-center text-white font-semibold">
+                          <Calendar className="h-6 w-6" />
+                        </div>
+                        <div>
+                          <h3 className="font-semibold text-gray-800">{webinar.title}</h3>
+                          <p className="text-sm text-gray-600">{webinar.description}</p>
+                          <div className="flex items-center gap-4 text-xs text-gray-500 mt-1">
+                            <span className="flex items-center gap-1">
+                              <Clock className="h-3 w-3" />
+                              {new Date(webinar.date).toLocaleDateString()}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <Users className="h-3 w-3" />
+                              {webinar.maxAttendees} max
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <DollarSign className="h-3 w-3" />
+                              {webinar.price || 'Free'}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Badge variant="outline" className="bg-green-100 text-green-800 border-green-300">
+                          Active
+                        </Badge>
+                        <Button size="sm" variant="outline">
+                          <Eye className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
         </Tabs>
+
+        {/* Create Webinar Dialog */}
+        <Dialog open={showCreateWebinarDialog} onOpenChange={setShowCreateWebinarDialog}>
+          <DialogContent className="max-w-2xl">
+            <DialogHeader>
+              <DialogTitle>Create New Event/Webinar</DialogTitle>
+            </DialogHeader>
+            <div className="grid gap-4 py-4">
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="title" className="text-right">
+                  Title
+                </Label>
+                <Input
+                  id="title"
+                  placeholder="Enter webinar title"
+                  className="col-span-3"
+                  value={newWebinar.title}
+                  onChange={(e) => setNewWebinar(prev => ({ ...prev, title: e.target.value }))}
+                />
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="description" className="text-right">
+                  Description
+                </Label>
+                <Textarea
+                  id="description"
+                  placeholder="Enter webinar description"
+                  className="col-span-3"
+                  value={newWebinar.description}
+                  onChange={(e) => setNewWebinar(prev => ({ ...prev, description: e.target.value }))}
+                />
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="date" className="text-right">
+                  Date
+                </Label>
+                <Input
+                  id="date"
+                  type="date"
+                  className="col-span-3"
+                  value={newWebinar.date}
+                  onChange={(e) => setNewWebinar(prev => ({ ...prev, date: e.target.value }))}
+                />
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="time" className="text-right">
+                  Time
+                </Label>
+                <Input
+                  id="time"
+                  type="time"
+                  className="col-span-3"
+                  value={newWebinar.time}
+                  onChange={(e) => setNewWebinar(prev => ({ ...prev, time: e.target.value }))}
+                />
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="duration" className="text-right">
+                  Duration (minutes)
+                </Label>
+                <Input
+                  id="duration"
+                  type="number"
+                  placeholder="120"
+                  className="col-span-3"
+                  value={newWebinar.duration}
+                  onChange={(e) => setNewWebinar(prev => ({ ...prev, duration: parseInt(e.target.value) || 120 }))}
+                />
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="price" className="text-right">
+                  Price
+                </Label>
+                <Input
+                  id="price"
+                  placeholder="₹999"
+                  className="col-span-3"
+                  value={newWebinar.price}
+                  onChange={(e) => setNewWebinar(prev => ({ ...prev, price: e.target.value }))}
+                />
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="maxAttendees" className="text-right">
+                  Max Attendees
+                </Label>
+                <Input
+                  id="maxAttendees"
+                  type="number"
+                  placeholder="50"
+                  className="col-span-3"
+                  value={newWebinar.maxAttendees}
+                  onChange={(e) => setNewWebinar(prev => ({ ...prev, maxAttendees: parseInt(e.target.value) || 50 }))}
+                />
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="zoomLink" className="text-right">
+                  Zoom Link
+                </Label>
+                <Input
+                  id="zoomLink"
+                  placeholder="https://zoom.us/j/..."
+                  className="col-span-3"
+                  value={newWebinar.zoomLink}
+                  onChange={(e) => setNewWebinar(prev => ({ ...prev, zoomLink: e.target.value }))}
+                />
+              </div>
+            </div>
+            <div className="flex justify-end gap-2">
+              <Button variant="outline" onClick={() => setShowCreateWebinarDialog(false)}>
+                Cancel
+              </Button>
+              <Button onClick={handleCreateWebinar} className="bg-gradient-to-r from-purple-500 to-pink-400 text-white">
+                Create Event
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
     </div>
   );
