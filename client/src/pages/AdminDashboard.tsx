@@ -406,45 +406,135 @@ export default function AdminDashboard() {
           </TabsContent>
 
           <TabsContent value="forms">
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle>Forms & Responses</CardTitle>
-                <Button variant="outline" onClick={() => window.open('/api/admin/export/responses', '_blank')}>
-                  <Download className="h-4 w-4 mr-2" />
-                  Export Responses
-                </Button>
-              </CardHeader>
-              <CardContent>
-                <div className="grid md:grid-cols-2 gap-6 mb-6">
-                  <Card>
-                    <CardContent className="p-4 text-center">
-                      <div className="text-2xl font-bold text-blue-600">{stats.totalForms}</div>
-                      <div className="text-sm text-gray-600">Active Forms</div>
-                    </CardContent>
-                  </Card>
-                  <Card>
-                    <CardContent className="p-4 text-center">
-                      <div className="text-2xl font-bold text-green-600">{stats.totalResponses}</div>
-                      <div className="text-sm text-gray-600">Total Responses</div>
-                    </CardContent>
-                  </Card>
-                </div>
-                <div className="space-y-4">
-                  {Array.isArray(forms) ? forms.map((form: any) => (
-                    <div key={form.id} className="flex items-center justify-between p-4 border rounded-lg">
-                      <div>
-                        <h3 className="font-medium">{form.title}</h3>
-                        <p className="text-sm text-gray-600">{form.description}</p>
+            <div className="space-y-6">
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between">
+                  <CardTitle>Forms & Responses</CardTitle>
+                  <Button variant="outline" onClick={() => window.open('/api/admin/export/responses', '_blank')}>
+                    <Download className="h-4 w-4 mr-2" />
+                    Export Responses
+                  </Button>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid md:grid-cols-2 gap-6 mb-6">
+                    <Card>
+                      <CardContent className="p-4 text-center">
+                        <div className="text-2xl font-bold text-blue-600">{stats.totalForms}</div>
+                        <div className="text-sm text-gray-600">Active Forms</div>
+                      </CardContent>
+                    </Card>
+                    <Card>
+                      <CardContent className="p-4 text-center">
+                        <div className="text-2xl font-bold text-green-600">{stats.totalResponses}</div>
+                        <div className="text-sm text-gray-600">Total Responses</div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                  <div className="space-y-4">
+                    {Array.isArray(forms) ? forms.map((form: any) => (
+                      <div key={form.id} className="flex items-center justify-between p-4 border rounded-lg">
+                        <div>
+                          <h3 className="font-medium">{form.title}</h3>
+                          <p className="text-sm text-gray-600">{form.description}</p>
+                          <p className="text-xs text-gray-500">Form ID: {form.id}</p>
+                        </div>
+                        <Button variant="outline" size="sm">
+                          <Eye className="h-4 w-4 mr-2" />
+                          View Responses
+                        </Button>
                       </div>
-                      <Button variant="outline" size="sm">
-                        <Eye className="h-4 w-4 mr-2" />
-                        View
-                      </Button>
-                    </div>
-                  )) : <div className="text-gray-500">No forms found</div>}
-                </div>
-              </CardContent>
-            </Card>
+                    )) : <div className="text-gray-500">No forms found</div>}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Recent Form Submissions */}
+              <Card>
+                <CardHeader>
+                  <CardTitle>Recent Form Submissions</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {Array.isArray(formResponses) ? formResponses.slice(0, 10).map((response: any) => {
+                      const formData = response.responses || {};
+                      const formTitle = forms.find((f: any) => f.id === response.formId)?.title || response.formId;
+                      
+                      return (
+                        <div key={response.id} className="border rounded-lg p-4 space-y-3">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <h4 className="font-medium text-gray-900">{formData.fullName || 'Anonymous'}</h4>
+                              <p className="text-sm text-gray-600">{formData.email || 'No email'}</p>
+                            </div>
+                            <div className="text-right">
+                              <Badge variant="outline" className="mb-1">
+                                {formTitle}
+                              </Badge>
+                              <div className="text-xs text-gray-500">
+                                {new Date(response.submittedAt).toLocaleString()}
+                              </div>
+                            </div>
+                          </div>
+                          
+                          <div className="grid md:grid-cols-2 gap-4 text-sm">
+                            {formData.phone && (
+                              <div>
+                                <span className="font-medium">Phone:</span> {formData.phone}
+                              </div>
+                            )}
+                            {formData.city && (
+                              <div>
+                                <span className="font-medium">City:</span> {formData.city}
+                              </div>
+                            )}
+                            {formData.age && (
+                              <div>
+                                <span className="font-medium">Age:</span> {formData.age}
+                              </div>
+                            )}
+                            {formData.occupation && (
+                              <div>
+                                <span className="font-medium">Occupation:</span> {formData.occupation}
+                              </div>
+                            )}
+                          </div>
+                          
+                          {formData.challenges && (
+                            <div className="text-sm">
+                              <span className="font-medium">Challenges:</span>
+                              <p className="text-gray-600 mt-1">{formData.challenges}</p>
+                            </div>
+                          )}
+                          
+                          {formData.goals && (
+                            <div className="text-sm">
+                              <span className="font-medium">Goals:</span>
+                              <p className="text-gray-600 mt-1">{formData.goals}</p>
+                            </div>
+                          )}
+                          
+                          {formData.motivation && (
+                            <div className="text-sm">
+                              <span className="font-medium">Motivation:</span> {formData.motivation}
+                            </div>
+                          )}
+                          
+                          <div className="flex justify-between items-center pt-2 border-t">
+                            <div className="text-xs text-gray-500">
+                              Response ID: {response.id}
+                            </div>
+                            <Button variant="outline" size="sm">
+                              <Eye className="h-4 w-4 mr-1" />
+                              View Details
+                            </Button>
+                          </div>
+                        </div>
+                      );
+                    }) : <div className="text-gray-500">No form submissions found</div>}
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
           </TabsContent>
 
           <TabsContent value="contacts">

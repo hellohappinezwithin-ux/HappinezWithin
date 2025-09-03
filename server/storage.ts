@@ -359,6 +359,130 @@ export class MemStorage implements IStorage {
     };
 
     this.webinars.set(sampleWebinar.id, sampleWebinar);
+
+    // Add sample form responses
+    const sampleFormResponses = [
+      {
+        id: "response-001",
+        formId: "personal-consultancy",
+        userId: null,
+        responses: {
+          fullName: "Priya Sharma",
+          email: "priya.sharma@email.com",
+          phone: "+91 9876543210",
+          city: "Mumbai",
+          age: "32",
+          occupation: "Software Engineer",
+          challenges: "Feeling stuck in career and personal relationships. Experiencing anxiety and low self-confidence.",
+          goals: "Want to find clarity about my life purpose and improve my emotional well-being",
+          previousExperience: "No",
+          heardAboutUs: "website",
+          consent: true
+        },
+        submittedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000), // 2 days ago
+        status: "submitted"
+      },
+      {
+        id: "response-002", 
+        formId: "stage3-healing-webinar",
+        userId: null,
+        responses: {
+          fullName: "Rajesh Kumar",
+          email: "rajesh.k@gmail.com",
+          phone: "+91 8765432109",
+          city: "Delhi",
+          age: "28",
+          occupation: "Marketing Manager",
+          heardAboutUs: "social-media",
+          motivation: "healing-self-awareness",
+          interest: "personal-growth",
+          expectations: ["clarity", "practical-tips", "guidance"],
+          previousWebinar: false,
+          updates: true,
+          consent: true
+        },
+        submittedAt: new Date(Date.now() - 5 * 60 * 60 * 1000), // 5 hours ago
+        status: "submitted"
+      },
+      {
+        id: "response-003",
+        formId: "personal-consultancy", 
+        userId: null,
+        responses: {
+          fullName: "Anita Desai",
+          email: "anita.desai@yahoo.com",
+          phone: "+91 7654321098",
+          city: "Bangalore",
+          age: "41",
+          occupation: "HR Manager",
+          challenges: "Struggling with work-life balance and parenting stress. Marriage facing difficulties.",
+          goals: "Want to heal my relationship with my spouse and be a better parent to my teenagers",
+          previousExperience: "Yes - attended similar workshops before",
+          heardAboutUs: "referral",
+          consent: true
+        },
+        submittedAt: new Date(Date.now() - 1 * 60 * 60 * 1000), // 1 hour ago
+        status: "submitted"
+      },
+      {
+        id: "response-004",
+        formId: "stage3-healing-webinar",
+        userId: null,
+        responses: {
+          fullName: "Vikram Singh",
+          email: "vikram.singh@outlook.com", 
+          phone: "+91 6543210987",
+          city: "Pune",
+          age: "35",
+          occupation: "Business Owner",
+          heardAboutUs: "friend-family",
+          motivation: "stress-mental-wellness",
+          interest: "stress-mental-balance", 
+          expectations: ["clarity", "understanding"],
+          previousWebinar: true,
+          updates: true,
+          consent: true
+        },
+        submittedAt: new Date(Date.now() - 30 * 60 * 1000), // 30 minutes ago
+        status: "submitted"
+      }
+    ];
+
+    // Store sample form responses
+    sampleFormResponses.forEach(response => {
+      this.formResponses.set(response.id, response as any);
+    });
+
+    // Add sample webinar registrations
+    const sampleWebinarRegistrations = [
+      {
+        id: "reg-001",
+        webinarId: "sample-webinar-1",
+        userId: null,
+        attendeeName: "Meera Patel",
+        attendeeEmail: "meera.patel@gmail.com", 
+        attendeePhone: "+91 9988776655",
+        registeredAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+        attended: false,
+        paymentStatus: "free"
+      },
+      {
+        id: "reg-002", 
+        webinarId: "sample-webinar-1",
+        userId: null,
+        attendeeName: "Suresh Gupta",
+        attendeeEmail: "suresh.gupta@email.com",
+        attendeePhone: "+91 8877665544",
+        registeredAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
+        attended: true,
+        paymentStatus: "free"
+      }
+    ];
+
+    // Store sample webinar registrations
+    sampleWebinarRegistrations.forEach(registration => {
+      this.webinarRegistrations.set(registration.id, registration as any);
+    });
   }
 
   // User operations
