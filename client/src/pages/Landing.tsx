@@ -1,7 +1,5 @@
 import { Link } from "wouter";
 import { useTranslation } from 'react-i18next';
-import heroImage from '@assets/generated_images/Peaceful_meditation_landscape_scene_1224d77b.png';
-import ScrollToTop from '@/components/ScrollToTop';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -146,75 +144,54 @@ export default function Landing() {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Large Photo Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
-        {/* Background Image */}
-        <div className="absolute inset-0">
-          <img 
-            src={heroImage}
-            alt="Peaceful meditation landscape"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/70 to-transparent"></div>
-        </div>
-        
-        <div className="relative z-10 max-w-7xl mx-auto px-8 lg:px-12">
-          <div className="grid lg:grid-cols-12 gap-12 items-center">
-            {/* Left Content - Hero Text */}
-            <div className="lg:col-span-8">
-              <div className="space-y-8">
-                <div>
-                  <h2 className="text-lg text-primary font-semibold mb-6 tracking-wider uppercase">Welcome to</h2>
-                  <h1 className="text-6xl lg:text-7xl font-bold leading-tight mb-6">
-                    <span className="text-primary">Happinez</span>
-                    <br />
-                    <span className="text-foreground">Within</span>
-                  </h1>
-                </div>
-                
-                <div className="space-y-6">
-                  <p className="text-2xl lg:text-3xl font-medium text-foreground/90">
-                    Life Coach | Healer | Author | Motivational Speaker
-                  </p>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
+      {/* Glassmorphism Hero Section */}
+      <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden py-8">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 lg:px-6">
+          <div className="grid lg:grid-cols-12 gap-8 items-center">
+            {/* Left Content */}
+            <div className="lg:col-span-7">
+              <div className="glass-card rounded-3xl p-6 lg:p-8">
+                <div className="space-y-4">
+                  <div>
+                    <h2 className="text-sm text-slate-600 font-medium mb-2 tracking-[0.3em] uppercase opacity-80">Welcome to</h2>
+                    <h1 className="heading-primary text-4xl lg:text-5xl leading-none mb-3">
+                      <span className="text-gradient-modern">Happinez</span>
+                      <br />
+                      <span className="text-slate-800">Within</span>
+                    </h1>
+                  </div>
                   
-                  <p className="text-xl text-foreground/80 max-w-2xl leading-relaxed">
-                    Transform your life with personalized coaching, healing sessions, and spiritual guidance. Discover inner peace, strengthen relationships, and unlock your true potential with Tushar Mehta.
-                  </p>
-                  
-                  <div className="flex flex-col sm:flex-row gap-6 pt-8">
-                    <Link href="/register">
-                      <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 text-lg rounded-2xl" data-testid="hero-book-session">
-                        Book Your Session
-                      </Button>
-                    </Link>
-                    <Link href="/contact">
-                      <Button variant="outline" size="lg" className="border-primary text-primary hover:bg-primary/10 px-8 py-4 text-lg rounded-2xl" data-testid="hero-learn-more">
-                        Learn More
-                      </Button>
-                    </Link>
+                  <div className="space-y-3">
+                    <p className="heading-secondary text-lg text-slate-700">
+                      Life Coach | Healer | Author | Motivational Speaker
+                    </p>
+                    
+                    <p className="text-body text-slate-600 max-w-lg">
+                      Transform your life with personalized coaching, healing sessions, and spiritual guidance. Discover inner peace, strengthen relationships, and unlock your true potential with Tushar Mehta.
+                    </p>
                   </div>
                 </div>
               </div>
             </div>
             
-            {/* Right Content - Profile Card */}
-            <div className="lg:col-span-4 flex justify-center">
-              <div className="bg-white/20 backdrop-blur-lg rounded-3xl p-8 border border-white/30">
+            {/* Right Content - Glassmorphism Profile */}
+            <div className="lg:col-span-5 flex justify-center">
+              <div className="glass-card rounded-3xl p-6 glass-hover">
                 <div className="text-center">
-                  <div className="relative mb-6 group">
-                    <div className="absolute -inset-4 bg-gradient-to-r from-primary/30 to-secondary/30 rounded-3xl opacity-50 group-hover:opacity-70 transition-opacity duration-500 blur-lg"></div>
+                  <div className="relative mb-3 group">
+                    <div className="absolute -inset-2 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-2xl opacity-20 group-hover:opacity-30 transition-opacity duration-500 blur-sm"></div>
                     <img 
                       src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2001_00_13%20PM_1753947298609-CgsfP7ak.png" 
                       alt="Tushar Mehta - Life Coach and Healer" 
-                      className="relative w-48 h-48 mx-auto rounded-3xl object-cover shadow-2xl floating"
+                      className="relative w-40 h-40 mx-auto rounded-2xl object-cover floating"
                       data-testid="hero-profile-image"
                     />
                   </div>
                   
-                  <div className="space-y-3">
-                    <h3 className="text-3xl font-bold text-foreground">Tushar Mehta</h3>
-                    <p className="text-lg text-foreground/80">Life Coach • Healer • Author</p>
+                  <div className="space-y-2">
+                    <h3 className="heading-primary text-2xl text-slate-800">Tushar Mehta</h3>
+                    <p className="text-body text-slate-600">Life Coach • Healer • Author</p>
                   </div>
                 </div>
               </div>
@@ -223,35 +200,37 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Services Section with Better Spacing */}
-      <section className="py-24">
-        <div className="max-w-7xl mx-auto px-8 lg:px-12">
-          <div className="text-center mb-20">
-            <h2 className="text-5xl lg:text-6xl font-bold mb-8 text-primary">
-              {t('services.title')}
-            </h2>
-            <p className="text-xl text-foreground/80 max-w-4xl mx-auto leading-relaxed">
-              {t('services.description')}
-            </p>
+      {/* Glassmorphism Services Section */}
+      <section className="py-6">
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
+          <div className="glass-card rounded-3xl p-6 mb-8">
+            <div className="text-center">
+              <h2 className="heading-primary text-4xl lg:text-5xl mb-6 text-gradient-modern">
+                {t('services.title')}
+              </h2>
+              <p className="text-body text-slate-600 max-w-3xl mx-auto">
+                {t('services.description')}
+              </p>
+            </div>
           </div>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {services.map((service, index) => {
               const Icon = service.icon;
               return (
-                <div key={index} className="bg-card rounded-3xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-border">
-                  <div className="flex items-center mb-8">
-                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-r from-primary to-secondary flex items-center justify-center mr-6">
-                      <Icon className="h-8 w-8 text-white" />
+                <div key={index} className="glass-card rounded-2xl p-6 glass-hover floating">
+                  <div className="flex items-center mb-6">
+                    <div className="w-14 h-14 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-500 flex items-center justify-center mr-4">
+                      <Icon className="h-7 w-7 text-white" />
                     </div>
-                    <Badge variant="secondary" className="text-sm font-medium px-4 py-2 bg-accent">
+                    <Badge variant="secondary" className="text-xs font-medium px-3 py-1 bg-slate-100/50">
                       {service.category}
                     </Badge>
                   </div>
-                  <h3 className="text-2xl font-semibold mb-6 text-foreground">
+                  <h3 className="heading-secondary text-xl mb-4 text-slate-800">
                     {service.title}
                   </h3>
-                  <p className="text-lg text-foreground/80 leading-relaxed">
+                  <p className="text-body text-slate-600">
                     {service.description}
                   </p>
                 </div>
@@ -259,9 +238,9 @@ export default function Landing() {
             })}
           </div>
           
-          <div className="text-center mt-20">
+          <div className="text-center mt-16">
             <Link href="/services">
-              <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground px-10 py-4 text-lg rounded-2xl" data-testid="services-view-all">
+              <Button className="glass-button px-8 py-4 rounded-2xl" data-testid="services-view-all">
                 {t('services.view_all')}
               </Button>
             </Link>
@@ -269,37 +248,39 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Beneficiaries Section */}
-      <section className="py-24 bg-accent/30">
-        <div className="max-w-7xl mx-auto px-8 lg:px-12">
-          <div className="text-center mb-20">
-            <h2 className="text-5xl lg:text-6xl font-bold mb-8 text-primary">
-              {t('beneficiaries.title')}
-            </h2>
-            <p className="text-xl text-foreground/80 max-w-4xl mx-auto leading-relaxed">
-              {t('beneficiaries.description')}
-            </p>
+      {/* Glassmorphism Beneficiaries Section */}
+      <section className="py-6">
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
+          <div className="glass-card rounded-3xl p-6 mb-8">
+            <div className="text-center">
+              <h2 className="heading-primary text-4xl lg:text-5xl mb-6 text-gradient-modern">
+                {t('beneficiaries.title')}
+              </h2>
+              <p className="text-body text-slate-600 max-w-3xl mx-auto">
+                {t('beneficiaries.description')}
+              </p>
+            </div>
           </div>
           
-          <div className="grid md:grid-cols-2 gap-10">
+          <div className="grid md:grid-cols-2 gap-8">
             {beneficiaries.map((beneficiary, index) => {
               const Icon = beneficiary.icon;
               return (
-                <div key={index} className="bg-card rounded-3xl p-10 shadow-lg hover:shadow-xl transition-all duration-300 border border-border">
-                  <div className="flex items-start space-x-8">
-                    <div className="w-20 h-20 rounded-3xl bg-gradient-to-r from-primary to-secondary flex items-center justify-center flex-shrink-0">
-                      <Icon className="h-10 w-10 text-white" />
+                <div key={index} className="glass-card rounded-3xl p-8 glass-hover floating">
+                  <div className="flex items-start space-x-6">
+                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-500 flex items-center justify-center flex-shrink-0">
+                      <Icon className="h-8 w-8 text-white" />
                     </div>
                     <div className="flex-1">
-                      <h3 className="text-3xl font-semibold mb-6 text-foreground">
+                      <h3 className="heading-secondary text-2xl mb-4 text-slate-800">
                         {beneficiary.title}
                       </h3>
-                      <p className="text-lg text-foreground/80 mb-8 leading-relaxed">
+                      <p className="text-body text-slate-600 mb-6">
                         {beneficiary.description}
                       </p>
-                      <div className="flex flex-wrap gap-3">
+                      <div className="flex flex-wrap gap-2">
                         {beneficiary.features.map((feature, idx) => (
-                          <Badge key={idx} className="text-sm px-4 py-2 bg-accent text-foreground">
+                          <Badge key={idx} className="text-xs px-3 py-1 bg-slate-100/50 text-slate-700">
                             {feature}
                           </Badge>
                         ))}
@@ -313,38 +294,40 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="py-24">
-        <div className="max-w-7xl mx-auto px-8 lg:px-12">
-          <div className="text-center mb-20">
-            <h2 className="text-5xl lg:text-6xl font-bold mb-8 text-primary">
-              {t('testimonials.title')}
-            </h2>
-            <p className="text-xl text-foreground/80 max-w-4xl mx-auto leading-relaxed">
-              {t('testimonials.description')}
-            </p>
+      {/* Glassmorphism Testimonials Section */}
+      <section className="py-6">
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
+          <div className="glass-card rounded-3xl p-6 mb-8">
+            <div className="text-center">
+              <h2 className="heading-primary text-4xl lg:text-5xl mb-6 text-gradient-modern">
+                {t('testimonials.title')}
+              </h2>
+              <p className="text-body text-slate-600 max-w-3xl mx-auto">
+                {t('testimonials.description')}
+              </p>
+            </div>
           </div>
           
-          <div className="grid md:grid-cols-3 gap-10">
+          <div className="grid md:grid-cols-3 gap-8">
             {testimonials.map((testimonial, index) => (
-              <div key={index} className="bg-card rounded-3xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-border">
-                <div className="flex items-center mb-8">
+              <div key={index} className="glass-card rounded-2xl p-6 glass-hover floating">
+                <div className="flex items-center mb-6">
                   <img
                     src={testimonial.image}
                     alt={testimonial.name}
-                    className="w-16 h-16 rounded-2xl mr-6 object-cover"
+                    className="w-14 h-14 rounded-xl mr-4 object-cover"
                   />
                   <div>
-                    <h4 className="text-xl font-semibold text-foreground">{testimonial.name}</h4>
-                    <p className="text-sm text-foreground/70">{testimonial.location}</p>
+                    <h4 className="heading-secondary text-slate-800">{testimonial.name}</h4>
+                    <p className="text-sm text-slate-600">{testimonial.location}</p>
                   </div>
                 </div>
-                <p className="text-lg text-foreground/80 italic mb-6 leading-relaxed">
+                <p className="text-body text-slate-600 italic mb-4">
                   "{testimonial.message}"
                 </p>
                 <div className="flex">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
+                    <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
                   ))}
                 </div>
               </div>
@@ -353,61 +336,63 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Events Section */}
-      <section className="py-24 bg-accent/30">
-        <div className="max-w-7xl mx-auto px-8 lg:px-12">
-          <div className="text-center mb-20">
-            <h2 className="text-5xl lg:text-6xl font-bold mb-8 text-primary">
-              {t('events.title')}
-            </h2>
-            <p className="text-xl text-foreground/80 max-w-4xl mx-auto leading-relaxed">
-              {t('events.description')}
-            </p>
+      {/* Glassmorphism Events Section */}
+      <section className="py-6">
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
+          <div className="glass-card rounded-3xl p-6 mb-8">
+            <div className="text-center">
+              <h2 className="heading-primary text-4xl lg:text-5xl mb-6 text-gradient-modern">
+                {t('events.title')}
+              </h2>
+              <p className="text-body text-slate-600 max-w-3xl mx-auto">
+                {t('events.description')}
+              </p>
+            </div>
           </div>
           
-          <div className="grid md:grid-cols-2 gap-10 max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
             {upcomingEvents.map((event, index) => (
-              <div key={event.id} className="bg-card rounded-3xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-border">
+              <div key={event.id} className="glass-card rounded-3xl overflow-hidden glass-hover floating">
                 <div className="aspect-video relative">
                   <img
                     src={event.image}
                     alt={event.title}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute top-6 left-6">
-                    <Badge className="bg-primary text-primary-foreground px-4 py-2 text-sm">
+                  <div className="absolute top-4 left-4">
+                    <Badge className="glass-button text-white px-3 py-1">
                       {event.type}
                     </Badge>
                   </div>
-                  <div className="absolute top-6 right-6">
-                    <Badge className="bg-red-500 text-white px-4 py-2 text-sm">
+                  <div className="absolute top-4 right-4">
+                    <Badge className="bg-red-500/90 text-white px-3 py-1 backdrop-blur-sm">
                       {event.seatsLeft} {t('events.seats_left')}
                     </Badge>
                   </div>
                 </div>
-                <div className="p-8">
-                  <h3 className="text-2xl font-semibold mb-6 text-foreground">
+                <div className="p-6">
+                  <h3 className="heading-secondary text-xl mb-3 text-slate-800">
                     {event.title}
                   </h3>
-                  <p className="text-lg text-foreground/80 mb-8 leading-relaxed">
+                  <p className="text-body text-slate-600 mb-6">
                     {event.description}
                   </p>
-                  <div className="space-y-4 mb-8">
-                    <div className="flex items-center text-foreground/70">
-                      <Calendar className="h-5 w-5 mr-4" />
-                      <span className="text-lg">{event.date}</span>
+                  <div className="space-y-3 mb-6">
+                    <div className="flex items-center text-sm text-slate-600">
+                      <Calendar className="h-4 w-4 mr-3" />
+                      {event.date}
                     </div>
-                    <div className="flex items-center text-foreground/70">
-                      <Clock className="h-5 w-5 mr-4" />
-                      <span className="text-lg">{event.time}</span>
+                    <div className="flex items-center text-sm text-slate-600">
+                      <Clock className="h-4 w-4 mr-3" />
+                      {event.time}
                     </div>
-                    <div className="flex items-center text-foreground/70">
-                      <MapPin className="h-5 w-5 mr-4" />
-                      <span className="text-lg">{event.location}</span>
+                    <div className="flex items-center text-sm text-slate-600">
+                      <MapPin className="h-4 w-4 mr-3" />
+                      {event.location}
                     </div>
                   </div>
                   <Link href="/register">
-                    <Button size="lg" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-2xl" data-testid={`event-register-${event.id}`}>
+                    <Button className="w-full glass-button rounded-xl" data-testid={`event-register-${event.id}`}>
                       {t('events.register')}
                     </Button>
                   </Link>
@@ -416,9 +401,9 @@ export default function Landing() {
             ))}
           </div>
           
-          <div className="text-center mt-20">
+          <div className="text-center mt-16">
             <Link href="/events">
-              <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground px-10 py-4 text-lg rounded-2xl" data-testid="events-view-all">
+              <Button className="glass-button px-8 py-4 rounded-2xl" data-testid="events-view-all">
                 {t('events.view_all')}
               </Button>
             </Link>
@@ -426,24 +411,24 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-32">
+      {/* Glassmorphism CTA Section */}
+      <section className="py-6">
         <div className="max-w-6xl mx-auto px-8 lg:px-12">
-          <div className="bg-gradient-to-r from-primary to-secondary rounded-3xl p-20 text-center text-white">
-            <h2 className="text-5xl lg:text-6xl font-bold mb-10">
+          <div className="glass-card rounded-3xl p-16 text-center glass-hover">
+            <h2 className="heading-primary text-4xl lg:text-5xl mb-8 text-gradient-modern">
               {t('cta.title')}
             </h2>
-            <p className="text-xl mb-16 max-w-4xl mx-auto leading-relaxed opacity-90">
+            <p className="text-body text-slate-600 mb-12 max-w-3xl mx-auto text-lg">
               {t('cta.description')}
             </p>
-            <div className="flex flex-col sm:flex-row gap-8 justify-center">
+            <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <Link href="/register">
-                <Button size="lg" className="bg-white text-primary hover:bg-white/90 px-10 py-5 text-xl rounded-2xl font-semibold" data-testid="cta-book-session">
+                <Button className="glass-button px-8 py-4 rounded-2xl text-lg" data-testid="cta-book-session">
                   {t('cta.book_session')}
                 </Button>
               </Link>
               <Link href="/contact">
-                <Button variant="outline" size="lg" className="border-2 border-white text-white hover:bg-white hover:text-primary px-10 py-5 text-xl rounded-2xl font-semibold" data-testid="cta-contact">
+                <Button variant="outline" className="glass-input border-slate-300 text-slate-700 hover:bg-slate-50 px-8 py-4 rounded-2xl text-lg" data-testid="cta-contact">
                   {t('cta.contact_us')}
                 </Button>
               </Link>
@@ -451,8 +436,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-      
-      <ScrollToTop />
     </div>
   );
 }

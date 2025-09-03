@@ -3,7 +3,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "wouter";
-import ScrollToTop from '@/components/ScrollToTop';
 import { 
   Calendar,
   Clock,
@@ -49,26 +48,25 @@ export default function Events() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="max-w-7xl mx-auto px-8 lg:px-12">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 py-3">
+      <div className="container mx-auto px-4">
         
-        {/* Hero Section with Better Spacing */}
-        <section className="text-center py-24">
-          <h1 className="text-6xl lg:text-7xl font-bold mb-8 text-primary" data-testid="events-hero-title">
+        {/* Hero Section */}
+        <section className="text-center mb-6">
+          <h1 className="text-5xl font-bold mb-6 gradient-text" data-testid="events-hero-title">
             Events & Activities
           </h1>
-          <p className="text-2xl text-foreground/80 mb-16 max-w-4xl mx-auto leading-relaxed">
+          <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
             Join our transformative experiences and connect with a community of growth-minded individuals
           </p>
           
           {/* Event Categories */}
-          <div className="flex flex-wrap justify-center gap-4 mb-16">
+          <div className="flex flex-wrap justify-center gap-3 mb-8">
             {["All Events", "Workshops", "Webinars", "Retreats", "Group Sessions"].map((category) => (
               <Button
                 key={category}
-                size="lg"
                 variant={category === "All Events" ? "default" : "outline"}
-                className={category === "All Events" ? "bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3 text-lg rounded-2xl" : "border-primary text-primary hover:bg-primary/10 px-8 py-3 text-lg rounded-2xl"}
+                className={category === "All Events" ? "gradient-bg text-white" : ""}
                 data-testid={`filter-${category.toLowerCase().replace(' ', '-')}`}
               >
                 {category}
@@ -79,14 +77,14 @@ export default function Events() {
 
         {/* Backend Created Events/Webinars */}
         {Array.isArray(webinars) && webinars.length > 0 && (
-          <section className="mb-32">
-            <h2 className="text-5xl lg:text-6xl font-bold text-center mb-20 text-primary">Upcoming Events</h2>
+          <section className="mb-16">
+            <h2 className="text-3xl font-bold text-center mb-12 gradient-text">Upcoming Events</h2>
             
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {webinars.map((webinar: Webinar) => (
-                <Card key={webinar.id} className="shadow-lg hover:shadow-xl overflow-hidden transition-all duration-300 border border-border rounded-3xl" data-testid={`event-${webinar.id}`}>
+                <Card key={webinar.id} className="shadow-card overflow-hidden card-hover" data-testid={`event-${webinar.id}`}>
                   {/* Event Image Section */}
-                  <div className="relative h-64 bg-gradient-to-br from-primary/10 to-secondary/10">
+                  <div className="relative h-48 bg-gradient-to-br from-primary/10 to-secondary/10">
                     {webinar.imagePath ? (
                       <img 
                         src={`/api/serve${webinar.imagePath}`} 
@@ -95,35 +93,35 @@ export default function Events() {
                       />
                     ) : (
                       <div className="flex items-center justify-center h-full bg-gradient-to-br from-primary/20 to-secondary/20">
-                        <div className="text-center text-foreground/60">
-                          <Calendar className="h-16 w-16 mx-auto mb-4 opacity-60" />
-                          <p className="text-lg">Event Image</p>
+                        <div className="text-center text-muted-foreground">
+                          <Calendar className="h-12 w-12 mx-auto mb-2 opacity-50" />
+                          <p className="text-sm">Event Image</p>
                         </div>
                       </div>
                     )}
                     {/* Overlay badges */}
-                    <div className="absolute top-4 left-4 flex gap-3">
+                    <div className="absolute top-3 left-3 flex gap-2">
                       {webinar.isFeatured && (
-                        <Badge className="bg-secondary text-foreground shadow-lg px-3 py-1">⭐ Featured</Badge>
+                        <Badge className="bg-pink-500 text-white shadow-lg">⭐ Featured</Badge>
                       )}
-                      <Badge className="bg-primary text-primary-foreground shadow-lg px-3 py-1">
+                      <Badge className="bg-primary text-primary-foreground shadow-lg">
                         {webinar.isOnline ? 'Online' : 'In-Person'}
                       </Badge>
                     </div>
-                    <div className="absolute top-4 right-4">
-                      <Badge className="bg-green-600 text-white shadow-lg text-sm font-bold px-3 py-1">
+                    <div className="absolute top-3 right-3">
+                      <Badge className="bg-green-600 text-white shadow-lg text-sm font-bold">
                         {webinar.price}
                       </Badge>
                     </div>
                   </div>
                   
-                  <CardContent className="p-8">
-                    <h3 className="text-2xl font-bold mb-4 line-clamp-2 text-foreground">{webinar.title}</h3>
-                    <p className="text-foreground/80 mb-6 text-lg leading-relaxed line-clamp-3">{webinar.description}</p>
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-bold mb-3 line-clamp-2">{webinar.title}</h3>
+                    <p className="text-muted-foreground mb-4 text-sm leading-relaxed line-clamp-3">{webinar.description}</p>
                     
-                    <div className="space-y-3 mb-8">
-                      <div className="flex items-center gap-3 text-base">
-                        <Calendar className="h-5 w-5 text-primary" />
+                    <div className="space-y-2 mb-6">
+                      <div className="flex items-center gap-2 text-sm">
+                        <Calendar className="h-4 w-4 text-primary" />
                         <span className="font-medium">
                           {new Date(webinar.date).toLocaleDateString('en-US', { 
                             weekday: 'long', 
@@ -133,25 +131,25 @@ export default function Events() {
                           })}
                         </span>
                       </div>
-                      <div className="flex items-center gap-3 text-base">
-                        <Clock className="h-5 w-5 text-primary" />
+                      <div className="flex items-center gap-2 text-sm">
+                        <Clock className="h-4 w-4 text-primary" />
                         <span>{webinar.duration} minutes duration</span>
                       </div>
                       {webinar.maxAttendees && (
-                        <div className="flex items-center gap-3 text-base">
-                          <Users className="h-5 w-5 text-primary" />
+                        <div className="flex items-center gap-2 text-sm">
+                          <Users className="h-4 w-4 text-primary" />
                           <span>Max {webinar.maxAttendees} attendees</span>
                         </div>
                       )}
                       {webinar.location && (
-                        <div className="flex items-center gap-3 text-base">
-                          <MapPin className="h-5 w-5 text-primary" />
+                        <div className="flex items-center gap-2 text-sm">
+                          <MapPin className="h-4 w-4 text-primary" />
                           <span>{webinar.location}</span>
                         </div>
                       )}
                     </div>
                     
-                    <Button size="lg" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover:shadow-xl transition-all rounded-2xl">
+                    <Button className="w-full gradient-bg text-white shadow-lg hover:shadow-xl transition-all">
                       {webinar.ctaButtonText || 'Register Now'}
                     </Button>
                   </CardContent>
@@ -162,40 +160,40 @@ export default function Events() {
         )}
 
         {/* Recent Activities */}
-        <section className="mb-32 py-16 bg-accent/30">
-          <h2 className="text-5xl lg:text-6xl font-bold text-center mb-20 text-primary">Recent Activities</h2>
+        <section className="mb-16">
+          <h2 className="text-3xl font-bold text-center mb-12 gradient-text">Recent Activities</h2>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {recentActivities.map((activity) => (
-              <Card key={activity.id} className="shadow-lg hover:shadow-xl overflow-hidden transition-all duration-300 border border-border rounded-3xl" data-testid={`recent-activity-${activity.id}`}>
+              <Card key={activity.id} className="shadow-card overflow-hidden" data-testid={`recent-activity-${activity.id}`}>
                 <img 
                   src={activity.image} 
                   alt={activity.title}
-                  className="w-full h-64 object-cover"
+                  className="w-full h-48 object-cover"
                 />
-                <CardContent className="p-8">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="flex items-center gap-2">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-2 mb-4">
+                    <div className="flex items-center gap-1">
                       {[...Array(5)].map((_, i) => (
                         <Star 
                           key={i} 
-                          className={`h-5 w-5 ${i < Math.floor(activity.rating) ? 'text-secondary fill-current' : 'text-gray-300'}`} 
+                          className={`h-4 w-4 ${i < Math.floor(activity.rating) ? 'text-pink-500 fill-current' : 'text-gray-300'}`} 
                         />
                       ))}
-                      <span className="text-lg font-semibold ml-2">{activity.rating}</span>
+                      <span className="text-sm font-medium ml-1">{activity.rating}</span>
                     </div>
                   </div>
                   
-                  <h3 className="text-2xl font-bold mb-4 text-foreground">{activity.title}</h3>
-                  <p className="text-foreground/80 mb-6 text-lg leading-relaxed">{activity.description}</p>
+                  <h3 className="text-xl font-bold mb-3">{activity.title}</h3>
+                  <p className="text-muted-foreground mb-4 text-sm leading-relaxed">{activity.description}</p>
                   
-                  <div className="flex items-center justify-between text-base text-foreground/70">
-                    <div className="flex items-center gap-3">
-                      <Calendar className="h-5 w-5" />
+                  <div className="flex items-center justify-between text-sm text-muted-foreground">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="h-4 w-4" />
                       <span>{activity.date}</span>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <Users className="h-5 w-5" />
+                    <div className="flex items-center gap-2">
+                      <Users className="h-4 w-4" />
                       <span>{activity.attendees} attended</span>
                     </div>
                   </div>
@@ -206,43 +204,43 @@ export default function Events() {
         </section>
 
         {/* Event Benefits */}
-        <section className="mb-32">
-          <Card className="shadow-lg bg-gradient-to-r from-primary/10 to-secondary/10 border border-border rounded-3xl">
-            <CardContent className="p-16">
-              <div className="text-center mb-16">
-                <h2 className="text-5xl lg:text-6xl font-bold mb-8 text-primary">Why Attend Our Events?</h2>
-                <p className="text-2xl text-foreground/80 max-w-4xl mx-auto leading-relaxed">
+        <section className="mb-16">
+          <Card className="shadow-soft bg-gradient-to-r from-primary/5 to-secondary/5">
+            <CardContent className="p-8">
+              <div className="text-center mb-8">
+                <h2 className="text-3xl font-bold mb-4 gradient-text">Why Attend Our Events?</h2>
+                <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
                   Experience transformation in a supportive community environment
                 </p>
               </div>
               
-              <div className="grid md:grid-cols-3 gap-12">
+              <div className="grid md:grid-cols-3 gap-8">
                 <div className="text-center">
-                  <div className="w-20 h-20 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
-                    <Users className="h-10 w-10 text-white" />
+                  <div className="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Users className="h-8 w-8 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold mb-6 text-foreground">Community Connection</h3>
-                  <p className="text-lg text-foreground/80 leading-relaxed">
+                  <h3 className="text-xl font-semibold mb-3">Community Connection</h3>
+                  <p className="text-muted-foreground">
                     Connect with like-minded individuals on similar journeys of growth and transformation
                   </p>
                 </div>
                 
                 <div className="text-center">
-                  <div className="w-20 h-20 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
-                    <Sparkles className="h-10 w-10 text-white" />
+                  <div className="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Sparkles className="h-8 w-8 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold mb-6 text-foreground">Practical Techniques</h3>
-                  <p className="text-lg text-foreground/80 leading-relaxed">
+                  <h3 className="text-xl font-semibold mb-3">Practical Techniques</h3>
+                  <p className="text-muted-foreground">
                     Learn hands-on healing methods and tools you can apply immediately in your daily life
                   </p>
                 </div>
                 
                 <div className="text-center">
-                  <div className="w-20 h-20 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
-                    <CheckCircle className="h-10 w-10 text-white" />
+                  <div className="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                    <CheckCircle className="h-8 w-8 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold mb-6 text-foreground">Lasting Impact</h3>
-                  <p className="text-lg text-foreground/80 leading-relaxed">
+                  <h3 className="text-xl font-semibold mb-3">Lasting Impact</h3>
+                  <p className="text-muted-foreground">
                     Experience profound shifts that continue to unfold long after the event ends
                   </p>
                 </div>
@@ -252,21 +250,21 @@ export default function Events() {
         </section>
 
         {/* CTA Section */}
-        <section className="text-center py-16">
-          <Card className="shadow-lg bg-gradient-to-r from-primary to-secondary text-white rounded-3xl border-none">
-            <CardContent className="p-20">
-              <h2 className="text-5xl lg:text-6xl font-bold mb-10">Ready to Transform Your Life?</h2>
-              <p className="text-2xl mb-16 max-w-4xl mx-auto opacity-90 leading-relaxed">
+        <section className="text-center">
+          <Card className="shadow-soft gradient-bg text-white">
+            <CardContent className="p-8">
+              <h2 className="text-3xl font-bold mb-6">Ready to Transform Your Life?</h2>
+              <p className="text-xl mb-8 max-w-2xl mx-auto opacity-90">
                 Join thousands who have already experienced profound transformation through our events and workshops.
               </p>
-              <div className="flex flex-col sm:flex-row gap-8 justify-center">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/webinar-registration">
                   <Button 
                     size="lg" 
-                    className="bg-white text-primary hover:bg-white/90 px-10 py-5 text-xl rounded-2xl font-semibold"
+                    className="bg-white text-primary hover:bg-gray-50"
                     data-testid="events-cta-webinar"
                   >
-                    <Video className="h-6 w-6 mr-3" />
+                    <Video className="h-5 w-5 mr-2" />
                     Join Free Webinar
                   </Button>
                 </Link>
@@ -274,7 +272,7 @@ export default function Events() {
                   <Button 
                     variant="outline" 
                     size="lg" 
-                    className="border-2 border-white text-white hover:bg-white hover:text-primary px-10 py-5 text-xl rounded-2xl font-semibold"
+                    className="border-2 border-white text-white hover:bg-white hover:text-primary"
                     data-testid="events-cta-contact"
                   >
                     Contact Us
@@ -285,8 +283,6 @@ export default function Events() {
           </Card>
         </section>
       </div>
-      
-      <ScrollToTop />
     </div>
   );
 }
