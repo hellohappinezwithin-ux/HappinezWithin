@@ -11,6 +11,7 @@ import {
   insertWebinarSchema,
   insertWebinarRegistrationSchema,
   insertContactSubmissionSchema,
+  insertServiceSchema,
 } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -720,6 +721,96 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error marking contact as responded:", error);
       res.status(400).json({ message: "Failed to update contact" });
+    }
+  });
+
+  // Services routes
+  app.get('/api/services', async (req, res) => {
+    try {
+      const services = await storage.getAllServices();
+      res.json(services);
+    } catch (error) {
+      console.error("Error fetching services:", error);
+      res.status(500).json({ message: "Failed to fetch services" });
+    }
+  });
+
+  app.get('/api/services/:id', async (req, res) => {
+    try {
+      const { id } = req.params;
+      const service = await storage.getService(id);
+      if (!service) {
+        return res.status(404).json({ message: "Service not found" });
+      }
+      res.json(service);
+    } catch (error) {
+      console.error("Error fetching service:", error);
+      res.status(500).json({ message: "Failed to fetch service" });
+    }
+  });
+
+  app.post('/api/services', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      
+      if (!user?.isAdmin) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+
+      const validatedData = insertServiceSchema.parse({
+        ...req.body,
+        createdBy: userId,
+      });
+      
+      const service = await storage.createService(validatedData);
+      res.status(201).json(service);
+    } catch (error) {
+      console.error("Error creating service:", error);
+      res.status(400).json({ message: "Failed to create service" });
+    }
+  });
+
+  app.put('/api/services/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      
+      if (!user?.isAdmin) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+
+      const { id } = req.params;
+      const updates = req.body;
+      
+      const service = await storage.updateService(id, updates);
+      res.json(service);
+    } catch (error) {
+      console.error("Error updating service:", error);
+      res.status(400).json({ message: "Failed to update service" });
+    }
+  });
+
+  app.delete('/api/services/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      
+      if (!user?.isAdmin) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+
+      const { id } = req.params;
+      const success = await storage.deleteService(id);
+      
+      if (!success) {
+        return res.status(404).json({ message: "Service not found" });
+      }
+      
+      res.json({ message: "Service deleted successfully" });
+    } catch (error) {
+      console.error("Error deleting service:", error);
+      res.status(400).json({ message: "Failed to delete service" });
     }
   });
 

@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Users, Video, FileText, DollarSign, Plus, Calendar, Download, Eye, Edit, MessageSquare, ChevronLeft, ChevronRight, Filter, Trash } from "lucide-react";
-import { formApi, webinarApi, contactApi } from "@/lib/api";
+import { formApi, webinarApi, contactApi, servicesApi } from "@/lib/api";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { ObjectUploader } from "@/components/ObjectUploader";
 
@@ -24,7 +24,10 @@ export default function AdminDashboard() {
   const [showCreateEventDialog, setShowCreateEventDialog] = useState(false);
   const [showCreateUserDialog, setShowCreateUserDialog] = useState(false);
   const [showEditEventDialog, setShowEditEventDialog] = useState(false);
+  const [showCreateServiceDialog, setShowCreateServiceDialog] = useState(false);
+  const [showEditServiceDialog, setShowEditServiceDialog] = useState(false);
   const [editingEventId, setEditingEventId] = useState<string | null>(null);
+  const [editingServiceId, setEditingServiceId] = useState<string | null>(null);
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [activeTab, setActiveTab] = useState("overview");
   const [showFilters, setShowFilters] = useState(false);
@@ -65,6 +68,28 @@ export default function AdminDashboard() {
     duration: 120,
     zoomLink: '',
     imagePath: ''
+  });
+
+  const [newService, setNewService] = useState({
+    icon: '',
+    title: '',
+    category: '',
+    description: '',
+    features: [] as string[],
+    price: '₹2999',
+    duration: '60 minutes',
+    order: 0
+  });
+
+  const [editService, setEditService] = useState({
+    icon: '',
+    title: '',
+    category: '',
+    description: '',
+    features: [] as string[],
+    price: '₹2999',
+    duration: '60 minutes',
+    order: 0
   });
 
   // Data queries
@@ -114,6 +139,11 @@ export default function AdminDashboard() {
   const { data: contacts = [] } = useQuery({
     queryKey: ["/api/contact"],
     queryFn: () => contactApi.getAll()
+  });
+
+  const { data: services = [] } = useQuery({
+    queryKey: ["/api/services"],
+    queryFn: () => servicesApi.getAll(),
   });
 
   // Filter form responses
@@ -329,6 +359,86 @@ export default function AdminDashboard() {
     }
   };
 
+  // Service handlers
+  const handleCreateService = async () => {
+    try {
+      await apiRequest("/api/services", {
+        method: "POST",
+        body: newService
+      });
+      
+      setNewService({
+        icon: '',
+        title: '',
+        category: '',
+        description: '',
+        features: [],
+        price: '₹2999',
+        duration: '60 minutes',
+        order: 0
+      });
+      
+      setShowCreateServiceDialog(false);
+      toast({ title: "Service created successfully" });
+      queryClient.invalidateQueries({ queryKey: ["/api/services"] });
+    } catch (error: any) {
+      toast({ 
+        title: "Error creating service", 
+        description: error.message,
+        variant: "destructive" 
+      });
+    }
+  };
+
+  const handleEditService = (service: any) => {
+    setEditService(service);
+    setEditingServiceId(service.id);
+    setShowEditServiceDialog(true);
+  };
+
+  const handleUpdateService = async () => {
+    if (!editingServiceId) return;
+    
+    try {
+      await apiRequest(`/api/services/${editingServiceId}`, {
+        method: "PUT",
+        body: editService
+      });
+      
+      setShowEditServiceDialog(false);
+      setEditingServiceId(null);
+      toast({ title: "Service updated successfully" });
+      queryClient.invalidateQueries({ queryKey: ["/api/services"] });
+    } catch (error: any) {
+      toast({ 
+        title: "Error updating service", 
+        description: error.message,
+        variant: "destructive" 
+      });
+    }
+  };
+
+  const handleDeleteService = async (serviceId: string, serviceTitle: string) => {
+    if (!confirm(`Are you sure you want to delete "${serviceTitle}"? This action cannot be undone.`)) {
+      return;
+    }
+    
+    try {
+      await apiRequest(`/api/services/${serviceId}`, {
+        method: "DELETE"
+      });
+      
+      toast({ title: "Service deleted successfully" });
+      queryClient.invalidateQueries({ queryKey: ["/api/services"] });
+    } catch (error: any) {
+      toast({ 
+        title: "Error deleting service", 
+        description: error.message,
+        variant: "destructive" 
+      });
+    }
+  };
+
   const handleBulkReply = async () => {
     try {
       const unrespondedContacts = Array.isArray(contacts) ? contacts.filter((contact: any) => !contact.responded) : [];
@@ -395,10 +505,11 @@ export default function AdminDashboard() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-6">
+          <TabsList className="grid w-full grid-cols-7">
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="users">Users</TabsTrigger>
             <TabsTrigger value="events">Events</TabsTrigger>
+            <TabsTrigger value="services">Services</TabsTrigger>
             <TabsTrigger value="schedule">Schedule</TabsTrigger>
             <TabsTrigger value="forms">Forms</TabsTrigger>
             <TabsTrigger value="contacts">Contacts</TabsTrigger>
@@ -540,6 +651,70 @@ export default function AdminDashboard() {
                       </div>
                     </div>
                   )) : <div className="text-gray-500">No events found</div>}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="services">
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between">
+                <CardTitle>Services Management</CardTitle>
+                <Button onClick={() => setShowCreateServiceDialog(true)}>
+                  <Plus className="h-4 w-4 mr-2" />
+                  Add Service
+                </Button>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {Array.isArray(services) ? services.map((service: any) => (
+                    <div key={service.id} className="flex items-center justify-between p-4 border rounded-lg">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-2">
+                          <h3 className="font-medium">{service.title}</h3>
+                          <Badge variant="secondary">{service.category}</Badge>
+                          <span className="text-green-600 font-medium">{service.price}</span>
+                        </div>
+                        <p className="text-sm text-gray-600 mb-2">{service.description}</p>
+                        <p className="text-xs text-gray-500">Duration: {service.duration}</p>
+                        <div className="flex flex-wrap gap-1 mt-2">
+                          {Array.isArray(service.features) && service.features.slice(0, 3).map((feature: string, idx: number) => (
+                            <Badge key={idx} variant="outline" className="text-xs">{feature}</Badge>
+                          ))}
+                          {Array.isArray(service.features) && service.features.length > 3 && (
+                            <Badge variant="outline" className="text-xs">+{service.features.length - 3} more</Badge>
+                          )}
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => handleEditService(service)}
+                        >
+                          <Edit className="h-4 w-4" />
+                        </Button>
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                          onClick={() => handleDeleteService(service.id, service.title)}
+                        >
+                          <Trash className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  )) : <div className="text-gray-500">No services found</div>}
+                  
+                  {Array.isArray(services) && services.length === 0 && (
+                    <div className="text-center py-8 text-gray-500">
+                      <div className="mb-4">No services created yet</div>
+                      <Button onClick={() => setShowCreateServiceDialog(true)}>
+                        <Plus className="h-4 w-4 mr-2" />
+                        Create Your First Service
+                      </Button>
+                    </div>
+                  )}
                 </div>
               </CardContent>
             </Card>
@@ -1250,6 +1425,248 @@ export default function AdminDashboard() {
                 onClick={handleCreateEvent}
               >
                 Create Event
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Create Service Dialog */}
+      {showCreateServiceDialog && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-lg p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <h2 className="text-xl font-bold mb-4">Create New Service</h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium mb-1">Icon</label>
+                <input
+                  type="text"
+                  className="w-full p-2 border rounded"
+                  placeholder="heart, brain, star, etc."
+                  value={newService.icon}
+                  onChange={(e) => setNewService(prev => ({ ...prev, icon: e.target.value }))}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium mb-1">Category</label>
+                <select
+                  className="w-full p-2 border rounded"
+                  value={newService.category}
+                  onChange={(e) => setNewService(prev => ({ ...prev, category: e.target.value }))}
+                >
+                  <option value="">Select Category</option>
+                  <option value="Healing">Healing</option>
+                  <option value="Coaching">Coaching</option>
+                  <option value="Consultation">Consultation</option>
+                  <option value="Therapy">Therapy</option>
+                  <option value="Workshop">Workshop</option>
+                </select>
+              </div>
+              
+              <div className="col-span-2">
+                <label className="block text-sm font-medium mb-1">Title</label>
+                <input
+                  type="text"
+                  className="w-full p-2 border rounded"
+                  placeholder="Service title"
+                  value={newService.title}
+                  onChange={(e) => setNewService(prev => ({ ...prev, title: e.target.value }))}
+                />
+              </div>
+              
+              <div className="col-span-2">
+                <label className="block text-sm font-medium mb-1">Description</label>
+                <textarea
+                  className="w-full p-2 border rounded"
+                  rows={3}
+                  placeholder="Service description"
+                  value={newService.description}
+                  onChange={(e) => setNewService(prev => ({ ...prev, description: e.target.value }))}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium mb-1">Price</label>
+                <input
+                  type="text"
+                  className="w-full p-2 border rounded"
+                  value={newService.price}
+                  onChange={(e) => setNewService(prev => ({ ...prev, price: e.target.value }))}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium mb-1">Duration</label>
+                <input
+                  type="text"
+                  className="w-full p-2 border rounded"
+                  placeholder="60 minutes"
+                  value={newService.duration}
+                  onChange={(e) => setNewService(prev => ({ ...prev, duration: e.target.value }))}
+                />
+              </div>
+              
+              <div className="col-span-2">
+                <label className="block text-sm font-medium mb-1">Features (one per line)</label>
+                <textarea
+                  className="w-full p-2 border rounded"
+                  rows={4}
+                  placeholder="Feature 1&#10;Feature 2&#10;Feature 3"
+                  value={newService.features.join('\n')}
+                  onChange={(e) => setNewService(prev => ({ 
+                    ...prev, 
+                    features: e.target.value.split('\n').filter(f => f.trim())
+                  }))}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium mb-1">Display Order</label>
+                <input
+                  type="number"
+                  className="w-full p-2 border rounded"
+                  placeholder="0"
+                  value={newService.order}
+                  onChange={(e) => setNewService(prev => ({ ...prev, order: parseInt(e.target.value) || 0 }))}
+                />
+              </div>
+            </div>
+            
+            <div className="flex justify-end gap-2 mt-6">
+              <button 
+                className="px-4 py-2 border rounded hover:bg-gray-50"
+                onClick={() => setShowCreateServiceDialog(false)}
+              >
+                Cancel
+              </button>
+              <button 
+                className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600"
+                onClick={handleCreateService}
+              >
+                Create Service
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Edit Service Dialog */}
+      {showEditServiceDialog && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-lg p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <h2 className="text-xl font-bold mb-4">Edit Service</h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium mb-1">Icon</label>
+                <input
+                  type="text"
+                  className="w-full p-2 border rounded"
+                  placeholder="heart, brain, star, etc."
+                  value={editService.icon}
+                  onChange={(e) => setEditService(prev => ({ ...prev, icon: e.target.value }))}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium mb-1">Category</label>
+                <select
+                  className="w-full p-2 border rounded"
+                  value={editService.category}
+                  onChange={(e) => setEditService(prev => ({ ...prev, category: e.target.value }))}
+                >
+                  <option value="">Select Category</option>
+                  <option value="Healing">Healing</option>
+                  <option value="Coaching">Coaching</option>
+                  <option value="Consultation">Consultation</option>
+                  <option value="Therapy">Therapy</option>
+                  <option value="Workshop">Workshop</option>
+                </select>
+              </div>
+              
+              <div className="col-span-2">
+                <label className="block text-sm font-medium mb-1">Title</label>
+                <input
+                  type="text"
+                  className="w-full p-2 border rounded"
+                  placeholder="Service title"
+                  value={editService.title}
+                  onChange={(e) => setEditService(prev => ({ ...prev, title: e.target.value }))}
+                />
+              </div>
+              
+              <div className="col-span-2">
+                <label className="block text-sm font-medium mb-1">Description</label>
+                <textarea
+                  className="w-full p-2 border rounded"
+                  rows={3}
+                  placeholder="Service description"
+                  value={editService.description}
+                  onChange={(e) => setEditService(prev => ({ ...prev, description: e.target.value }))}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium mb-1">Price</label>
+                <input
+                  type="text"
+                  className="w-full p-2 border rounded"
+                  value={editService.price}
+                  onChange={(e) => setEditService(prev => ({ ...prev, price: e.target.value }))}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium mb-1">Duration</label>
+                <input
+                  type="text"
+                  className="w-full p-2 border rounded"
+                  placeholder="60 minutes"
+                  value={editService.duration}
+                  onChange={(e) => setEditService(prev => ({ ...prev, duration: e.target.value }))}
+                />
+              </div>
+              
+              <div className="col-span-2">
+                <label className="block text-sm font-medium mb-1">Features (one per line)</label>
+                <textarea
+                  className="w-full p-2 border rounded"
+                  rows={4}
+                  placeholder="Feature 1&#10;Feature 2&#10;Feature 3"
+                  value={Array.isArray(editService.features) ? editService.features.join('\n') : ''}
+                  onChange={(e) => setEditService(prev => ({ 
+                    ...prev, 
+                    features: e.target.value.split('\n').filter(f => f.trim())
+                  }))}
+                />
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium mb-1">Display Order</label>
+                <input
+                  type="number"
+                  className="w-full p-2 border rounded"
+                  placeholder="0"
+                  value={editService.order}
+                  onChange={(e) => setEditService(prev => ({ ...prev, order: parseInt(e.target.value) || 0 }))}
+                />
+              </div>
+            </div>
+            
+            <div className="flex justify-end gap-2 mt-6">
+              <button 
+                className="px-4 py-2 border rounded hover:bg-gray-50"
+                onClick={() => setShowEditServiceDialog(false)}
+              >
+                Cancel
+              </button>
+              <button 
+                className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+                onClick={handleUpdateService}
+              >
+                Update Service
               </button>
             </div>
           </div>

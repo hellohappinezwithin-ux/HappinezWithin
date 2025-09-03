@@ -5,6 +5,7 @@ import {
   webinars,
   webinarRegistrations,
   contactSubmissions,
+  services,
   type User,
   type UpsertUser,
   type Form,
@@ -17,6 +18,8 @@ import {
   type InsertWebinarRegistration,
   type ContactSubmission,
   type InsertContactSubmission,
+  type Service,
+  type InsertService,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
@@ -63,6 +66,13 @@ export interface IStorage {
   
   // User management
   getAllUsers(): Promise<User[]>;
+  
+  // Services operations
+  createService(service: InsertService): Promise<Service>;
+  getService(id: string): Promise<Service | undefined>;
+  getAllServices(): Promise<Service[]>;
+  updateService(id: string, updates: Partial<InsertService>): Promise<Service>;
+  deleteService(id: string): Promise<boolean>;
   
   // MongoDB Unified Registration operations (legacy)
   createUnifiedRegistration(registration: UnifiedRegistrationData): Promise<any>;
@@ -713,6 +723,44 @@ export class MemStorage implements IStorage {
     return Array.from(this.users.values());
   }
 
+  // Services operations (stub implementations for MemStorage)
+  async createService(serviceData: InsertService): Promise<Service> {
+    const id = this.generateId();
+    const service: Service = {
+      id,
+      title: serviceData.title,
+      category: serviceData.category,
+      description: serviceData.description,
+      iconName: serviceData.iconName,
+      features: serviceData.features,
+      price: serviceData.price,
+      duration: serviceData.duration,
+      isActive: serviceData.isActive !== false,
+      sortOrder: serviceData.sortOrder || 0,
+      createdBy: serviceData.createdBy || null,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    // Note: MemStorage doesn't actually store services
+    return service;
+  }
+
+  async getService(id: string): Promise<Service | undefined> {
+    return undefined; // MemStorage stub
+  }
+
+  async getAllServices(): Promise<Service[]> {
+    return []; // MemStorage stub
+  }
+
+  async updateService(id: string, updates: Partial<InsertService>): Promise<Service> {
+    throw new Error("Service not found"); // MemStorage stub
+  }
+
+  async deleteService(id: string): Promise<boolean> {
+    return false; // MemStorage stub
+  }
+
   // MongoDB Unified Registration operations (legacy)
   async createUnifiedRegistration(registration: UnifiedRegistrationData): Promise<any> {
     // Legacy method - not used in current implementation
@@ -1033,6 +1081,35 @@ class DatabaseStorage implements IStorage {
       .where(eq(contactSubmissions.id, id))
       .returning();
     return contact;
+  }
+
+  // Services operations
+  async createService(serviceData: InsertService): Promise<Service> {
+    const [service] = await db.insert(services).values(serviceData).returning();
+    return service;
+  }
+
+  async getService(id: string): Promise<Service | undefined> {
+    const [service] = await db.select().from(services).where(eq(services.id, id));
+    return service;
+  }
+
+  async getAllServices(): Promise<Service[]> {
+    return await db.select().from(services).where(eq(services.isActive, true)).orderBy(services.sortOrder, services.createdAt);
+  }
+
+  async updateService(id: string, updates: Partial<InsertService>): Promise<Service> {
+    const [service] = await db
+      .update(services)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(services.id, id))
+      .returning();
+    return service;
+  }
+
+  async deleteService(id: string): Promise<boolean> {
+    const result = await db.delete(services).where(eq(services.id, id));
+    return result.rowCount > 0;
   }
 
   // Legacy unified registration operations (now using PostgreSQL form responses)

@@ -202,6 +202,23 @@ export const workshops = pgTable("workshops", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+// Services table for admin management
+export const services = pgTable("services", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  title: varchar("title").notNull(),
+  category: varchar("category").notNull(), // Analysis, Healing, Coaching, etc.
+  description: text("description").notNull(),
+  iconName: varchar("icon_name").notNull(), // Lucide icon name like "BarChart3", "Heart"
+  features: jsonb("features").notNull(), // Array of feature strings
+  price: varchar("price").notNull(), // e.g., "₹2999" or "Contact for pricing"
+  duration: varchar("duration").notNull(), // e.g., "2-3 hours consultation"
+  isActive: boolean("is_active").default(true),
+  sortOrder: integer("sort_order").default(0), // For ordering services
+  createdBy: varchar("created_by").references(() => users.id),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 // Type definitions
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
@@ -238,6 +255,9 @@ export type Book = typeof books.$inferSelect;
 
 export type InsertWorkshop = typeof workshops.$inferInsert;
 export type Workshop = typeof workshops.$inferSelect;
+
+export type InsertService = typeof services.$inferInsert;
+export type Service = typeof services.$inferSelect;
 
 // Form validation schemas
 export const insertFormSchema = createInsertSchema(forms).omit({
@@ -296,6 +316,12 @@ export const insertBookSchema = createInsertSchema(books).omit({
 });
 
 export const insertWorkshopSchema = createInsertSchema(workshops).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertServiceSchema = createInsertSchema(services).omit({
   id: true,
   createdAt: true,
   updatedAt: true,

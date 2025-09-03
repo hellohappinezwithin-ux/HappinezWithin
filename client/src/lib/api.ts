@@ -31,3 +31,14 @@ export const contactApi = {
   getAll: () => apiRequest("/api/contact"),
   markResponded: (id: string) => apiRequest(`/api/contact/${id}/responded`, { method: "PATCH" }),
 };
+
+export const servicesApi = {
+  getAll: async () => {
+    const response = await apiRequest("/api/services");
+    return response.json();
+  },
+  getById: (id: string) => apiRequest(`/api/services/${id}`),
+  create: (data: any) => apiRequest("/api/services", { method: "POST", body: data }),
+  update: (id: string, data: any) => apiRequest(`/api/services/${id}`, { method: "PUT", body: data }),
+  delete: (id: string) => apiRequest(`/api/services/${id}`, { method: "DELETE" }),
+};
