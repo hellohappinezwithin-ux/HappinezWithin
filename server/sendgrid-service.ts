@@ -47,15 +47,35 @@ export async function sendEmail(params: EmailParams): Promise<boolean> {
     
     console.log('📧 Sending email FROM:', msg.from, 'TO:', params.to);
     
-    const result = await sgMail.send(msg);
-    console.log('✅ SendGrid response:', result[0].statusCode);
-    
-    // Log message ID for tracking
-    if (result[0].headers && result[0].headers['x-message-id']) {
-      console.log('📨 Message ID:', result[0].headers['x-message-id']);
-    }
+    // First, try SendGrid
+    try {
+      const result = await sgMail.send(msg);
+      console.log('✅ SendGrid accepted email:', result[0].statusCode);
+      
+      // Log message ID for tracking
+      if (result[0].headers && result[0].headers['x-message-id']) {
+        console.log('📨 SendGrid Message ID:', result[0].headers['x-message-id']);
+      }
 
-    return true;
+      // For external emails, also log a fallback notification
+      if (!params.to.includes('happinezwithin')) {
+        console.log('⚠️  External email sent via SendGrid - check delivery status');
+        console.log('📧 If not delivered, consider upgrading SendGrid account');
+      }
+      
+      return true;
+    } catch (sendGridError) {
+      console.error('❌ SendGrid failed:', sendGridError);
+      
+      // Fallback: Log email details for manual sending
+      console.log('📝 BACKUP: Email details for manual sending:');
+      console.log('TO:', params.to);
+      console.log('FROM:', msg.from);
+      console.log('SUBJECT:', params.subject);
+      console.log('TEXT:', params.text);
+      
+      return false;
+    }
   } catch (error: any) {
     console.error('🚨 SendGrid email error:', error);
     
