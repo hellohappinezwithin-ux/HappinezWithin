@@ -22,17 +22,15 @@ import type { Webinar, Form } from "@shared/schema";
 export default function Home() {
   const { user } = useAuth();
 
-  const { data: webinars = [] } = useQuery<Webinar[]>({
+  const { data: webinars = [] } = useQuery({
     queryKey: ["/api/webinars"],
-    queryFn: () => webinarApi.getAll(),
   });
 
-  const { data: forms = [] } = useQuery<Form[]>({
+  const { data: forms = [] } = useQuery({
     queryKey: ["/api/forms"],
-    queryFn: () => formApi.getAll(),
   });
 
-  const upcomingWebinars = Array.isArray(webinars) ? webinars.filter(w => new Date(w.date) > new Date()).slice(0, 3) : [];
+  const upcomingWebinars = Array.isArray(webinars) ? webinars.filter((w: any) => w.date && new Date(w.date) > new Date()).slice(0, 3) : [];
   const recentActivity = [
     { type: "webinar", title: "Registered for Chakra Healing Workshop", time: "2 days ago", icon: Video },
     { type: "form", title: "Completed Personal Consultation Form", time: "5 days ago", icon: BookOpen },
@@ -283,9 +281,9 @@ export default function Home() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                {forms.length > 0 ? (
+                {Array.isArray(forms) && forms.length > 0 ? (
                   <div className="space-y-3">
-                    {forms.slice(0, 3).map((form) => (
+                    {(forms as any[]).slice(0, 3).map((form: any) => (
                       <div key={form.id} className="p-3 border rounded-lg hover:bg-muted/50 transition-colors" data-testid={`home-form-${form.id}`}>
                         <h4 className="font-medium text-sm">{form.title}</h4>
                         <p className="text-xs text-muted-foreground mb-2">{form.description}</p>
