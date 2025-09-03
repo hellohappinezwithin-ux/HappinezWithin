@@ -14,6 +14,9 @@ import Certificates from "@/pages/Certificates";
 import Contact from "@/pages/Contact";
 import PersonalConsultancy from "@/pages/PersonalConsultancy";
 import WebinarRegistration from "@/pages/WebinarRegistration";
+import UnifiedRegistration from "@/pages/UnifiedRegistration";
+import PaymentPage from "@/pages/PaymentPage";
+import RegistrationSuccess from "@/pages/RegistrationSuccess";
 import UserDashboard from "@/pages/UserDashboard";
 import AdminDashboard from "@/pages/AdminDashboard";
 import FormBuilder from "@/pages/FormBuilder";
@@ -47,6 +50,9 @@ function Router() {
               <Route path="/contact" component={Contact} />
               <Route path="/personal-consultancy" component={PersonalConsultancy} />
               <Route path="/webinar-registration" component={WebinarRegistration} />
+              <Route path="/register" component={UnifiedRegistration} />
+              <Route path="/payment" component={PaymentPage} />
+              <Route path="/registration-success" component={RegistrationSuccess} />
             </>
           ) : (
             <>
@@ -58,6 +64,9 @@ function Router() {
               <Route path="/contact" component={Contact} />
               <Route path="/personal-consultancy" component={PersonalConsultancy} />
               <Route path="/webinar-registration" component={WebinarRegistration} />
+              <Route path="/register" component={UnifiedRegistration} />
+              <Route path="/payment" component={PaymentPage} />
+              <Route path="/registration-success" component={RegistrationSuccess} />
               <Route path="/dashboard" component={UserDashboard} />
               {user?.isAdmin && (
                 <>

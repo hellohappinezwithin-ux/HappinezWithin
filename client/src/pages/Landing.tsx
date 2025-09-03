@@ -164,7 +164,7 @@ export default function Landing() {
               {t('hero.description')}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-              <Link href="/personal-consultancy">
+              <Link href="/register">
                 <Button size="lg" className="bg-white text-blue-600 hover:bg-blue-50 px-8 py-4 rounded-full text-lg font-semibold pulse-glow" data-testid="hero-book-consultation">
                   {t('hero.cta_primary')}
                 </Button>
@@ -388,7 +388,7 @@ export default function Landing() {
                       {event.location}
                     </div>
                   </div>
-                  <Link href="/webinar-registration">
+                  <Link href="/register">
                     <Button className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:shadow-lg" data-testid={`event-register-${event.id}`}>
                       {t('events.register')}
                     </Button>
@@ -424,7 +424,7 @@ export default function Landing() {
             {t('cta.description')}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/personal-consultancy">
+            <Link href="/register">
               <Button size="lg" className="bg-white text-blue-600 hover:bg-blue-50 px-8 py-4 rounded-full text-lg font-semibold pulse-glow" data-testid="cta-book-session">
                 {t('cta.book_session')}
               </Button>
