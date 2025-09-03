@@ -88,10 +88,15 @@ export default function Navbar() {
                 
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="sm" className="relative h-8 w-8 rounded-full" data-testid="nav-user-menu">
+                    <Button 
+                      variant="ghost" 
+                      size="sm" 
+                      className="relative h-10 w-10 rounded-full bg-white/90 backdrop-blur-sm border border-slate-200 hover:bg-white hover:shadow-sm transition-all p-0" 
+                      data-testid="nav-user-menu"
+                    >
                       <Avatar className="h-8 w-8">
                         <AvatarImage src={user?.profileImageUrl || ""} />
-                        <AvatarFallback className="bg-primary text-white">
+                        <AvatarFallback className="bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold text-sm">
                           {user?.firstName?.[0] || user?.email?.[0]?.toUpperCase() || "U"}
                         </AvatarFallback>
                       </Avatar>
