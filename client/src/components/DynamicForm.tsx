@@ -25,6 +25,10 @@ export default function DynamicForm({ form, onSubmit, isSubmitting = false }: Dy
   const createValidationSchema = () => {
     const schemaObject: Record<string, any> = {};
     
+    if (!form.fields || !Array.isArray(form.fields)) {
+      return z.object({});
+    }
+    
     (form.fields as FormField[]).forEach((field) => {
       if (field.required) {
         switch (field.type) {
@@ -260,7 +264,7 @@ export default function DynamicForm({ form, onSubmit, isSubmitting = false }: Dy
   };
 
   // Group fields by section if they have section headers
-  const groupedFields = form.fields.reduce((acc: any, field: any, index: number) => {
+  const groupedFields = !form.fields || !Array.isArray(form.fields) ? [] : (form.fields as FormField[]).reduce((acc: any, field: any, index: number) => {
     if (field.type === "header") {
       acc.push({ type: "section", title: field.label, fields: [] });
     } else {
@@ -273,7 +277,7 @@ export default function DynamicForm({ form, onSubmit, isSubmitting = false }: Dy
   }, []);
 
   if (groupedFields.length === 0) {
-    groupedFields.push({ type: "section", title: null, fields: form.fields });
+    groupedFields.push({ type: "section", title: null, fields: form.fields || [] });
   }
 
   return (
@@ -298,14 +302,14 @@ export default function DynamicForm({ form, onSubmit, isSubmitting = false }: Dy
                 </div>
               )}
               <div className="space-y-4">
-                {section.fields.map(renderField)}
+                {(section.fields || []).map(renderField)}
               </div>
             </div>
           ))}
           
           <Button 
             type="submit" 
-            className="w-full gradient-bg text-white text-lg py-6"
+            className="w-full btn-gradient text-white text-lg py-6 shadow-gradient"
             disabled={isSubmitting}
             data-testid="form-submit-button"
           >

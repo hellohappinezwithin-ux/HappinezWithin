@@ -32,7 +32,7 @@ export default function Home() {
     queryFn: () => formApi.getAll(),
   });
 
-  const upcomingWebinars = webinars.filter(w => new Date(w.date) > new Date()).slice(0, 3);
+  const upcomingWebinars = Array.isArray(webinars) ? webinars.filter(w => new Date(w.date) > new Date()).slice(0, 3) : [];
   const recentActivity = [
     { type: "webinar", title: "Registered for Chakra Healing Workshop", time: "2 days ago", icon: Video },
     { type: "form", title: "Completed Personal Consultation Form", time: "5 days ago", icon: BookOpen },
@@ -40,7 +40,7 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-muted/30 py-8">
+    <div className="min-h-screen gradient-ivory py-8">
       <div className="container mx-auto px-4">
         
         {/* Welcome Header */}
