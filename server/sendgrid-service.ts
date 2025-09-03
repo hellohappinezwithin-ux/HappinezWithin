@@ -97,78 +97,149 @@ export async function sendEmail(params: EmailParams): Promise<boolean> {
 }
 
 export function generateWebinarWelcomeEmail(fullName: string, email: string) {
-  const subject = 'Welcome to Happinez Within - Free Chakra Healing Webinar!';
+  const subject = 'Welcome to Happinez Within - Free Chakra Healing Webinar! 🧘';
   
   const html = `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-      <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; text-align: center; border-radius: 10px 10px 0 0;">
-        <h1 style="color: white; margin: 0; font-size: 28px;">Welcome to Happinez Within!</h1>
-        <p style="color: #f0f0f0; margin: 10px 0 0 0; font-size: 16px;">Your Free Chakra Healing Journey Begins</p>
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Welcome to Happinez Within</title>
+      <style>
+        @media only screen and (max-width: 600px) {
+          .container { width: 100% !important; padding: 10px !important; }
+          .header-padding { padding: 20px !important; }
+          .content-padding { padding: 20px !important; }
+          .button { padding: 10px 20px !important; font-size: 14px !important; }
+          .social-icon { width: 35px !important; height: 35px !important; margin: 0 8px !important; }
+          .footer-text { font-size: 12px !important; }
+        }
+      </style>
+    </head>
+    <body style="margin: 0; padding: 0; background-color: #f4f4f4; font-family: 'Arial', sans-serif;">
+      <div class="container" style="max-width: 600px; margin: 0 auto; padding: 20px; background-color: #ffffff; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+        
+        <!-- Header -->
+        <div class="header-padding" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; text-align: center; border-radius: 15px 15px 0 0;">
+          <h1 style="color: white; margin: 0; font-size: 28px; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">🧘 Welcome to Happinez Within!</h1>
+          <p style="color: #f0f0f0; margin: 10px 0 0 0; font-size: 16px;">Your Free Chakra Healing Journey Begins</p>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="content-padding" style="background: white; padding: 40px; border: 1px solid #e0e0e0;">
+          <h2 style="color: #333; margin-bottom: 20px; font-size: 22px;">Dear ${fullName.split(' ')[0]},</h2>
+          
+          <p style="color: #555; line-height: 1.6; margin-bottom: 20px; font-size: 16px;">
+            🙏 Thank you for registering for our <strong>Free Introductory Webinar on Chakra Healing</strong>! 
+            We're excited to have you join us on this transformative journey.
+          </p>
+          
+          <div style="background: linear-gradient(135deg, #f8f9ff 0%, #e8f4f8 100%); padding: 25px; border-radius: 12px; margin: 25px 0; border-left: 4px solid #667eea;">
+            <h3 style="color: #667eea; margin-top: 0; font-size: 18px;">✨ What to Expect:</h3>
+            <ul style="color: #555; line-height: 1.8; padding-left: 20px; margin: 15px 0;">
+              <li>🕐 50-minute comprehensive awareness session</li>
+              <li>🌈 Introduction to the 7 chakras and their healing properties</li>
+              <li>🛠️ Practical techniques you can apply immediately</li>
+              <li>💬 Live Q&A session with Tushar Mehta</li>
+              <li>🎁 Special offers on advanced healing programs</li>
+            </ul>
+          </div>
+          
+          <div style="background: linear-gradient(135deg, #fff3cd 0%, #f9f1c4 100%); border: 1px solid #ffeaa7; padding: 25px; border-radius: 12px; margin: 25px 0;">
+            <h3 style="color: #856404; margin-top: 0; font-size: 18px;">📅 Webinar Details:</h3>
+            <p style="color: #856404; margin-bottom: 10px;"><strong>📆 Date & Time:</strong> We'll send you the exact schedule 24 hours before the session</p>
+            <p style="color: #856404; margin-bottom: 10px;"><strong>💻 Platform:</strong> Zoom (link will be provided)</p>
+            <p style="color: #856404; margin-bottom: 0;"><strong>⏱️ Duration:</strong> 50 minutes + Q&A</p>
+          </div>
+          
+          <h3 style="color: #333; margin-top: 30px; font-size: 18px;">🚀 Next Steps:</h3>
+          <ol style="color: #555; line-height: 1.8; padding-left: 20px;">
+            <li>📧 Watch for our confirmation email with webinar link (sent 24 hours before)</li>
+            <li>❓ Prepare any questions you'd like to ask during the session</li>
+            <li>🏠 Find a quiet space where you can focus and participate</li>
+          </ol>
+          
+          <div style="text-align: center; margin: 35px 0;">
+            <a href="https://happinezwithin.com" class="button" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px 35px; text-decoration: none; border-radius: 30px; font-weight: bold; display: inline-block; font-size: 16px; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4); transition: all 0.3s ease;">🌐 Visit Our Website</a>
+          </div>
+        </div>
+        
+        <!-- Footer -->
+        <div style="background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%); padding: 30px; text-align: center; border-radius: 0 0 15px 15px;">
+          <!-- Social Links -->
+          <div style="margin-bottom: 20px;">
+            <a href="https://wa.me/1234567890" style="text-decoration: none;">
+              <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" class="social-icon" style="width: 40px; height: 40px; margin: 0 10px; border-radius: 50%; background: #25D366; padding: 8px;">
+            </a>
+            <a href="https://facebook.com/happinezwithin" style="text-decoration: none;">
+              <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" class="social-icon" style="width: 40px; height: 40px; margin: 0 10px; border-radius: 50%; background: #1877F2; padding: 8px;">
+            </a>
+            <a href="https://instagram.com/happinezwithin" style="text-decoration: none;">
+              <img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram" class="social-icon" style="width: 40px; height: 40px; margin: 0 10px; border-radius: 50%; background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); padding: 8px;">
+            </a>
+            <a href="https://youtube.com/happinezwithin" style="text-decoration: none;">
+              <img src="https://cdn-icons-png.flaticon.com/512/733/733646.png" alt="YouTube" class="social-icon" style="width: 40px; height: 40px; margin: 0 10px; border-radius: 50%; background: #FF0000; padding: 8px;">
+            </a>
+          </div>
+          
+          <!-- WhatsApp Button -->
+          <div style="margin: 20px 0;">
+            <a href="https://wa.me/1234567890?text=Hi! I registered for the free chakra healing webinar and have a question." style="background: #25D366; color: white; padding: 12px 25px; text-decoration: none; border-radius: 25px; font-weight: bold; display: inline-block; font-size: 14px;">
+              📱 Chat on WhatsApp
+            </a>
+          </div>
+          
+          <p class="footer-text" style="color: #bdc3c7; font-size: 14px; margin: 15px 0; line-height: 1.5;">
+            If you have any questions, feel free to reply to this email or contact us.<br>
+            We look forward to seeing you at the webinar!<br><br>
+            <strong style="color: #ecf0f1;">🙏 Warm regards,</strong><br>
+            <strong style="color: #ecf0f1;">Tushar Mehta & The Happinez Within Team</strong><br><br>
+            <small style="color: #95a5a6;">📍 Happinez Within | Holistic Healing & Life Coaching<br>
+            📧 noreply.happinezwithin@gmail.com | 🌐 happinezwithin.com</small>
+          </p>
+        </div>
+        
       </div>
-      
-      <div style="background: white; padding: 40px; border: 1px solid #e0e0e0; border-radius: 0 0 10px 10px;">
-        <h2 style="color: #333; margin-bottom: 20px;">Dear ${fullName},</h2>
-        
-        <p style="color: #555; line-height: 1.6; margin-bottom: 20px;">
-          Thank you for registering for our <strong>Free Introductory Webinar on Chakra Healing</strong>! 
-          We're excited to have you join us on this transformative journey.
-        </p>
-        
-        <div style="background: #f8f9ff; padding: 20px; border-radius: 8px; margin: 20px 0;">
-          <h3 style="color: #667eea; margin-top: 0;">What to Expect:</h3>
-          <ul style="color: #555; line-height: 1.8; padding-left: 20px;">
-            <li>50-minute comprehensive awareness session</li>
-            <li>Introduction to the 7 chakras and their healing properties</li>
-            <li>Practical techniques you can apply immediately</li>
-            <li>Live Q&A session with Tushar Mehta</li>
-            <li>Special offers on advanced healing programs</li>
-          </ul>
-        </div>
-        
-        <div style="background: #fff3cd; border: 1px solid #ffeaa7; padding: 20px; border-radius: 8px; margin: 20px 0;">
-          <h3 style="color: #856404; margin-top: 0;">📅 Webinar Details:</h3>
-          <p style="color: #856404; margin-bottom: 10px;"><strong>Date & Time:</strong> We'll send you the exact schedule 24 hours before the session</p>
-          <p style="color: #856404; margin-bottom: 10px;"><strong>Platform:</strong> Zoom (link will be provided)</p>
-          <p style="color: #856404; margin-bottom: 0;"><strong>Duration:</strong> 50 minutes + Q&A</p>
-        </div>
-        
-        <h3 style="color: #333; margin-top: 30px;">Next Steps:</h3>
-        <ol style="color: #555; line-height: 1.8; padding-left: 20px;">
-          <li>Watch for our confirmation email with webinar link (sent 24 hours before)</li>
-          <li>Prepare any questions you'd like to ask during the session</li>
-          <li>Find a quiet space where you can focus and participate</li>
-        </ol>
-        
-        <div style="text-align: center; margin: 30px 0;">
-          <a href="https://happinezwithin.com" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 12px 30px; text-decoration: none; border-radius: 25px; font-weight: bold; display: inline-block;">Visit Our Website</a>
-        </div>
-        
-        <p style="color: #777; font-size: 14px; margin-top: 30px; text-align: center; border-top: 1px solid #e0e0e0; padding-top: 20px;">
-          If you have any questions, feel free to reply to this email or contact us.<br>
-          We look forward to seeing you at the webinar!<br><br>
-          <strong>Warm regards,</strong><br>
-          <strong>Tushar Mehta & The Happinez Within Team</strong>
-        </p>
-      </div>
-    </div>
+    </body>
+    </html>
   `;
 
   const text = `
-    Dear ${fullName},
+Dear ${fullName.split(' ')[0]},
 
-    Thank you for registering for our Free Introductory Webinar on Chakra Healing!
+🙏 Thank you for registering for our Free Introductory Webinar on Chakra Healing! 
+We're excited to have you join us on this transformative journey.
 
-    What to Expect:
-    - 50-minute comprehensive awareness session
-    - Introduction to the 7 chakras and their healing properties
-    - Practical techniques you can apply immediately
-    - Live Q&A session with Tushar Mehta
-    - Special offers on advanced healing programs
+✨ What to Expect:
+• 🕐 50-minute comprehensive awareness session
+• 🌈 Introduction to the 7 chakras and their healing properties
+• 🛠️ Practical techniques you can apply immediately
+• 💬 Live Q&A session with Tushar Mehta
+• 🎁 Special offers on advanced healing programs
 
-    We'll send you the webinar link 24 hours before the session.
+📅 Webinar Details:
+• 📆 Date & Time: We'll send you the exact schedule 24 hours before the session
+• 💻 Platform: Zoom (link will be provided)
+• ⏱️ Duration: 50 minutes + Q&A
 
-    Best regards,
-    Tushar Mehta & The Happinez Within Team
+🚀 Next Steps:
+1. 📧 Watch for our confirmation email with webinar link (sent 24 hours before)
+2. ❓ Prepare any questions you'd like to ask during the session
+3. 🏠 Find a quiet space where you can focus and participate
+
+📱 Connect with us:
+WhatsApp: https://wa.me/1234567890
+Website: https://happinezwithin.com
+
+If you have any questions, feel free to reply to this email or contact us.
+We look forward to seeing you at the webinar!
+
+🙏 Warm regards,
+Tushar Mehta & The Happinez Within Team
+
+📍 Happinez Within | Holistic Healing & Life Coaching
+📧 noreply.happinezwithin@gmail.com | 🌐 happinezwithin.com
   `;
 
   return {

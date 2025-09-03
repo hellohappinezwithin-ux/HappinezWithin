@@ -91,12 +91,26 @@ export default function UnifiedRegistration() {
 
   const submitMutation = useMutation({
     mutationFn: async (data: UnifiedFormData) => {
+      // Structure the data correctly for the backend
+      const userData = {
+        fullName: data.fullName,
+        email: data.email,
+        phone: data.phone,
+        city: data.city,
+        ...(data as any) // Cast to any to access all properties
+      };
+
+      const requestData = {
+        registrationType: data.registrationType,
+        userData: userData
+      };
+
       const response = await fetch("/api/unified-registration", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify(requestData),
       });
       
       if (!response.ok) {
