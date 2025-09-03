@@ -20,15 +20,15 @@ import _61AfwCaSXfL__SY466_ from "@assets/61AfwCaSXfL._SY466_.jpg";
 
 export default function About() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 py-6">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 py-3">
       <div className="container mx-auto px-4">
         
         {/* Hero Section */}
-        <section className="text-center mb-12">
-          <h1 className="text-5xl font-bold mb-6 gradient-text" data-testid="about-hero-title">
+        <section className="text-center mb-6">
+          <h1 className="text-4xl font-bold mb-3 gradient-text" data-testid="about-hero-title">
             About Tushar Mehta
           </h1>
-          <p className="text-2xl text-muted-foreground mb-4">
+          <p className="text-xl text-muted-foreground mb-2">
             Transforming Hearts, Healing Lives
           </p>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
@@ -38,8 +38,8 @@ export default function About() {
         </section>
 
         {/* Main Content */}
-        <div className="grid lg:grid-cols-2 gap-12 items-start mb-12">
-          <div className="space-y-6">
+        <div className="grid lg:grid-cols-2 gap-6 items-start mb-6">
+          <div className="space-y-3">
             <Card className="shadow-card">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold mb-4 gradient-text">Compassionate Guide and Healer</h2>
@@ -81,7 +81,7 @@ export default function About() {
             </Card>
           </div>
           
-          <div className="space-y-6">
+          <div className="space-y-3">
             <div className="text-center">
               <img 
                 src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2001_00_13%20PM_1753947298609-CgsfP7ak.png" 
@@ -142,8 +142,8 @@ export default function About() {
         </div>
 
         {/* Our Services */}
-        <section className="mb-10">
-          <h2 className="text-3xl font-bold text-center mb-8 gradient-text">Our Services</h2>
+        <section className="mb-5">
+          <h2 className="text-2xl font-bold text-center mb-4 gradient-text">Our Services</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             <Card className="shadow-card">
               <CardContent className="p-6">
@@ -274,8 +274,8 @@ export default function About() {
         </section>
 
         {/* Books Section */}
-        <section className="mb-10">
-          <h2 className="text-3xl font-bold text-center mb-8 gradient-text">Inspirational Books</h2>
+        <section className="mb-5">
+          <h2 className="text-2xl font-bold text-center mb-4 gradient-text">Inspirational Books</h2>
           <div className="grid md:grid-cols-2 gap-8">
             <Card className="shadow-card">
               <CardContent className="p-8">
@@ -341,7 +341,7 @@ export default function About() {
         </section>
 
         {/* Professional Certifications & Global Recognition */}
-        <section className="mb-10">
+        <section className="mb-5">
           <Card className="shadow-soft bg-gradient-to-r from-primary/5 to-secondary/5">
             <CardContent className="p-8">
               <div className="text-center mb-8">
@@ -370,8 +370,8 @@ export default function About() {
         </section>
 
         {/* Moments that Mark the Beginning of a Transformational Journey */}
-        <section className="mb-10">
-          <h2 className="text-3xl font-bold text-center mb-8 gradient-text">
+        <section className="mb-5">
+          <h2 className="text-2xl font-bold text-center mb-4 gradient-text">
             Moments that Mark the Beginning of a Transformational Journey
           </h2>
           
@@ -460,8 +460,8 @@ export default function About() {
         </section>
 
         {/* Who Benefits Section */}
-        <section className="mb-10">
-          <h2 className="text-3xl font-bold text-center mb-8 gradient-text">Who Benefits from Tushar's Guidance?</h2>
+        <section className="mb-5">
+          <h2 className="text-2xl font-bold text-center mb-4 gradient-text">Who Benefits from Tushar's Guidance?</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <Card className="shadow-card text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
@@ -514,7 +514,7 @@ export default function About() {
         </section>
 
         {/* The Happinez Within Philosophy */}
-        <section className="mb-10">
+        <section className="mb-5">
           <Card className="shadow-soft bg-gradient-to-r from-primary/5 to-secondary/5">
             <CardContent className="p-8">
               <div className="text-center mb-8">
