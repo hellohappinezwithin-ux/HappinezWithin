@@ -116,12 +116,12 @@ export default function AdminDashboard() {
   }
 
   const stats = {
-    totalForms: forms.length,
-    totalResponses: formResponses.length,
-    totalWebinars: webinars.length,
-    totalRegistrations: webinarRegistrations.length,
-    totalContacts: contacts.length,
-    unreadContacts: contacts.filter(c => !c.responded).length
+    totalForms: Array.isArray(forms) ? forms.length : 0,
+    totalResponses: Array.isArray(formResponses) ? formResponses.length : 0,
+    totalWebinars: Array.isArray(webinars) ? webinars.length : 0,
+    totalRegistrations: Array.isArray(webinarRegistrations) ? webinarRegistrations.length : 0,
+    totalContacts: Array.isArray(contacts) ? contacts.length : 0,
+    unreadContacts: Array.isArray(contacts) ? contacts.filter((c: any) => !c.responded).length : 0
   };
 
   return (
@@ -235,7 +235,7 @@ export default function AdminDashboard() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
-                    {formResponses.slice(0, 5).map((response, index) => (
+                    {Array.isArray(formResponses) && formResponses.slice(0, 5).map((response: any, index: number) => (
                       <div key={response.id} className="flex items-center gap-3 p-2 hover:bg-muted/50 rounded" data-testid={`admin-recent-activity-${index}`}>
                         <div className="w-2 h-2 bg-primary rounded-full"></div>
                         <div className="flex-1">
@@ -259,15 +259,15 @@ export default function AdminDashboard() {
               <CardContent>
                 <div className="grid md:grid-cols-3 gap-6">
                   <div className="text-center">
-                    <div className="text-3xl font-bold text-primary mb-2">{formResponses.length}</div>
+                    <div className="text-3xl font-bold text-primary mb-2">{Array.isArray(formResponses) ? formResponses.length : 0}</div>
                     <div className="text-sm text-muted-foreground">Total Form Submissions</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-3xl font-bold text-secondary mb-2">{webinarRegistrations.length}</div>
+                    <div className="text-3xl font-bold text-secondary mb-2">{Array.isArray(webinarRegistrations) ? webinarRegistrations.length : 0}</div>
                     <div className="text-sm text-muted-foreground">Webinar Registrations</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-3xl font-bold text-accent mb-2">{contacts.length}</div>
+                    <div className="text-3xl font-bold text-accent mb-2">{Array.isArray(contacts) ? contacts.length : 0}</div>
                     <div className="text-sm text-muted-foreground">Contact Inquiries</div>
                   </div>
                 </div>
@@ -294,8 +294,8 @@ export default function AdminDashboard() {
                     <div className="text-center py-8">
                       <div className="loading-skeleton w-16 h-16 rounded-full mx-auto"></div>
                     </div>
-                  ) : forms.length > 0 ? (
-                    forms.map((form) => (
+                  ) : Array.isArray(forms) && forms.length > 0 ? (
+                    forms.map((form: any) => (
                       <div key={form.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-muted/50" data-testid={`admin-form-${form.id}`}>
                         <div>
                           <h3 className="font-semibold">{form.title}</h3>
