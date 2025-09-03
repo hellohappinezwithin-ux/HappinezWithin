@@ -18,6 +18,8 @@ import {
   type ContactSubmission,
   type InsertContactSubmission,
 } from "@shared/schema";
+import { db } from "./db";
+import { eq, desc } from "drizzle-orm";
 
 // Interface for storage operations
 export interface IStorage {
@@ -570,4 +572,152 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+class DatabaseStorage implements IStorage {
+  // User operations (mandatory for Replit Auth)
+  async getUser(id: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user;
+  }
+
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(userData)
+      .onConflictDoUpdate({
+        target: users.id,
+        set: {
+          ...userData,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return user;
+  }
+
+  // Form operations
+  async createForm(formData: InsertForm): Promise<Form> {
+    const [form] = await db.insert(forms).values(formData).returning();
+    return form;
+  }
+
+  async getForm(id: string): Promise<Form | undefined> {
+    const [form] = await db.select().from(forms).where(eq(forms.id, id));
+    return form;
+  }
+
+  async getFormByType(type: string): Promise<Form | undefined> {
+    const [form] = await db.select().from(forms).where(eq(forms.type, type));
+    return form;
+  }
+
+  async getAllForms(): Promise<Form[]> {
+    return await db.select().from(forms).orderBy(desc(forms.createdAt));
+  }
+
+  async updateForm(id: string, updates: Partial<InsertForm>): Promise<Form> {
+    const [form] = await db
+      .update(forms)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(forms.id, id))
+      .returning();
+    return form;
+  }
+
+  async deleteForm(id: string): Promise<void> {
+    await db.delete(forms).where(eq(forms.id, id));
+  }
+
+  // Form response operations
+  async submitFormResponse(responseData: InsertFormResponse): Promise<FormResponse> {
+    const [response] = await db.insert(formResponses).values(responseData).returning();
+    return response;
+  }
+
+  async getFormResponses(formId: string): Promise<FormResponse[]> {
+    return await db
+      .select()
+      .from(formResponses)
+      .where(eq(formResponses.formId, formId))
+      .orderBy(desc(formResponses.submittedAt));
+  }
+
+  async getAllFormResponses(): Promise<FormResponse[]> {
+    return await db.select().from(formResponses).orderBy(desc(formResponses.submittedAt));
+  }
+
+  // Webinar operations
+  async createWebinar(webinarData: InsertWebinar): Promise<Webinar> {
+    const [webinar] = await db.insert(webinars).values(webinarData).returning();
+    return webinar;
+  }
+
+  async getWebinar(id: string): Promise<Webinar | undefined> {
+    const [webinar] = await db.select().from(webinars).where(eq(webinars.id, id));
+    return webinar;
+  }
+
+  async getAllWebinars(): Promise<Webinar[]> {
+    return await db.select().from(webinars).orderBy(desc(webinars.date));
+  }
+
+  async updateWebinar(id: string, updates: Partial<InsertWebinar>): Promise<Webinar> {
+    const [webinar] = await db
+      .update(webinars)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(webinars.id, id))
+      .returning();
+    return webinar;
+  }
+
+  async deleteWebinar(id: string): Promise<void> {
+    await db.delete(webinars).where(eq(webinars.id, id));
+  }
+
+  // Webinar registration operations
+  async registerForWebinar(registrationData: InsertWebinarRegistration): Promise<WebinarRegistration> {
+    const [registration] = await db.insert(webinarRegistrations).values(registrationData).returning();
+    return registration;
+  }
+
+  async getWebinarRegistrations(webinarId: string): Promise<WebinarRegistration[]> {
+    return await db
+      .select()
+      .from(webinarRegistrations)
+      .where(eq(webinarRegistrations.webinarId, webinarId))
+      .orderBy(desc(webinarRegistrations.registeredAt));
+  }
+
+  async getAllWebinarRegistrations(): Promise<WebinarRegistration[]> {
+    return await db.select().from(webinarRegistrations).orderBy(desc(webinarRegistrations.registeredAt));
+  }
+
+  async updateRegistration(id: string, updates: Partial<InsertWebinarRegistration>): Promise<WebinarRegistration> {
+    const [registration] = await db
+      .update(webinarRegistrations)
+      .set(updates)
+      .where(eq(webinarRegistrations.id, id))
+      .returning();
+    return registration;
+  }
+
+  // Contact operations
+  async submitContact(contactData: InsertContactSubmission): Promise<ContactSubmission> {
+    const [contact] = await db.insert(contactSubmissions).values(contactData).returning();
+    return contact;
+  }
+
+  async getAllContactSubmissions(): Promise<ContactSubmission[]> {
+    return await db.select().from(contactSubmissions).orderBy(desc(contactSubmissions.submittedAt));
+  }
+
+  async markContactResponded(id: string): Promise<ContactSubmission> {
+    const [contact] = await db
+      .update(contactSubmissions)
+      .set({ responded: true })
+      .where(eq(contactSubmissions.id, id))
+      .returning();
+    return contact;
+  }
+}
+
+export const storage = new DatabaseStorage();
