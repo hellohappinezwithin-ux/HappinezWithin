@@ -468,48 +468,6 @@ export default function Contact() {
           </div>
         </section>
 
-        {/* Final CTA Section */}
-        <section className="text-center py-20">
-          <div className="glass-card rounded-3xl p-16 bg-gradient-to-r from-rose-500 via-pink-500 to-orange-500 text-white max-w-5xl mx-auto shadow-2xl">
-            <Sparkles className="h-20 w-20 mx-auto mb-8" />
-            <h2 className="text-5xl font-bold mb-6">Your Transformation Awaits</h2>
-            <p className="text-2xl mb-12 opacity-95 leading-relaxed max-w-3xl mx-auto">
-              While based in India, we serve clients worldwide through online sessions. 
-              Our virtual consultations bring the same depth and care as in-person meetings.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-6 justify-center">
-              <a href="https://wa.me/14705018240">
-                <Button className="bg-white text-slate-800 hover:bg-gray-100 px-10 py-4 text-xl font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300">
-                  <MessageSquare className="h-6 w-6 mr-2" />
-                  Start Your Journey
-                </Button>
-              </a>
-              
-              <a href="tel:+14705018240">
-                <Button variant="outline" className="border-3 border-white bg-transparent text-white hover:bg-white hover:text-slate-800 px-10 py-4 text-xl font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300">
-                  <Phone className="h-6 w-6 mr-2" />
-                  Call Now
-                </Button>
-              </a>
-            </div>
-
-            <div className="mt-12 flex flex-wrap justify-center items-center gap-8 text-white/90">
-              <div className="flex items-center gap-2">
-                <Star className="h-5 w-5 fill-current" />
-                <span>15+ Years Experience</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Users className="h-5 w-5" />
-                <span>10,000+ Transformations</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Globe className="h-5 w-5" />
-                <span>Global Community</span>
-              </div>
-            </div>
-          </div>
-        </section>
       </div>
     </div>
   );
