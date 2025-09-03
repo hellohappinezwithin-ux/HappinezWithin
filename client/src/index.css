@@ -10,7 +10,7 @@
   --foreground: hsl(222, 25%, 27%);
   --card: hsl(0, 0%, 100%);
   --card-foreground: hsl(222, 25%, 27%);
-  --primary: hsl(262, 80%, 60%);
+  --primary: hsl(var(--ruby-pink));
   --primary-foreground: hsl(0, 0%, 100%);
   --secondary: hsl(280, 65%, 55%);
   --secondary-foreground: hsl(0, 0%, 100%);
@@ -26,14 +26,21 @@
   --font-serif: 'Raleway', 'Noto Sans Devanagari', 'Noto Sans Gujarati', serif;
   --font-mono: 'Montserrat', 'Noto Sans Devanagari', 'Noto Sans Gujarati', system-ui, sans-serif;
   
-  /* Happinez Within Brand Colors - Pink to Purple Theme */
-  --gradient-logo: linear-gradient(90deg, #ec4899 0%, #d946ef 16%, #c026d3 32%, #a855f7 48%, #9333ea 64%, #7c3aed 80%, #5b21b6 100%);
-  --gradient-cta: linear-gradient(135deg, #ec4899 0%, #9333ea 100%);
-  --gradient-cta-orange: hsl(var(--primary));
-  --gradient-bg: hsl(var(--primary));
-  --gradient-hero: linear-gradient(135deg, #fef7ff 0%, #fce7f3 30%, #f3e8ff 60%, #e9d5ff 100%);
-  --gradient-card: linear-gradient(135deg, #ffffff 0%, #fffbf0 100%);
-  --gradient-purple: hsl(var(--primary));
+  /* Modern Trendy Colors - Ruby Pink, Burgundy Red, Dark Orange Theme */
+  --ruby-pink: 340 82% 52%;
+  --burgundy-red: 345 87% 43%;
+  --dark-orange: 25 95% 53%;
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-shadow: rgba(0, 0, 0, 0.1);
+  
+  --gradient-logo: linear-gradient(90deg, hsl(var(--ruby-pink)) 0%, hsl(var(--burgundy-red)) 50%, hsl(var(--dark-orange)) 100%);
+  --gradient-cta: linear-gradient(135deg, hsl(var(--ruby-pink)) 0%, hsl(var(--burgundy-red)) 100%);
+  --gradient-cta-orange: linear-gradient(135deg, hsl(var(--dark-orange)) 0%, hsl(var(--ruby-pink)) 100%);
+  --gradient-bg: linear-gradient(135deg, hsl(var(--ruby-pink) / 0.9) 0%, hsl(var(--burgundy-red) / 0.9) 100%);
+  --gradient-hero: linear-gradient(135deg, hsl(var(--ruby-pink) / 0.05) 0%, hsl(var(--burgundy-red) / 0.1) 30%, hsl(var(--dark-orange) / 0.05) 100%);
+  --gradient-card: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  --gradient-purple: linear-gradient(135deg, hsl(var(--burgundy-red)) 0%, hsl(var(--ruby-pink)) 100%);
   --color-footer-dark: hsl(222, 25%, 12%);
 }
 
@@ -42,7 +49,7 @@
   --foreground: hsl(0, 0%, 95%);
   --card: hsl(220, 9%, 12%);
   --card-foreground: hsl(0, 0%, 95%);
-  --primary: hsl(262, 80%, 60%);
+  --primary: hsl(var(--ruby-pink));
   --primary-foreground: hsl(0, 0%, 100%);
   --secondary: hsl(26, 95%, 62%);
   --secondary-foreground: hsl(0, 0%, 100%);
@@ -158,17 +165,17 @@ body {
 }
 
 .glass-card {
-  background: rgba(255, 248, 225, 0.15);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 193, 7, 0.15);
-  box-shadow: 0 4px 24px rgba(255, 107, 53, 0.1);
-  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .glass-card:hover {
-  background: rgba(255, 248, 225, 0.25);
-  transform: translateY(-4px);
-  box-shadow: 0 8px 40px rgba(236, 72, 153, 0.2);
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-8px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
 }
 
 .glass-nav {
@@ -208,17 +215,17 @@ body {
 }
 
 .glass-button {
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.9) 0%, rgba(124, 58, 237, 0.9) 100%);
+  background: var(--gradient-cta);
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   color: white;
   transition: all 0.3s ease;
 }
 
 .glass-button:hover {
-  background: linear-gradient(135deg, rgba(99, 102, 241, 1) 0%, rgba(124, 58, 237, 1) 100%);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(99, 102, 241, 0.3);
+  background: var(--gradient-cta-orange);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
 }
 
 .modern-gradient {
@@ -594,20 +601,23 @@ body {
   animation: float 9s ease-in-out infinite;
 }
 
-/* Gradient buttons matching reference site */
+/* Modern Glass Buttons */
 .gradient-bg {
-  background: hsl(var(--primary));
+  background: var(--gradient-cta);
   color: white;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
 }
 
 .gradient-bg:hover {
-  background: hsl(var(--primary) / 0.9);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 25px -5px hsl(var(--primary) / 0.4);
+  background: var(--gradient-cta-orange);
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
 }
 
 .btn-cta-orange {

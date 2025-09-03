@@ -45,7 +45,7 @@ export default function Navbar() {
             <img 
               src={logoUrl} 
               alt="Happinez Within Logo" 
-              className="h-10 w-auto floating"
+              className="h-10 w-auto"
             />
           </Link>
           

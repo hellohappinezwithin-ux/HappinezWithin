@@ -5,66 +5,66 @@ import logoUrl from '../assets/logo.png';
 
 export default function Footer() {
   return (
-    <footer className="glass-footer py-16">
-      <div className="max-w-7xl mx-auto px-8 lg:px-12">
-        <div className="grid md:grid-cols-4 gap-12">
+    <footer className="glass-footer py-20">
+      <div className="max-w-7xl mx-auto px-10 lg:px-16">
+        <div className="grid md:grid-cols-4 gap-16">
           <div className="md:col-span-2">
             <div className="flex items-center space-x-3 mb-6">
               <img 
                 src={logoUrl} 
                 alt="Happinez Within Logo" 
-                className="h-12 w-auto floating"
+                className="h-12 w-auto"
               />
             </div>
             <p className="text-body text-slate-300 mb-8 max-w-md leading-relaxed">
               Transform your life with personalized coaching, healing sessions, and spiritual guidance. 
               Discover inner peace, strengthen relationships, and unlock your true potential.
             </p>
-            <div className="flex gap-4">
+            <div className="flex gap-6">
               <a 
-                href="https://www.instagram.com/happinezwithin" 
+                href="https://instagram.com/tusharmehta.official" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 text-white hover:shadow-lg transition-all duration-300"
+                className="glass-button flex items-center justify-center w-14 h-14 rounded-full hover:scale-110 transition-all duration-300"
                 data-testid="footer-instagram"
               >
-                <FaInstagram className="h-5 w-5" />
+                <FaInstagram className="h-6 w-6" />
               </a>
               <a 
-                href="https://www.facebook.com/happinezwithin" 
+                href="https://facebook.com/tusharmehta.official" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="flex items-center justify-center w-12 h-12 rounded-full bg-blue-600 text-white hover:shadow-lg transition-all duration-300"
+                className="glass-button flex items-center justify-center w-14 h-14 rounded-full hover:scale-110 transition-all duration-300"
                 data-testid="footer-facebook"
               >
-                <FaFacebook className="h-5 w-5" />
+                <FaFacebook className="h-6 w-6" />
               </a>
               <a 
-                href="https://www.youtube.com/@happinezwithin" 
+                href="https://youtube.com/@tusharmehta.official" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="flex items-center justify-center w-12 h-12 rounded-full bg-red-600 text-white hover:shadow-lg transition-all duration-300"
+                className="glass-button flex items-center justify-center w-14 h-14 rounded-full hover:scale-110 transition-all duration-300"
                 data-testid="footer-youtube"
               >
-                <FaYoutube className="h-5 w-5" />
+                <FaYoutube className="h-6 w-6" />
               </a>
               <a 
-                href="https://www.linkedin.com/company/happinezwithin" 
+                href="https://linkedin.com/in/tusharmehta-official" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="flex items-center justify-center w-12 h-12 rounded-full bg-blue-700 text-white hover:shadow-lg transition-all duration-300"
+                className="glass-button flex items-center justify-center w-14 h-14 rounded-full hover:scale-110 transition-all duration-300"
                 data-testid="footer-linkedin"
               >
-                <FaLinkedin className="h-5 w-5" />
+                <FaLinkedin className="h-6 w-6" />
               </a>
               <a 
-                href="https://linktr.ee/happinezwithin" 
+                href="https://linktr.ee/tusharmehta.official" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="flex items-center justify-center w-12 h-12 rounded-full bg-green-600 text-white hover:shadow-lg transition-all duration-300"
+                className="glass-button flex items-center justify-center w-14 h-14 rounded-full hover:scale-110 transition-all duration-300"
                 data-testid="footer-linktree"
               >
-                <SiLinktree className="h-5 w-5" />
+                <SiLinktree className="h-6 w-6" />
               </a>
             </div>
           </div>

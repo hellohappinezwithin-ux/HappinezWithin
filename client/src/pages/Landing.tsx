@@ -145,8 +145,8 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
-      {/* Glassmorphism Hero Section */}
-      <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden py-8">
+      {/* Enhanced Glassmorphism Hero Section */}
+      <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden py-16">
         <div className="relative z-10 max-w-7xl mx-auto px-4 lg:px-6">
           <div className="grid lg:grid-cols-12 gap-8 items-center">
             {/* Left Content */}
@@ -200,8 +200,8 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Glassmorphism Services Section */}
-      <section className="py-6">
+      {/* Enhanced Glassmorphism Services Section */}
+      <section className="py-16 px-8 lg:px-12">
         <div className="max-w-7xl mx-auto px-4 lg:px-6">
           <div className="glass-card rounded-3xl p-6 mb-8">
             <div className="text-center">

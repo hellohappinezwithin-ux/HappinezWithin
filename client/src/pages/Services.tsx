@@ -47,7 +47,7 @@ export default function Services() {
   };
 
   // Transform backend data to match frontend format
-  const services = servicesData.map((service: any) => ({
+  const services = servicesData.map((service: any, index: number) => ({
     ...service,
     icon: iconMap[service.iconName] || CheckCircle, // Fallback to CheckCircle if icon not found
     features: Array.isArray(service.features) ? service.features : []
@@ -121,7 +121,7 @@ export default function Services() {
               </div>
             ) : (
               <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
-                {services.map((service, index) => (
+                {services.map((service: any, index: number) => (
                 <Card 
                   key={index} 
                   className="glass-card hover:scale-[1.02] transition-all duration-500 border-white/20 backdrop-blur-xl group"
@@ -146,7 +146,7 @@ export default function Services() {
                     <div className="mb-6">
                       <h4 className="font-semibold mb-4 text-slate-700 dark:text-slate-300">What's Included:</h4>
                       <ul className="space-y-3">
-                        {service.features.slice(0, 3).map((feature, idx) => (
+                        {service.features.slice(0, 3).map((feature: string, idx: number) => (
                           <li key={idx} className="flex items-center gap-3 text-slate-600 dark:text-slate-300">
                             <CheckCircle className="h-4 w-4 text-emerald-500 flex-shrink-0" />
                             <span className="text-sm leading-relaxed">{feature}</span>
