@@ -152,8 +152,16 @@ export default function Landing() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="gradient-bg text-white py-20 lg:py-32">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="gradient-hero text-white py-20 lg:py-32 relative overflow-hidden">
+        {/* Floating decorative elements */}
+        <div className="floating-shapes">
+          <div className="shape shape-1"></div>
+          <div className="shape shape-2"></div>
+          <div className="shape shape-3"></div>
+          <div className="shape shape-4"></div>
+          <div className="shape shape-5"></div>
+        </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="text-center lg:text-left">
               <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight" data-testid="hero-title">
@@ -171,7 +179,7 @@ export default function Landing() {
                 <Link href="/webinar-registration">
                   <Button 
                     size="lg" 
-                    className="bg-white text-primary hover:bg-gray-100 text-lg px-8 py-4"
+                    className="btn-gradient text-white text-lg px-8 py-4 shadow-gradient floating-element"
                     data-testid="hero-webinar-cta"
                   >
                     Register for Free Webinar
@@ -181,7 +189,7 @@ export default function Landing() {
                   <Button 
                     variant="outline" 
                     size="lg" 
-                    className="border-2 border-white text-white hover:bg-white hover:text-primary text-lg px-8 py-4"
+                    className="border-2 border-white text-white hover:bg-white hover:text-primary text-lg px-8 py-4 floating-element-reverse"
                     data-testid="hero-about-cta"
                   >
                     Learn About Tushar
@@ -191,12 +199,20 @@ export default function Landing() {
             </div>
             
             <div className="text-center">
-              <img 
-                src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2001_00_13%20PM_1753947298609-CgsfP7ak.png" 
-                alt="Tushar Mehta - Life Coach, Healer & Author" 
-                className="w-80 h-80 rounded-full mx-auto shadow-2xl border-4 border-white object-cover"
-                data-testid="hero-image"
-              />
+              <div className="relative floating-element">
+                <div className="gradient-border inline-block">
+                  <div className="gradient-border-content p-2">
+                    <img 
+                      src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2001_00_13%20PM_1753947298609-CgsfP7ak.png" 
+                      alt="Tushar Mehta - Life Coach, Healer & Author" 
+                      className="w-80 h-80 rounded-full shadow-gradient object-cover"
+                      data-testid="hero-image"
+                    />
+                  </div>
+                </div>
+                {/* Floating aura effect */}
+                <div className="absolute -inset-4 gradient-purple opacity-20 rounded-full blur-xl pulsing-element"></div>
+              </div>
               
               {/* Stats Section */}
               <div className="grid grid-cols-3 gap-6 mt-12 max-w-md mx-auto">
@@ -219,7 +235,7 @@ export default function Landing() {
       </section>
 
       {/* About Section Preview */}
-      <section className="py-20 bg-muted">
+      <section className="py-20 bg-muted gradient-overlay relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-6" data-testid="about-preview-title">
@@ -273,7 +289,7 @@ export default function Landing() {
               
               <div className="text-center">
                 <Link href="/about">
-                  <Button className="gradient-bg text-white" data-testid="about-preview-cta">
+                  <Button className="btn-gradient text-white shadow-gradient floating-element" data-testid="about-preview-cta">
                     Learn More About Tushar
                   </Button>
                 </Link>
@@ -297,18 +313,20 @@ export default function Landing() {
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {services.slice(0, 6).map((service, index) => (
-              <Card key={index} className="shadow-card hover:shadow-xl transition-shadow card-hover" data-testid={`service-preview-${index}`}>
+              <Card key={index} className="shadow-gradient card-hover gradient-border" data-testid={`service-preview-${index}`}>
                 <CardContent className="p-8">
-                  <div className="w-16 h-16 gradient-bg rounded-xl flex items-center justify-center mb-6">
-                    <service.icon className="h-8 w-8 text-white" />
-                  </div>
+                  <div className="gradient-border-content p-6">
+                    <div className="w-16 h-16 gradient-purple rounded-xl flex items-center justify-center mb-6 floating-element">
+                      <service.icon className="h-8 w-8 text-white" />
+                    </div>
                   <h3 className="text-xl font-bold mb-4">{service.title}</h3>
                   <p className="text-muted-foreground mb-6">{service.description}</p>
-                  <Link href="/services">
-                    <Button variant="outline" size="sm" className="text-primary">
-                      Learn More →
-                    </Button>
-                  </Link>
+                    <Link href="/services">
+                      <Button className="btn-gradient text-white shadow-gradient">
+                        Learn More →
+                      </Button>
+                    </Link>
+                  </div>
                 </CardContent>
               </Card>
             ))}
@@ -316,7 +334,7 @@ export default function Landing() {
           
           <div className="text-center mt-16">
             <Link href="/services">
-              <Button className="gradient-bg text-white" size="lg" data-testid="services-preview-cta">
+              <Button className="btn-gradient text-white shadow-gradient floating-element" size="lg" data-testid="services-preview-cta">
                 View All Services
               </Button>
             </Link>
@@ -325,7 +343,7 @@ export default function Landing() {
       </section>
 
       {/* Who Can Benefit Section */}
-      <section className="py-20 bg-muted">
+      <section className="py-20 bg-muted gradient-overlay relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-6" data-testid="benefits-title">
@@ -354,7 +372,7 @@ export default function Landing() {
             <h3 className="text-2xl font-bold mb-8">Suitable For Everyone</h3>
             <div className="flex flex-wrap justify-center gap-4">
               {["Students", "Parents", "Couples", "Professionals", "Housewives", "Elderly", "Anyone Seeking Growth"].map((group, index) => (
-                <Badge key={index} className="bg-primary text-primary-foreground px-4 py-2 text-sm font-medium" data-testid={`suitable-group-${index}`}>
+                <Badge key={index} className="gradient-purple text-white px-4 py-2 text-sm font-medium shadow-gradient floating-element" data-testid={`suitable-group-${index}`}>
                   {group}
                 </Badge>
               ))}
@@ -461,8 +479,13 @@ export default function Landing() {
       </section>
 
       {/* Webinar Registration CTA */}
-      <section className="py-20 gradient-bg text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="py-20 gradient-hero text-white relative overflow-hidden">
+        {/* Floating decorative elements */}
+        <div className="floating-shapes">
+          <div className="shape shape-2"></div>
+          <div className="shape shape-4"></div>
+        </div>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <h2 className="text-4xl md:text-5xl font-bold mb-6" data-testid="webinar-cta-title">
             Register for Free Webinar
           </h2>
@@ -507,7 +530,7 @@ export default function Landing() {
           <Link href="/webinar-registration">
             <Button 
               size="lg" 
-              className="bg-white text-primary hover:bg-gray-100 text-xl px-8 py-4 font-bold"
+              className="bg-white text-primary hover:bg-gray-100 text-xl px-8 py-4 font-bold shadow-gradient floating-element"
               data-testid="webinar-cta-button"
             >
               Register Now - It's Free!
