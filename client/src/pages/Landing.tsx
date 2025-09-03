@@ -145,46 +145,70 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="py-16 lg:py-24 relative overflow-hidden min-h-[80vh]">
-        {/* Large Visible Floating Spheres */}
-        <div className="floating absolute top-16 left-16 w-64 h-64 bg-pink-300 bg-opacity-40 rounded-full blur-3xl"></div>
-        <div className="floating-delay absolute top-32 right-20 w-80 h-80 bg-purple-300 bg-opacity-35 rounded-full blur-3xl"></div>
-        <div className="floating-slow absolute bottom-24 left-32 w-48 h-48 bg-pink-200 bg-opacity-45 rounded-full blur-2xl"></div>
-        <div className="floating absolute bottom-16 right-16 w-56 h-56 bg-purple-200 bg-opacity-40 rounded-full blur-3xl"></div>
+      {/* Modern Hero Section */}
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        {/* Modern Floating Elements */}
+        <div className="absolute inset-0">
+          <div className="floating absolute top-20 left-10 w-96 h-96 modern-gradient opacity-20 rounded-full blur-3xl"></div>
+          <div className="floating-delay absolute top-40 right-20 w-80 h-80 bg-gradient-to-br from-purple-400 to-pink-400 opacity-15 rounded-full blur-3xl"></div>
+          <div className="floating-slow absolute bottom-32 left-32 w-64 h-64 bg-gradient-to-tr from-blue-400 to-purple-400 opacity-20 rounded-full blur-3xl"></div>
+          <div className="floating absolute bottom-20 right-32 w-72 h-72 bg-gradient-to-bl from-pink-400 to-purple-500 opacity-18 rounded-full blur-3xl"></div>
+        </div>
         
-        <div className="max-w-6xl mx-auto px-12 sm:px-16 lg:px-20 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-20 items-center min-h-[60vh]">
-            {/* Left Content */}
-            <div className="lg:pr-16 space-y-8">
-              <h2 className="text-2xl text-gray-600 font-normal tracking-wide">Welcome to</h2>
-              <h1 className="text-5xl lg:text-6xl font-bold leading-tight text-gray-800 tracking-tight">
-                Happinez Within
-              </h1>
-              <p className="text-lg text-gray-600 font-medium tracking-wide">
-                Life Coach | Healer | Author | Motivational Speaker
-              </p>
-              <p className="text-base text-gray-600 leading-relaxed max-w-lg tracking-wide">
-                Transform your life with personalized coaching, healing sessions, and spiritual guidance. Discover inner peace, strengthen relationships, and unlock your true potential with Tushar Mehta.
-              </p>
+        <div className="relative z-10 max-w-7xl mx-auto px-8 lg:px-12">
+          <div className="grid lg:grid-cols-12 gap-12 items-center">
+            {/* Left Content - Modern Typography */}
+            <div className="lg:col-span-6 xl:col-span-5">
+              <div className="space-y-8">
+                <div>
+                  <h2 className="text-xl text-gray-500 font-light mb-4 tracking-[0.2em] uppercase">Welcome to</h2>
+                  <h1 className="text-6xl lg:text-7xl font-black leading-none mb-8">
+                    <span className="text-gradient-modern">Happinez</span>
+                    <br />
+                    <span className="text-gray-800">Within</span>
+                  </h1>
+                </div>
+                
+                <div className="space-y-6">
+                  <p className="text-xl text-gray-700 font-medium tracking-wide">
+                    Life Coach | Healer | Author | Motivational Speaker
+                  </p>
+                  
+                  <p className="text-lg text-gray-600 leading-relaxed max-w-xl font-light">
+                    Transform your life with personalized coaching, healing sessions, and spiritual guidance. Discover inner peace, strengthen relationships, and unlock your true potential with Tushar Mehta.
+                  </p>
+                </div>
+              </div>
             </div>
             
-            {/* Right Content - Minimal Profile Card */}
-            <div className="lg:pl-16 flex justify-center lg:justify-end">
-              <Card className="p-3 max-w-sm w-full bg-white shadow-lg hover:shadow-xl transition-shadow duration-500 rounded-2xl">
-                <CardContent className="p-0 text-center">
-                  <div className="relative mb-4">
-                    <img 
-                      src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2001_00_13%20PM_1753947298609-CgsfP7ak.png" 
-                      alt="Tushar Mehta - Life Coach and Healer" 
-                      className="w-52 h-52 mx-auto rounded-xl object-cover floating"
-                      data-testid="hero-profile-image"
-                    />
+            {/* Right Content - Modern Profile Display */}
+            <div className="lg:col-span-6 xl:col-span-7 flex justify-center lg:justify-end">
+              <div className="relative">
+                {/* Modern Frame Effect */}
+                <div className="absolute -inset-4 modern-gradient rounded-3xl opacity-20 blur-2xl"></div>
+                
+                {/* Profile Container */}
+                <div className="relative modern-card rounded-3xl p-8 max-w-sm">
+                  <div className="text-center">
+                    {/* Modern Image Display */}
+                    <div className="relative mb-6 group">
+                      <div className="absolute -inset-2 modern-gradient rounded-2xl opacity-30 group-hover:opacity-50 transition-opacity duration-500"></div>
+                      <img 
+                        src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2001_00_13%20PM_1753947298609-CgsfP7ak.png" 
+                        alt="Tushar Mehta - Life Coach and Healer" 
+                        className="relative w-56 h-56 mx-auto rounded-2xl object-cover shadow-2xl transition-transform duration-500 group-hover:scale-105"
+                        data-testid="hero-profile-image"
+                      />
+                    </div>
+                    
+                    {/* Modern Text Layout */}
+                    <div className="space-y-3">
+                      <h3 className="text-2xl font-bold text-gray-800">Tushar Mehta</h3>
+                      <p className="text-gray-600 font-medium">Life Coach • Healer • Author</p>
+                    </div>
                   </div>
-                  <h3 className="text-xl font-bold text-gray-800 mb-1">Tushar Mehta</h3>
-                  <p className="text-sm text-gray-600 font-medium">Life Coach • Healer • Author</p>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             </div>
           </div>
         </div>
