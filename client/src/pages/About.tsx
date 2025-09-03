@@ -326,25 +326,34 @@ export default function About() {
             <Card className="shadow-card">
               <CardContent className="p-8">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-20 h-28 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-lg flex items-center justify-center">
-                    <BookOpen className="h-8 w-8 text-primary" />
-                  </div>
+                  <img 
+                    src="@assets/image_1756916307231.png"
+                    alt="Somebody Understands Me - Inner Voice of Heart"
+                    className="w-20 h-28 object-cover rounded-lg shadow-md"
+                  />
                   <div>
-                    <h3 className="text-xl font-bold mb-2">કોઈ તો સમજો મને</h3>
-                    <p className="text-sm text-muted-foreground mb-2">(Koi To Samjo Mane)</p>
-                    <Badge variant="secondary">Coming Soon</Badge>
+                    <h3 className="text-xl font-bold mb-2">Somebody Understands Me</h3>
+                    <p className="text-sm text-muted-foreground mb-2">Inner Voice of Heart</p>
+                    <Badge className="bg-green-100 text-green-700">Available Now</Badge>
                   </div>
                 </div>
                 <p className="text-muted-foreground mb-4">
-                  Gujarati edition of "Somebody Understands Me"
+                  "Unveils the Power of Understanding in Relationships"
                 </p>
                 <p className="text-sm text-muted-foreground mb-6">
-                  A collection of short stories exploring human connection, empathy, and the universal longing to be truly seen. 
-                  Bringing the message of understanding and empathy to the Gujarati-speaking community.
+                  Somebody Understands Me is the result of seven years of research. A helpful guide to understand self and others with empathy. Real-life lessons on connection, empathy, and the transformative power of truly being heard and understood.
                 </p>
-                <p className="text-xs text-muted-foreground">
-                  The book reflects the same ethos he brings to his sessions: an insistence on kindness, self-verification, and conscious communication.
-                </p>
+                <div className="flex gap-3 mb-4">
+                  <a 
+                    href="https://www.amazon.com/dp/1965413935" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                  >
+                    <Button variant="outline" size="sm" className="text-xs">Buy on Amazon</Button>
+                  </a>
+                  <Button variant="outline" size="sm" className="text-xs">Buy on Flipkart</Button>
+                </div>
+                <p className="text-xs text-muted-foreground">Available in Paperback, Kindle & Digital</p>
               </CardContent>
             </Card>
           </div>
