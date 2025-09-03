@@ -319,7 +319,6 @@ export default function About() {
                 </p>
                 <div className="flex gap-3">
                   <Button variant="outline" size="sm" className="text-xs">Buy on Amazon</Button>
-                  <Button variant="outline" size="sm" className="text-xs">Buy on Flipkart</Button>
                 </div>
                 <p className="text-xs text-muted-foreground mt-2">Available in Paperback, Kindle & Digital</p>
               </CardContent>
@@ -353,7 +352,6 @@ export default function About() {
                   >
                     <Button variant="outline" size="sm" className="text-xs">Buy on Amazon</Button>
                   </a>
-                  <Button variant="outline" size="sm" className="text-xs">Buy on Flipkart</Button>
                 </div>
                 <p className="text-xs text-muted-foreground">Available in Paperback, Kindle & Digital</p>
               </CardContent>
