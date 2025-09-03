@@ -28,6 +28,8 @@ import "./i18n";
 
 function Router() {
   const { isAuthenticated, isLoading, user } = useAuthContext();
+  
+  console.log('🔄 Router render', { isAuthenticated, isLoading, user: user?.email });
 
   if (isLoading) {
     return (

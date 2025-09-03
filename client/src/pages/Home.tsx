@@ -28,6 +28,8 @@ import type { Webinar, Form } from "@shared/schema";
 
 export default function Home() {
   const { user } = useAuth();
+  
+  console.log('🏠 Home component rendered', { user });
 
   const { data: webinars = [] } = useQuery({
     queryKey: ["/api/webinars"],
