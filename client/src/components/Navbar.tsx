@@ -156,16 +156,16 @@ export default function Navbar() {
                 <span className="sr-only">Open menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-              <div className="flex flex-col space-y-3 mt-6">
+            <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-white border-l border-slate-200">
+              <div className="flex flex-col space-y-3 mt-6 bg-white">
                 {navigation.map((item) => (
                   <Link
                     key={item.name}
                     href={item.href}
-                    className={`block px-3 py-2 rounded-md text-base font-medium transition-colors ${
+                    className={`block px-4 py-3 rounded-lg text-base font-medium transition-all ${
                       isActive(item.href)
-                        ? "text-primary bg-primary/10"
-                        : "text-foreground hover:text-primary hover:bg-muted"
+                        ? "text-rose-600 bg-rose-50 border-l-4 border-rose-500"
+                        : "text-slate-700 hover:text-rose-600 hover:bg-slate-50"
                     }`}
                     onClick={() => setIsOpen(false)}
                     data-testid={`nav-mobile-${item.name.toLowerCase()}`}
@@ -175,19 +175,19 @@ export default function Navbar() {
                 ))}
                 
                 {isAuthenticated ? (
-                  <div className="pt-4 border-t border-border">
-                    <div className="flex items-center gap-3 px-3 py-2">
+                  <div className="pt-4 border-t border-slate-200 bg-slate-50 rounded-lg p-3 mt-4">
+                    <div className="flex items-center gap-3 px-3 py-3 bg-white rounded-lg border border-slate-100">
                       <Avatar className="h-8 w-8">
                         <AvatarImage src={user?.profileImageUrl || ""} />
-                        <AvatarFallback className="bg-primary text-white">
+                        <AvatarFallback className="bg-rose-500 text-white">
                           {user?.firstName?.[0] || user?.email?.[0]?.toUpperCase() || "U"}
                         </AvatarFallback>
                       </Avatar>
                       <div className="flex flex-col">
                         {user?.firstName && (
-                          <p className="font-medium text-sm">{user.firstName} {user.lastName}</p>
+                          <p className="font-medium text-sm text-slate-800">{user.firstName} {user.lastName}</p>
                         )}
-                        <p className="text-xs text-muted-foreground truncate">
+                        <p className="text-xs text-slate-500 truncate">
                           {user?.email}
                         </p>
                       </div>
@@ -195,7 +195,7 @@ export default function Navbar() {
                     
                     <Link
                       href="/dashboard"
-                      className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:text-primary hover:bg-muted"
+                      className="block px-4 py-3 mt-2 rounded-lg text-base font-medium text-slate-700 hover:text-rose-600 hover:bg-white transition-all"
                       onClick={() => setIsOpen(false)}
                       data-testid="nav-mobile-dashboard"
                     >
@@ -205,7 +205,7 @@ export default function Navbar() {
                     {user?.isAdmin && (
                       <Link
                         href="/admin"
-                        className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:text-primary hover:bg-muted"
+                        className="block px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-rose-600 hover:bg-white transition-all"
                         onClick={() => setIsOpen(false)}
                         data-testid="nav-mobile-admin"
                       >
@@ -215,26 +215,26 @@ export default function Navbar() {
                     
                     <a
                       href="/api/logout"
-                      className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:text-primary hover:bg-muted"
+                      className="block px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-red-600 hover:bg-red-50 transition-all"
                       data-testid="nav-mobile-logout"
                     >
                       Log out
                     </a>
                   </div>
                 ) : (
-                  <div className="pt-4 border-t border-border">
-                    <div className="space-y-2">
+                  <div className="pt-4 border-t border-slate-200 bg-slate-50 rounded-lg p-4 mt-4">
+                    <div className="space-y-3">
                       <Button 
                         asChild 
-                        className="w-full bg-primary text-white hover:bg-primary/90"
+                        className="w-full bg-gradient-to-r from-rose-500 to-pink-500 text-white hover:from-rose-600 hover:to-pink-600 rounded-lg py-3 text-base font-medium shadow-sm"
                         data-testid="nav-mobile-register-webinar"
                       >
                         <a href="/api/login">Register for Webinar</a>
                       </Button>
                       <Button 
                         asChild 
-                        variant="ghost"
-                        className="w-full"
+                        variant="outline"
+                        className="w-full bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-rose-600 rounded-lg py-3 text-base font-medium"
                         data-testid="nav-mobile-login"
                       >
                         <a href="/api/login" className="flex items-center justify-center gap-2">
