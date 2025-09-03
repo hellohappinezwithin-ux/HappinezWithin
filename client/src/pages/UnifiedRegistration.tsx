@@ -15,7 +15,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, Calendar, Clock, MapPin, User, Mail, Phone, Globe } from "lucide-react";
+import { ArrowLeft, ArrowRight, Calendar, Clock, MapPin, User, Mail, Phone, Globe } from "lucide-react";
 
 // Form validation schema
 const baseSchema = z.object({
@@ -124,193 +124,282 @@ export default function UnifiedRegistration() {
   }, [watchedType]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 py-12">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 py-6 md:py-12 relative overflow-hidden">
+      {/* Background decorative elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute -top-10 -right-10 w-40 h-40 bg-blue-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse"></div>
+        <div className="absolute -bottom-8 -left-4 w-40 h-40 bg-purple-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse delay-1000"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-60 h-60 bg-pink-200 rounded-full mix-blend-multiply filter blur-xl opacity-50 animate-pulse delay-2000"></div>
+      </div>
+
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-8 md:mb-12 relative">
           <Button 
             variant="ghost" 
             onClick={() => setLocation('/')}
-            className="absolute top-8 left-8"
+            className="absolute -top-4 left-0 md:top-0 md:left-0 hover:bg-white/20 backdrop-blur-sm"
             data-testid="back-button"
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Home
+            <span className="hidden sm:inline">Back to Home</span>
+            <span className="sm:hidden">Back</span>
           </Button>
           
-          <h1 className="text-4xl font-bold text-foreground mb-4">
-            Registration Form
-          </h1>
-          <p className="text-xl text-muted-foreground">
-            Complete your registration to begin your transformation journey
-          </p>
+          <div className="space-y-4">
+            <h1 className="text-3xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+              Registration Form
+            </h1>
+            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              Complete your registration to begin your transformation journey with personalized healing and guidance
+            </p>
+          </div>
         </div>
 
-        <Card className="shadow-lg">
-          <CardHeader>
-            <CardTitle className="text-2xl text-center">Personal Information</CardTitle>
+        <Card className="shadow-2xl border-0 bg-white/95 backdrop-blur-sm overflow-hidden">
+          <CardHeader className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-8">
+            <CardTitle className="text-2xl md:text-3xl text-center font-light tracking-wide">
+              Personal Information & Service Selection
+            </CardTitle>
+            <p className="text-center text-blue-100 mt-2 text-sm md:text-base">
+              Please fill in your details below
+            </p>
           </CardHeader>
           
-          <CardContent>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+          <CardContent className="p-6 md:p-8 lg:p-10">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-10">
               
               {/* Section A: Common Header (Always Shown) */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <Label htmlFor="fullName" className="flex items-center">
-                    <User className="h-4 w-4 mr-2" />
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl md:text-2xl font-semibold text-gray-800 mb-2">
+                    Tell us about yourself
+                  </h3>
+                  <p className="text-gray-600 text-sm md:text-base">
+                    Your personal details help us provide the best service for you
+                  </p>
+                </div>
+                
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
+                <div className="space-y-3">
+                  <Label htmlFor="fullName" className="flex items-center text-sm font-medium text-gray-700">
+                    <User className="h-4 w-4 mr-2 text-blue-600" />
                     Full Name *
                   </Label>
                   <Input
                     id="fullName"
                     {...form.register("fullName")}
+                    className="h-12 text-base border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                    placeholder="Enter your full name"
                     data-testid="input-full-name"
                   />
                   {form.formState.errors.fullName && (
-                    <p className="text-red-500 text-sm mt-1">{form.formState.errors.fullName.message}</p>
+                    <p className="text-red-500 text-sm flex items-center">
+                      <span className="mr-1">⚠️</span>
+                      {form.formState.errors.fullName.message}
+                    </p>
                   )}
                 </div>
 
-                <div>
-                  <Label htmlFor="dateOfBirth" className="flex items-center">
-                    <Calendar className="h-4 w-4 mr-2" />
+                <div className="space-y-3">
+                  <Label htmlFor="dateOfBirth" className="flex items-center text-sm font-medium text-gray-700">
+                    <Calendar className="h-4 w-4 mr-2 text-blue-600" />
                     Date of Birth *
                   </Label>
                   <Input
                     id="dateOfBirth"
                     type="date"
                     {...form.register("dateOfBirth")}
+                    className="h-12 text-base border-gray-300 focus:border-blue-500 focus:ring-blue-500"
                     data-testid="input-date-of-birth"
                   />
                 </div>
 
-                <div>
-                  <Label htmlFor="timeOfBirth" className="flex items-center">
-                    <Clock className="h-4 w-4 mr-2" />
+                <div className="space-y-3">
+                  <Label htmlFor="timeOfBirth" className="flex items-center text-sm font-medium text-gray-700">
+                    <Clock className="h-4 w-4 mr-2 text-blue-600" />
                     Time of Birth (Optional)
                   </Label>
                   <Input
                     id="timeOfBirth"
                     type="time"
                     {...form.register("timeOfBirth")}
+                    className="h-12 text-base border-gray-300 focus:border-blue-500 focus:ring-blue-500"
                     data-testid="input-time-of-birth"
                   />
                 </div>
 
-                <div>
-                  <Label htmlFor="placeOfBirth" className="flex items-center">
-                    <MapPin className="h-4 w-4 mr-2" />
+                <div className="space-y-3">
+                  <Label htmlFor="placeOfBirth" className="flex items-center text-sm font-medium text-gray-700">
+                    <MapPin className="h-4 w-4 mr-2 text-blue-600" />
                     Place of Birth *
                   </Label>
                   <Input
                     id="placeOfBirth"
                     {...form.register("placeOfBirth")}
+                    className="h-12 text-base border-gray-300 focus:border-blue-500 focus:ring-blue-500"
                     placeholder="City, State, Country"
                     data-testid="input-place-of-birth"
                   />
                 </div>
 
-                <div>
-                  <Label>Gender *</Label>
+                <div className="space-y-3 lg:col-span-2">
+                  <Label className="text-sm font-medium text-gray-700">Gender *</Label>
                   <RadioGroup
                     value={form.watch("gender")}
                     onValueChange={(value) => form.setValue("gender", value as any)}
-                    className="flex flex-row space-x-4 mt-2"
+                    className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-6"
                   >
                     <div className="flex items-center space-x-2">
-                      <RadioGroupItem value="male" id="male" />
-                      <Label htmlFor="male">Male</Label>
+                      <RadioGroupItem value="male" id="male" className="text-blue-600" />
+                      <Label htmlFor="male" className="cursor-pointer">Male</Label>
                     </div>
                     <div className="flex items-center space-x-2">
-                      <RadioGroupItem value="female" id="female" />
-                      <Label htmlFor="female">Female</Label>
+                      <RadioGroupItem value="female" id="female" className="text-blue-600" />
+                      <Label htmlFor="female" className="cursor-pointer">Female</Label>
                     </div>
                     <div className="flex items-center space-x-2">
-                      <RadioGroupItem value="prefer-not-to-say" id="prefer-not-to-say" />
-                      <Label htmlFor="prefer-not-to-say">Prefer not to say</Label>
+                      <RadioGroupItem value="prefer-not-to-say" id="prefer-not-to-say" className="text-blue-600" />
+                      <Label htmlFor="prefer-not-to-say" className="cursor-pointer">Prefer not to say</Label>
                     </div>
                   </RadioGroup>
                 </div>
 
-                <div>
-                  <Label htmlFor="email" className="flex items-center">
-                    <Mail className="h-4 w-4 mr-2" />
+                <div className="space-y-3">
+                  <Label htmlFor="email" className="flex items-center text-sm font-medium text-gray-700">
+                    <Mail className="h-4 w-4 mr-2 text-blue-600" />
                     Email Address *
                   </Label>
                   <Input
                     id="email"
                     type="email"
                     {...form.register("email")}
+                    className="h-12 text-base border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                    placeholder="your@email.com"
                     data-testid="input-email"
                   />
                 </div>
 
-                <div>
-                  <Label htmlFor="phone" className="flex items-center">
-                    <Phone className="h-4 w-4 mr-2" />
+                <div className="space-y-3">
+                  <Label htmlFor="phone" className="flex items-center text-sm font-medium text-gray-700">
+                    <Phone className="h-4 w-4 mr-2 text-blue-600" />
                     Phone / WhatsApp *
                   </Label>
                   <Input
                     id="phone"
                     type="tel"
                     {...form.register("phone")}
+                    className="h-12 text-base border-gray-300 focus:border-blue-500 focus:ring-blue-500"
                     placeholder="+91 98765 43210"
                     data-testid="input-phone"
                   />
                 </div>
 
-                <div>
-                  <Label htmlFor="city" className="flex items-center">
-                    <Globe className="h-4 w-4 mr-2" />
+                <div className="space-y-3">
+                  <Label htmlFor="city" className="flex items-center text-sm font-medium text-gray-700">
+                    <Globe className="h-4 w-4 mr-2 text-blue-600" />
                     City / Location *
                   </Label>
                   <Input
                     id="city"
                     {...form.register("city")}
+                    className="h-12 text-base border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                    placeholder="Your city name"
                     data-testid="input-city"
                   />
                 </div>
               </div>
+              </div>
 
               {/* Section B: Registration Type Choice */}
-              <div className="border-t pt-8">
-                <h3 className="text-xl font-semibold mb-4">What would you like to register for today?</h3>
+              <div className="space-y-6 border-t border-gray-200 pt-8">
+                <div className="text-center space-y-3">
+                  <h3 className="text-xl md:text-2xl font-semibold text-gray-800">
+                    What would you like to register for today?
+                  </h3>
+                  <p className="text-gray-600 text-sm md:text-base">
+                    Choose the service that best matches your current needs
+                  </p>
+                </div>
+                
                 <RadioGroup
                   value={form.watch("registrationType")}
                   onValueChange={(value) => {
                     form.setValue("registrationType", value as any);
                     setRegistrationType(value as any);
                   }}
-                  className="grid grid-cols-1 md:grid-cols-3 gap-4"
+                  className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6"
                 >
-                  <Card className={`cursor-pointer transition-all ${form.watch("registrationType") === "consultancy" ? "ring-2 ring-blue-500" : ""}`}>
-                    <CardContent className="p-6 text-center">
-                      <RadioGroupItem value="consultancy" id="consultancy" className="mb-2" />
-                      <Label htmlFor="consultancy" className="cursor-pointer">
-                        <div className="font-semibold">Personal Consultancy</div>
-                        <div className="text-sm text-muted-foreground">One-on-one coaching session</div>
-                      </Label>
+                  <Card className={`cursor-pointer transition-all duration-300 hover:shadow-lg border-2 ${
+                    form.watch("registrationType") === "consultancy" 
+                      ? "ring-2 ring-blue-500 border-blue-500 bg-blue-50" 
+                      : "border-gray-200 hover:border-blue-300"
+                  }`}>
+                    <CardContent className="p-6 text-center relative">
+                      <RadioGroupItem 
+                        value="consultancy" 
+                        id="consultancy" 
+                        className="absolute top-4 right-4 text-blue-600" 
+                      />
+                      <div className="space-y-3">
+                        <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto">
+                          <User className="h-6 w-6 text-white" />
+                        </div>
+                        <Label htmlFor="consultancy" className="cursor-pointer block">
+                          <div className="font-semibold text-lg text-gray-800">Personal Consultancy</div>
+                          <div className="text-sm text-gray-600 mt-1">One-on-one coaching session</div>
+                          <div className="text-xs text-blue-600 font-medium mt-2">₹2,999</div>
+                        </Label>
+                      </div>
                     </CardContent>
                   </Card>
 
-                  <Card className={`cursor-pointer transition-all ${form.watch("registrationType") === "webinar" ? "ring-2 ring-blue-500" : ""}`}>
-                    <CardContent className="p-6 text-center">
-                      <RadioGroupItem value="webinar" id="webinar" className="mb-2" />
-                      <Label htmlFor="webinar" className="cursor-pointer">
-                        <div className="font-semibold">Introductory Webinar</div>
-                        <div className="text-sm text-muted-foreground">50-minute awareness session</div>
-                      </Label>
+                  <Card className={`cursor-pointer transition-all duration-300 hover:shadow-lg border-2 ${
+                    form.watch("registrationType") === "webinar" 
+                      ? "ring-2 ring-blue-500 border-blue-500 bg-blue-50" 
+                      : "border-gray-200 hover:border-blue-300"
+                  }`}>
+                    <CardContent className="p-6 text-center relative">
+                      <RadioGroupItem 
+                        value="webinar" 
+                        id="webinar" 
+                        className="absolute top-4 right-4 text-blue-600" 
+                      />
+                      <div className="space-y-3">
+                        <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-teal-600 rounded-full flex items-center justify-center mx-auto">
+                          <Globe className="h-6 w-6 text-white" />
+                        </div>
+                        <Label htmlFor="webinar" className="cursor-pointer block">
+                          <div className="font-semibold text-lg text-gray-800">Introductory Webinar</div>
+                          <div className="text-sm text-gray-600 mt-1">50-minute awareness session</div>
+                          <div className="text-xs text-green-600 font-medium mt-2">FREE</div>
+                        </Label>
+                      </div>
                     </CardContent>
                   </Card>
 
-                  <Card className={`cursor-pointer transition-all ${form.watch("registrationType") === "course" ? "ring-2 ring-blue-500" : ""}`}>
-                    <CardContent className="p-6 text-center">
-                      <RadioGroupItem value="course" id="course" className="mb-2" />
-                      <Label htmlFor="course" className="cursor-pointer">
-                        <div className="font-semibold">Course Interest</div>
-                        <div className="text-sm text-muted-foreground">Advanced healing programs</div>
-                      </Label>
+                  <Card className={`cursor-pointer transition-all duration-300 hover:shadow-lg border-2 ${
+                    form.watch("registrationType") === "course" 
+                      ? "ring-2 ring-blue-500 border-blue-500 bg-blue-50" 
+                      : "border-gray-200 hover:border-blue-300"
+                  }`}>
+                    <CardContent className="p-6 text-center relative">
+                      <RadioGroupItem 
+                        value="course" 
+                        id="course" 
+                        className="absolute top-4 right-4 text-blue-600" 
+                      />
+                      <div className="space-y-3">
+                        <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full flex items-center justify-center mx-auto">
+                          <Calendar className="h-6 w-6 text-white" />
+                        </div>
+                        <Label htmlFor="course" className="cursor-pointer block">
+                          <div className="font-semibold text-lg text-gray-800">Course Interest</div>
+                          <div className="text-sm text-gray-600 mt-1">Advanced healing programs</div>
+                          <div className="text-xs text-purple-600 font-medium mt-2">₹4,999</div>
+                        </Label>
+                      </div>
                     </CardContent>
                   </Card>
                 </RadioGroup>
@@ -318,81 +407,124 @@ export default function UnifiedRegistration() {
 
               {/* Section C: Conditional Sections */}
               {registrationType === "consultancy" && (
-                <div className="border-t pt-8 space-y-6">
-                  <h3 className="text-xl font-semibold">Consultancy Details</h3>
+                <div className="border-t border-gray-200 pt-8 space-y-8 bg-gradient-to-r from-blue-50 to-purple-50 -mx-6 md:-mx-8 lg:-mx-10 px-6 md:px-8 lg:px-10 py-8 rounded-lg">
+                  <div className="text-center">
+                    <h3 className="text-xl md:text-2xl font-semibold text-gray-800 mb-2">
+                      Consultancy Details
+                    </h3>
+                    <p className="text-gray-600 text-sm md:text-base">
+                      Help us customize your personal coaching experience
+                    </p>
+                  </div>
                   
-                  <div>
-                    <Label>Preferred Mode *</Label>
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div className="space-y-3">
+                    <Label className="text-sm font-medium text-gray-700">Preferred Mode *</Label>
                     <Select onValueChange={(value) => form.setValue("preferredMode", value as any)}>
-                      <SelectTrigger>
+                      <SelectTrigger className="h-12 text-base border-gray-300 focus:border-blue-500">
                         <SelectValue placeholder="Choose your preference" />
                       </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="in-person">In-person</SelectItem>
-                        <SelectItem value="online">Online</SelectItem>
+                      <SelectContent className="z-50 bg-white border border-gray-200 rounded-md shadow-lg">
+                        <SelectItem value="in-person" className="py-3 px-4 hover:bg-blue-50">
+                          🏠 In-person
+                        </SelectItem>
+                        <SelectItem value="online" className="py-3 px-4 hover:bg-blue-50">
+                          💻 Online
+                        </SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
 
-                  <div>
-                    <Label>Preferred Day *</Label>
-                    <RadioGroup onValueChange={(value) => form.setValue("preferredDay", value as any)}>
-                      <div className="flex items-center space-x-2">
-                        <RadioGroupItem value="weekdays" id="weekdays" />
-                        <Label htmlFor="weekdays">Weekdays</Label>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <RadioGroupItem value="weekends" id="weekends" />
-                        <Label htmlFor="weekends">Weekends</Label>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <RadioGroupItem value="flexible" id="flexible" />
-                        <Label htmlFor="flexible">Flexible</Label>
-                      </div>
+                  <div className="space-y-3">
+                    <Label className="text-sm font-medium text-gray-700">Preferred Day *</Label>
+                    <RadioGroup 
+                      onValueChange={(value) => form.setValue("preferredDay", value as any)}
+                      className="grid grid-cols-1 sm:grid-cols-3 gap-3"
+                    >
+                      <Card className="p-4 cursor-pointer hover:bg-blue-50 border">
+                        <div className="flex items-center space-x-3">
+                          <RadioGroupItem value="weekdays" id="weekdays" className="text-blue-600" />
+                          <Label htmlFor="weekdays" className="cursor-pointer font-medium">📅 Weekdays</Label>
+                        </div>
+                      </Card>
+                      <Card className="p-4 cursor-pointer hover:bg-blue-50 border">
+                        <div className="flex items-center space-x-3">
+                          <RadioGroupItem value="weekends" id="weekends" className="text-blue-600" />
+                          <Label htmlFor="weekends" className="cursor-pointer font-medium">🏖️ Weekends</Label>
+                        </div>
+                      </Card>
+                      <Card className="p-4 cursor-pointer hover:bg-blue-50 border">
+                        <div className="flex items-center space-x-3">
+                          <RadioGroupItem value="flexible" id="flexible" className="text-blue-600" />
+                          <Label htmlFor="flexible" className="cursor-pointer font-medium">🕐 Flexible</Label>
+                        </div>
+                      </Card>
                     </RadioGroup>
                   </div>
 
-                  <div>
-                    <Label>Preferred Time *</Label>
-                    <RadioGroup onValueChange={(value) => form.setValue("preferredTime", value as any)}>
-                      <div className="flex items-center space-x-2">
-                        <RadioGroupItem value="morning" id="morning" />
-                        <Label htmlFor="morning">Morning</Label>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <RadioGroupItem value="afternoon" id="afternoon" />
-                        <Label htmlFor="afternoon">Afternoon</Label>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <RadioGroupItem value="evening" id="evening" />
-                        <Label htmlFor="evening">Evening</Label>
-                      </div>
+                  <div className="space-y-3">
+                    <Label className="text-sm font-medium text-gray-700">Preferred Time *</Label>
+                    <RadioGroup 
+                      onValueChange={(value) => form.setValue("preferredTime", value as any)}
+                      className="grid grid-cols-1 sm:grid-cols-3 gap-3"
+                    >
+                      <Card className="p-4 cursor-pointer hover:bg-blue-50 border">
+                        <div className="flex items-center space-x-3">
+                          <RadioGroupItem value="morning" id="morning" className="text-blue-600" />
+                          <Label htmlFor="morning" className="cursor-pointer font-medium">🌅 Morning</Label>
+                        </div>
+                      </Card>
+                      <Card className="p-4 cursor-pointer hover:bg-blue-50 border">
+                        <div className="flex items-center space-x-3">
+                          <RadioGroupItem value="afternoon" id="afternoon" className="text-blue-600" />
+                          <Label htmlFor="afternoon" className="cursor-pointer font-medium">☀️ Afternoon</Label>
+                        </div>
+                      </Card>
+                      <Card className="p-4 cursor-pointer hover:bg-blue-50 border">
+                        <div className="flex items-center space-x-3">
+                          <RadioGroupItem value="evening" id="evening" className="text-blue-600" />
+                          <Label htmlFor="evening" className="cursor-pointer font-medium">🌙 Evening</Label>
+                        </div>
+                      </Card>
                     </RadioGroup>
                   </div>
+                  </div>
 
-                  <div>
-                    <Label>Main Concern Category *</Label>
+                  <div className="space-y-3">
+                    <Label className="text-sm font-medium text-gray-700">Main Concern Category *</Label>
                     <Select onValueChange={(value) => form.setValue("concernCategory", value as any)}>
-                      <SelectTrigger>
+                      <SelectTrigger className="h-12 text-base border-gray-300 focus:border-blue-500">
                         <SelectValue placeholder="Select your main concern" />
                       </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="relationship">Relationship</SelectItem>
-                        <SelectItem value="parenting">Parenting</SelectItem>
-                        <SelectItem value="mental-awareness">Mental Awareness</SelectItem>
-                        <SelectItem value="work-life-balance">Work-Life Balance</SelectItem>
-                        <SelectItem value="self-growth">Self-growth</SelectItem>
+                      <SelectContent className="z-50 bg-white border border-gray-200 rounded-md shadow-lg">
+                        <SelectItem value="relationship" className="py-3 px-4 hover:bg-blue-50">
+                          💕 Relationship
+                        </SelectItem>
+                        <SelectItem value="parenting" className="py-3 px-4 hover:bg-blue-50">
+                          👶 Parenting
+                        </SelectItem>
+                        <SelectItem value="mental-awareness" className="py-3 px-4 hover:bg-blue-50">
+                          🧠 Mental Awareness
+                        </SelectItem>
+                        <SelectItem value="work-life-balance" className="py-3 px-4 hover:bg-blue-50">
+                          ⚖️ Work-Life Balance
+                        </SelectItem>
+                        <SelectItem value="self-growth" className="py-3 px-4 hover:bg-blue-50">
+                          🌱 Self-growth
+                        </SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
 
-                  <div>
-                    <Label htmlFor="concernDescription">Describe your concern in detail</Label>
+                  <div className="space-y-3">
+                    <Label htmlFor="concernDescription" className="text-sm font-medium text-gray-700">
+                      Describe your concern in detail
+                    </Label>
                     <Textarea
                       id="concernDescription"
                       {...form.register("concernDescription")}
                       placeholder="Please describe what you'd like to work on in your session..."
-                      className="min-h-[100px]"
+                      className="min-h-[120px] text-base border-gray-300 focus:border-blue-500 focus:ring-blue-500 resize-none"
                     />
                   </div>
                 </div>
@@ -553,10 +685,20 @@ export default function UnifiedRegistration() {
                   type="submit"
                   size="lg"
                   disabled={submitMutation.isPending}
-                  className="px-12 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:shadow-lg"
+                  className="w-full sm:w-auto px-8 md:px-12 py-4 text-lg bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-700 hover:to-purple-700 hover:shadow-xl transform hover:scale-105 transition-all duration-200"
                   data-testid="submit-registration"
                 >
-                  {submitMutation.isPending ? "Processing..." : "Complete Registration"}
+                  {submitMutation.isPending ? (
+                    <>
+                      <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
+                      Processing...
+                    </>
+                  ) : (
+                    <>
+                      Complete Registration
+                      <ArrowRight className="ml-2 h-5 w-5" />
+                    </>
+                  )}
                 </Button>
               </div>
             </form>
