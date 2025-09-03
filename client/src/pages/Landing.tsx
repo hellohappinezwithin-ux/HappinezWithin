@@ -147,64 +147,41 @@ export default function Landing() {
     <div className="min-h-screen">
       {/* Hero Section */}
       <section className="py-16 lg:py-24 relative overflow-hidden min-h-[80vh]">
-        {/* Animated Floating Spheres */}
-        <div className="floating absolute top-10 left-[5%] w-24 h-24 bg-purple-300 bg-opacity-20 rounded-full blur-xl"></div>
-        <div className="floating-delay absolute top-32 left-[15%] w-16 h-16 bg-pink-200 bg-opacity-30 rounded-full blur-lg"></div>
-        <div className="floating-slow absolute top-20 right-[10%] w-32 h-32 bg-purple-200 bg-opacity-25 rounded-full blur-2xl"></div>
-        <div className="floating absolute top-48 right-[25%] w-20 h-20 bg-pink-300 bg-opacity-20 rounded-full blur-xl"></div>
-        <div className="floating-delay absolute bottom-32 left-[8%] w-28 h-28 bg-purple-400 bg-opacity-15 rounded-full blur-2xl"></div>
-        <div className="floating-slow absolute bottom-20 right-[12%] w-18 h-18 bg-pink-200 bg-opacity-25 rounded-full blur-lg"></div>
-        <div className="floating absolute bottom-48 left-[30%] w-14 h-14 bg-purple-200 bg-opacity-30 rounded-full blur-xl"></div>
-        <div className="floating-delay absolute top-64 left-[45%] w-12 h-12 bg-pink-300 bg-opacity-20 rounded-full blur-lg"></div>
+        {/* Large Visible Floating Spheres */}
+        <div className="floating absolute top-16 left-16 w-64 h-64 bg-pink-300 bg-opacity-40 rounded-full blur-3xl"></div>
+        <div className="floating-delay absolute top-32 right-20 w-80 h-80 bg-purple-300 bg-opacity-35 rounded-full blur-3xl"></div>
+        <div className="floating-slow absolute bottom-24 left-32 w-48 h-48 bg-pink-200 bg-opacity-45 rounded-full blur-2xl"></div>
+        <div className="floating absolute bottom-16 right-16 w-56 h-56 bg-purple-200 bg-opacity-40 rounded-full blur-3xl"></div>
         
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="max-w-6xl mx-auto px-12 sm:px-16 lg:px-20 relative z-10">
+          <div className="grid lg:grid-cols-2 gap-20 items-center min-h-[60vh]">
             {/* Left Content */}
-            <div className="lg:pr-12">
-              <h2 className="text-2xl text-gray-600 mb-6 font-normal tracking-wide">Welcome to</h2>
-              <h1 className="text-5xl lg:text-6xl font-bold mb-8 leading-tight text-gray-800 tracking-tight">
+            <div className="lg:pr-16 space-y-8">
+              <h2 className="text-2xl text-gray-600 font-normal tracking-wide">Welcome to</h2>
+              <h1 className="text-5xl lg:text-6xl font-bold leading-tight text-gray-800 tracking-tight">
                 Happinez Within
               </h1>
-              <p className="text-lg text-gray-600 mb-6 font-medium tracking-wide">
+              <p className="text-lg text-gray-600 font-medium tracking-wide">
                 Life Coach | Healer | Author | Motivational Speaker
               </p>
-              <p className="text-base text-gray-600 mb-10 leading-relaxed max-w-lg tracking-wide">
+              <p className="text-base text-gray-600 leading-relaxed max-w-lg tracking-wide">
                 Transform your life with personalized coaching, healing sessions, and spiritual guidance. Discover inner peace, strengthen relationships, and unlock your true potential with Tushar Mehta.
               </p>
-              <div className="mb-8">
-                <Link href="/register">
-                  <Button className="btn-cta-orange px-8 py-4 rounded-full text-base font-semibold shadow-lg hover:shadow-xl transition-all duration-300" data-testid="hero-register-webinar">
-                    Register for Free Webinar
-                  </Button>
-                </Link>
-              </div>
             </div>
             
-            {/* Right Content - Profile Card */}
-            <div className="lg:pl-8 flex justify-center lg:justify-end">
-              <Card className="p-6 max-w-md w-full bg-white shadow-xl hover:shadow-2xl transition-shadow duration-500 rounded-3xl">
+            {/* Right Content - Minimal Profile Card */}
+            <div className="lg:pl-16 flex justify-center lg:justify-end">
+              <Card className="p-3 max-w-sm w-full bg-white shadow-lg hover:shadow-xl transition-shadow duration-500 rounded-2xl">
                 <CardContent className="p-0 text-center">
-                  <div className="relative mb-6">
+                  <div className="relative mb-4">
                     <img 
                       src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2001_00_13%20PM_1753947298609-CgsfP7ak.png" 
                       alt="Tushar Mehta - Life Coach and Healer" 
-                      className="w-48 h-48 mx-auto rounded-2xl object-cover shadow-lg floating"
+                      className="w-52 h-52 mx-auto rounded-xl object-cover floating"
                       data-testid="hero-profile-image"
                     />
-                    <div className="absolute -top-2 -right-2">
-                      <Badge className="bg-green-50 text-green-700 text-sm px-3 py-2 rounded-full shadow-md">
-                        Holistic
-                        <div className="text-xs font-normal text-green-600">Healing</div>
-                      </Badge>
-                    </div>
-                    <div className="absolute -bottom-2 -left-2">
-                      <Badge className="bg-blue-50 text-blue-700 text-sm px-3 py-2 rounded-full shadow-md">
-                        Spiritual
-                        <div className="text-xs font-normal text-blue-600">Growth</div>
-                      </Badge>
-                    </div>
                   </div>
-                  <h3 className="text-2xl font-bold text-gray-800 mb-2">Tushar Mehta</h3>
+                  <h3 className="text-xl font-bold text-gray-800 mb-1">Tushar Mehta</h3>
                   <p className="text-sm text-gray-600 font-medium">Life Coach • Healer • Author</p>
                 </CardContent>
               </Card>

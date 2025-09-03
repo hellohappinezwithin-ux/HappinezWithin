@@ -31,7 +31,7 @@
   --gradient-cta: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
   --gradient-cta-orange: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
   --gradient-bg: linear-gradient(135deg, #f8f0ff 0%, #ede8ff 50%, #f3e8ff 100%);
-  --gradient-hero: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 50%, #ede9fe 100%);
+  --gradient-hero: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 30%, #f3e8ff 60%, #ede9fe 100%);
   --gradient-card: linear-gradient(135deg, #ffffff 0%, #faf8ff 100%);
   --gradient-purple: linear-gradient(135deg, #a855f7 0%, #8b5cf6 100%);
   --color-footer-dark: hsl(222, 25%, 12%);
@@ -60,7 +60,7 @@
 }
 
 body {
-  background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 50%, #ede9fe 100%);
+  background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 30%, #f3e8ff 60%, #ede9fe 100%);
   color: var(--foreground);
   font-family: var(--font-sans);
   min-height: 100vh;
