@@ -1,0 +1,573 @@
+import {
+  users,
+  forms,
+  formResponses,
+  webinars,
+  webinarRegistrations,
+  contactSubmissions,
+  type User,
+  type UpsertUser,
+  type Form,
+  type InsertForm,
+  type FormResponse,
+  type InsertFormResponse,
+  type Webinar,
+  type InsertWebinar,
+  type WebinarRegistration,
+  type InsertWebinarRegistration,
+  type ContactSubmission,
+  type InsertContactSubmission,
+} from "@shared/schema";
+
+// Interface for storage operations
+export interface IStorage {
+  // User operations (mandatory for Replit Auth)
+  getUser(id: string): Promise<User | undefined>;
+  upsertUser(user: UpsertUser): Promise<User>;
+  
+  // Form operations
+  createForm(form: InsertForm): Promise<Form>;
+  getForm(id: string): Promise<Form | undefined>;
+  getFormByType(type: string): Promise<Form | undefined>;
+  getAllForms(): Promise<Form[]>;
+  updateForm(id: string, updates: Partial<InsertForm>): Promise<Form>;
+  deleteForm(id: string): Promise<void>;
+  
+  // Form response operations
+  submitFormResponse(response: InsertFormResponse): Promise<FormResponse>;
+  getFormResponses(formId: string): Promise<FormResponse[]>;
+  getAllFormResponses(): Promise<FormResponse[]>;
+  
+  // Webinar operations
+  createWebinar(webinar: InsertWebinar): Promise<Webinar>;
+  getWebinar(id: string): Promise<Webinar | undefined>;
+  getAllWebinars(): Promise<Webinar[]>;
+  updateWebinar(id: string, updates: Partial<InsertWebinar>): Promise<Webinar>;
+  deleteWebinar(id: string): Promise<void>;
+  
+  // Webinar registration operations
+  registerForWebinar(registration: InsertWebinarRegistration): Promise<WebinarRegistration>;
+  getWebinarRegistrations(webinarId: string): Promise<WebinarRegistration[]>;
+  getAllWebinarRegistrations(): Promise<WebinarRegistration[]>;
+  updateRegistration(id: string, updates: Partial<InsertWebinarRegistration>): Promise<WebinarRegistration>;
+  
+  // Contact operations
+  submitContact(contact: InsertContactSubmission): Promise<ContactSubmission>;
+  getAllContactSubmissions(): Promise<ContactSubmission[]>;
+  markContactResponded(id: string): Promise<ContactSubmission>;
+}
+
+export class MemStorage implements IStorage {
+  private users: Map<string, User> = new Map();
+  private forms: Map<string, Form> = new Map();
+  private formResponses: Map<string, FormResponse> = new Map();
+  private webinars: Map<string, Webinar> = new Map();
+  private webinarRegistrations: Map<string, WebinarRegistration> = new Map();
+  private contactSubmissions: Map<string, ContactSubmission> = new Map();
+
+  constructor() {
+    this.initializeDefaultData();
+  }
+
+  private initializeDefaultData() {
+    // Create default forms
+    const personalConsultancyForm: Form = {
+      id: "personal-consultancy-form",
+      title: "Personal Consultancy Registration",
+      description: "Book your personal consultation session with Tushar Mehta",
+      type: "personal_consultancy",
+      fields: [
+        {
+          id: "fullName",
+          type: "text",
+          label: "Full Name",
+          required: true,
+          placeholder: "Enter your full name"
+        },
+        {
+          id: "email",
+          type: "email",
+          label: "Email Address",
+          required: true,
+          placeholder: "your@email.com"
+        },
+        {
+          id: "phone",
+          type: "tel",
+          label: "Phone Number",
+          required: true,
+          placeholder: "+1 234 567 8900"
+        },
+        {
+          id: "age",
+          type: "select",
+          label: "Age Group",
+          required: true,
+          options: [
+            { value: "below-20", label: "Below 20" },
+            { value: "21-35", label: "21-35" },
+            { value: "36-50", label: "36-50" },
+            { value: "51-above", label: "51 and above" }
+          ]
+        },
+        {
+          id: "gender",
+          type: "radio",
+          label: "Gender",
+          required: true,
+          options: [
+            { value: "male", label: "Male" },
+            { value: "female", label: "Female" },
+            { value: "prefer-not-to-say", label: "Prefer not to say" }
+          ]
+        },
+        {
+          id: "occupation",
+          type: "select",
+          label: "Current Occupation",
+          required: true,
+          options: [
+            { value: "student", label: "Student" },
+            { value: "working-professional", label: "Working Professional" },
+            { value: "homemaker", label: "Homemaker" },
+            { value: "retired", label: "Retired" },
+            { value: "business-owner", label: "Business Owner" },
+            { value: "other", label: "Other" }
+          ]
+        },
+        {
+          id: "challenges",
+          type: "checkbox",
+          label: "What challenges are you currently facing? (Select all that apply)",
+          required: true,
+          options: [
+            { value: "stress-anxiety", label: "Stress & Anxiety" },
+            { value: "relationship-issues", label: "Relationship Issues" },
+            { value: "career-confusion", label: "Career Confusion" },
+            { value: "family-conflicts", label: "Family Conflicts" },
+            { value: "emotional-healing", label: "Emotional Healing" },
+            { value: "spiritual-growth", label: "Spiritual Growth" },
+            { value: "academic-pressure", label: "Academic Pressure" },
+            { value: "health-wellness", label: "Health & Wellness" }
+          ]
+        },
+        {
+          id: "urgency",
+          type: "radio",
+          label: "How urgent is your need for guidance?",
+          required: true,
+          options: [
+            { value: "immediate", label: "Immediate (within 1 week)" },
+            { value: "soon", label: "Soon (within 2-3 weeks)" },
+            { value: "flexible", label: "Flexible (within a month)" }
+          ]
+        },
+        {
+          id: "previousExperience",
+          type: "radio",
+          label: "Have you attended any counseling or healing sessions before?",
+          required: true,
+          options: [
+            { value: "yes", label: "Yes" },
+            { value: "no", label: "No" }
+          ]
+        },
+        {
+          id: "expectations",
+          type: "textarea",
+          label: "What are your expectations from this consultation?",
+          required: true,
+          placeholder: "Please describe what you hope to achieve..."
+        },
+        {
+          id: "preferredTime",
+          type: "select",
+          label: "Preferred Time for Consultation",
+          required: true,
+          options: [
+            { value: "morning", label: "Morning (9 AM - 12 PM)" },
+            { value: "afternoon", label: "Afternoon (12 PM - 6 PM)" },
+            { value: "evening", label: "Evening (6 PM - 9 PM)" }
+          ]
+        }
+      ],
+      isActive: true,
+      createdBy: null,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+
+    const webinarRegistrationForm: Form = {
+      id: "webinar-registration-form",
+      title: "Free Webinar Registration",
+      description: "Register for our transformational webinar sessions",
+      type: "webinar_registration",
+      fields: [
+        {
+          id: "fullName",
+          type: "text",
+          label: "Full Name",
+          required: true,
+          placeholder: "Enter your full name"
+        },
+        {
+          id: "email",
+          type: "email",
+          label: "Email Address",
+          required: true,
+          placeholder: "your@email.com"
+        },
+        {
+          id: "phone",
+          type: "tel",
+          label: "Phone Number",
+          required: true,
+          placeholder: "+1 234 567 8900"
+        },
+        {
+          id: "city",
+          type: "text",
+          label: "City / Location",
+          required: true,
+          placeholder: "Your city"
+        },
+        {
+          id: "ageGroup",
+          type: "select",
+          label: "Age Group",
+          required: true,
+          options: [
+            { value: "below-20", label: "Below 20" },
+            { value: "21-35", label: "21–35" },
+            { value: "36-50", label: "36–50" },
+            { value: "51-above", label: "51 and above" }
+          ]
+        },
+        {
+          id: "gender",
+          type: "select",
+          label: "Gender",
+          required: true,
+          options: [
+            { value: "male", label: "Male" },
+            { value: "female", label: "Female" },
+            { value: "prefer-not-to-say", label: "Prefer not to say" }
+          ]
+        },
+        {
+          id: "hearAbout",
+          type: "select",
+          label: "How did you hear about this webinar?",
+          required: true,
+          options: [
+            { value: "social-media", label: "Social Media" },
+            { value: "word-of-mouth", label: "Word of Mouth" },
+            { value: "website", label: "Happinez Within Website" },
+            { value: "other", label: "Other" }
+          ]
+        },
+        {
+          id: "motivation",
+          type: "select",
+          label: "What motivates you to attend this webinar?",
+          required: true,
+          options: [
+            { value: "healing-self-awareness", label: "Healing & Self-awareness" },
+            { value: "relationships-parenting", label: "Relationships & Parenting" },
+            { value: "stress-mental-wellness", label: "Stress & Mental Wellness" }
+          ]
+        },
+        {
+          id: "interest",
+          type: "select",
+          label: "Which area interests you the most right now?",
+          required: true,
+          options: [
+            { value: "personal-growth", label: "Personal Growth" },
+            { value: "relationships-parenting", label: "Relationships & Parenting" },
+            { value: "stress-mental-balance", label: "Stress & Mental Balance" }
+          ]
+        },
+        {
+          id: "expectations",
+          type: "checkbox",
+          label: "What do you expect to gain from this webinar? (Check all that apply)",
+          required: false,
+          options: [
+            { value: "clarity", label: "Clarity on challenges" },
+            { value: "understanding", label: "Understanding Happinez Within approach" },
+            { value: "practical-tips", label: "Practical tips" },
+            { value: "guidance", label: "Guidance on future programs" }
+          ]
+        },
+        {
+          id: "previousWebinar",
+          type: "checkbox",
+          label: "I have attended self-development/healing webinars before",
+          required: false,
+          options: []
+        },
+        {
+          id: "updates",
+          type: "checkbox",
+          label: "I would like to receive updates about future workshops and courses",
+          required: false,
+          options: []
+        },
+        {
+          id: "consent",
+          type: "checkbox",
+          label: "I understand that the details I share are confidential and will be used only for professional purposes by Happinez Within",
+          required: true,
+          options: []
+        }
+      ],
+      isActive: true,
+      createdBy: null,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+
+    this.forms.set(personalConsultancyForm.id, personalConsultancyForm);
+    this.forms.set(webinarRegistrationForm.id, webinarRegistrationForm);
+
+    // Create sample webinar
+    const sampleWebinar: Webinar = {
+      id: "sample-webinar-1",
+      title: "Transform Your Life: Discover Inner Peace and Happiness",
+      description: "Join Tushar Mehta for a transformational 90-minute session on finding inner peace, healing relationships, and discovering your true potential.",
+      date: new Date("2025-09-01T19:00:00+05:30"), // 7:00 PM IST
+      duration: 90,
+      price: "Free",
+      maxAttendees: 100,
+      zoomLink: "https://zoom.us/j/sample123456",
+      materials: [],
+      isActive: true,
+      createdBy: null,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+
+    this.webinars.set(sampleWebinar.id, sampleWebinar);
+  }
+
+  // User operations
+  async getUser(id: string): Promise<User | undefined> {
+    return this.users.get(id);
+  }
+
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const id = userData.id || this.generateId();
+    const existingUser = this.users.get(id);
+    
+    const user: User = {
+      id,
+      email: userData.email || null,
+      firstName: userData.firstName || null,
+      lastName: userData.lastName || null,
+      profileImageUrl: userData.profileImageUrl || null,
+      isAdmin: userData.isAdmin || false,
+      createdAt: existingUser?.createdAt || new Date(),
+      updatedAt: new Date(),
+    };
+    
+    this.users.set(id, user);
+    return user;
+  }
+
+  // Form operations
+  async createForm(formData: InsertForm): Promise<Form> {
+    const id = this.generateId();
+    const form: Form = {
+      id,
+      type: formData.type,
+      title: formData.title,
+      description: formData.description || null,
+      fields: formData.fields,
+      isActive: formData.isActive || true,
+      createdBy: formData.createdBy || null,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    this.forms.set(id, form);
+    return form;
+  }
+
+  async getForm(id: string): Promise<Form | undefined> {
+    return this.forms.get(id);
+  }
+
+  async getFormByType(type: string): Promise<Form | undefined> {
+    return Array.from(this.forms.values()).find(form => form.type === type && form.isActive);
+  }
+
+  async getAllForms(): Promise<Form[]> {
+    return Array.from(this.forms.values()).filter(form => form.isActive);
+  }
+
+  async updateForm(id: string, updates: Partial<InsertForm>): Promise<Form> {
+    const existingForm = this.forms.get(id);
+    if (!existingForm) throw new Error("Form not found");
+    
+    const updatedForm: Form = {
+      ...existingForm,
+      ...updates,
+      updatedAt: new Date(),
+    };
+    
+    this.forms.set(id, updatedForm);
+    return updatedForm;
+  }
+
+  async deleteForm(id: string): Promise<void> {
+    this.forms.delete(id);
+  }
+
+  // Form response operations
+  async submitFormResponse(responseData: InsertFormResponse): Promise<FormResponse> {
+    const id = this.generateId();
+    const response: FormResponse = {
+      id,
+      formId: responseData.formId,
+      userId: responseData.userId || null,
+      responses: responseData.responses,
+      submittedAt: new Date(),
+    };
+    this.formResponses.set(id, response);
+    return response;
+  }
+
+  async getFormResponses(formId: string): Promise<FormResponse[]> {
+    return Array.from(this.formResponses.values()).filter(response => response.formId === formId);
+  }
+
+  async getAllFormResponses(): Promise<FormResponse[]> {
+    return Array.from(this.formResponses.values());
+  }
+
+  // Webinar operations
+  async createWebinar(webinarData: InsertWebinar): Promise<Webinar> {
+    const id = this.generateId();
+    const webinar: Webinar = {
+      id,
+      title: webinarData.title,
+      description: webinarData.description || null,
+      date: webinarData.date,
+      duration: webinarData.duration,
+      price: webinarData.price || null,
+      maxAttendees: webinarData.maxAttendees || null,
+      zoomLink: webinarData.zoomLink || null,
+      materials: webinarData.materials || null,
+      isActive: webinarData.isActive !== false,
+      createdBy: webinarData.createdBy || null,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    this.webinars.set(id, webinar);
+    return webinar;
+  }
+
+  async getWebinar(id: string): Promise<Webinar | undefined> {
+    return this.webinars.get(id);
+  }
+
+  async getAllWebinars(): Promise<Webinar[]> {
+    return Array.from(this.webinars.values()).filter(webinar => webinar.isActive);
+  }
+
+  async updateWebinar(id: string, updates: Partial<InsertWebinar>): Promise<Webinar> {
+    const existingWebinar = this.webinars.get(id);
+    if (!existingWebinar) throw new Error("Webinar not found");
+    
+    const updatedWebinar: Webinar = {
+      ...existingWebinar,
+      ...updates,
+      updatedAt: new Date(),
+    };
+    
+    this.webinars.set(id, updatedWebinar);
+    return updatedWebinar;
+  }
+
+  async deleteWebinar(id: string): Promise<void> {
+    this.webinars.delete(id);
+  }
+
+  // Webinar registration operations
+  async registerForWebinar(registrationData: InsertWebinarRegistration): Promise<WebinarRegistration> {
+    const id = this.generateId();
+    const registration: WebinarRegistration = {
+      id,
+      webinarId: registrationData.webinarId,
+      userId: registrationData.userId || null,
+      email: registrationData.email,
+      fullName: registrationData.fullName,
+      phone: registrationData.phone || null,
+      city: registrationData.city || null,
+      attended: registrationData.attended || false,
+      certificateIssued: registrationData.certificateIssued || false,
+      registeredAt: new Date(),
+    };
+    this.webinarRegistrations.set(id, registration);
+    return registration;
+  }
+
+  async getWebinarRegistrations(webinarId: string): Promise<WebinarRegistration[]> {
+    return Array.from(this.webinarRegistrations.values()).filter(reg => reg.webinarId === webinarId);
+  }
+
+  async getAllWebinarRegistrations(): Promise<WebinarRegistration[]> {
+    return Array.from(this.webinarRegistrations.values());
+  }
+
+  async updateRegistration(id: string, updates: Partial<InsertWebinarRegistration>): Promise<WebinarRegistration> {
+    const existingRegistration = this.webinarRegistrations.get(id);
+    if (!existingRegistration) throw new Error("Registration not found");
+    
+    const updatedRegistration: WebinarRegistration = {
+      ...existingRegistration,
+      ...updates,
+    };
+    
+    this.webinarRegistrations.set(id, updatedRegistration);
+    return updatedRegistration;
+  }
+
+  // Contact operations
+  async submitContact(contactData: InsertContactSubmission): Promise<ContactSubmission> {
+    const id = this.generateId();
+    const contact: ContactSubmission = {
+      id,
+      name: contactData.name,
+      email: contactData.email,
+      message: contactData.message,
+      responded: contactData.responded || false,
+      submittedAt: new Date(),
+    };
+    this.contactSubmissions.set(id, contact);
+    return contact;
+  }
+
+  async getAllContactSubmissions(): Promise<ContactSubmission[]> {
+    return Array.from(this.contactSubmissions.values());
+  }
+
+  async markContactResponded(id: string): Promise<ContactSubmission> {
+    const contact = this.contactSubmissions.get(id);
+    if (!contact) throw new Error("Contact submission not found");
+    
+    const updatedContact: ContactSubmission = {
+      ...contact,
+      responded: true,
+    };
+    
+    this.contactSubmissions.set(id, updatedContact);
+    return updatedContact;
+  }
+
+  private generateId(): string {
+    return Math.random().toString(36).substring(2) + Date.now().toString(36);
+  }
+}
+
+export const storage = new MemStorage();

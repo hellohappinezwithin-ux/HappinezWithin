@@ -1,0 +1,150 @@
+🔹 1. Flowchart of Unified Form
+
+Start → Common Header (Personal Info)
+⬇
+Q: “What would you like to register for today?”
+
+Option 1 → Personal Consultancy
+
+Option 2 → Introductory Webinar
+
+Option 3 → Course Interest
+
+Branches:
+
+If Consultancy → Show Consultancy Section
+
+Preferred Mode → In-person / Online
+
+Preferred Day → Weekdays / Weekends / Flexible
+
+Preferred Time → Morning / Afternoon / Evening
+
+Concern Category → Relationship / Parenting / Mental Awareness / Work-Life Balance / Self-growth
+
+Describe Concern (Paragraph)
+
+Consent Checkboxes
+
+If Webinar → Show Webinar Section
+
+How did you hear? (Social / Word of Mouth / Website / Other)
+
+Motivation (Healing, Relationships, Stress & Wellness)
+
+Area of Interest (Personal Growth, Relationships, Stress Balance)
+
+Expectations (Checkboxes: Clarity, Practical Tips, Guidance, etc.)
+
+Attended Webinar Before? (Yes/No)
+
+Receive Updates? (Yes/No)
+
+Consent Checkbox
+
+If Course Interest → Show Course Section
+
+Q1 to Q10 (Challenges, Motivation, Balance, Expectations, Preferred Format, Coaching Area, Blocks, Desired Results, Problem-solving Style, Sciences of Interest)
+
+(Each has 3 Option sets with sub-options)
+
+⬇
+Universal Consent (Final Step – Always Shown)
+
+Confidentiality Agreement
+
+Agreement to follow professional guidelines
+
+⬇
+Submit → Database entry with “form_type” tag
+
+🔹 2. Master Form Draft (with Logic Markers)
+Section A – Common Header (Always Shown)
+
+Full Name
+
+Date of Birth
+
+Time of Birth (optional)
+
+Place of Birth
+
+Gender
+
+Email Address
+
+Phone / WhatsApp
+
+City / Residential Location
+
+Section B – Choice (Switch Question)
+
+Q: What would you like to register for today?
+
+Personal Consultancy Appointment
+
+Introductory Webinar
+
+Course / Webinar Interest
+
+Section C – Conditional Sections
+
+(If Consultancy)
+
+Preferred Mode (In-person / Online)
+
+Preferred Day (Weekdays / Weekends / Flexible)
+
+Preferred Time (Morning / Afternoon / Evening)
+
+Main Concern (Relationship / Parenting / Mental Awareness / Work-Life balance / Self-growth)
+
+Paragraph: Describe your concern
+
+Consent Agreement
+
+(If Webinar)
+
+How did you hear about this webinar?
+
+Motivation to attend
+
+Current area of interest
+
+Expectations (checkbox)
+
+Attended webinars before? (Yes/No)
+
+Receive updates? (Yes/No)
+
+Consent Agreement
+
+(If Course Interest)
+
+Q1 → Current Challenges
+
+Q2 → Motivation to attend
+
+Q3 → Struggles in balance
+
+Q4 → Expectations
+
+Q5 → Learning Format preference
+
+Q6 → Coaching interest
+
+Q7 → Blocks to happiness
+
+Q8 → Desired Results
+
+Q9 → Current problem-solving style
+
+Q10 → Sciences interest
+
+Section D – Universal Consent (Always Shown)
+
+✅ I confirm info is true.
+
+✅ I understand details remain confidential.
+
+✅ I agree to professional guidelines.
