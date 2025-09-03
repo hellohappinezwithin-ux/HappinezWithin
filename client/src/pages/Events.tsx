@@ -272,37 +272,7 @@ export default function Events() {
           </Card>
         </section>
 
-        {/* CTA Section */}
-        <section className="text-center relative z-20">
-          <div className="glass-card rounded-3xl p-12 bg-gradient-to-r from-rose-500 via-pink-500 to-orange-500 text-white shadow-2xl">
-            <h2 className="text-4xl font-bold mb-6">Ready to Transform Your Life?</h2>
-            <p className="text-xl mb-8 max-w-2xl mx-auto opacity-95 leading-relaxed">
-              Join thousands who have already experienced profound transformation through our events and workshops.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-6 justify-center">
-              <Link href="/webinar-registration">
-                <Button 
-                  size="lg" 
-                  className="bg-white text-slate-800 hover:bg-gray-100 px-8 py-4 text-lg font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 relative z-30"
-                  data-testid="events-cta-webinar"
-                >
-                  <Video className="h-5 w-5 mr-2" />
-                  Join Free Webinar
-                </Button>
-              </Link>
-              <Link href="/contact">
-                <Button 
-                  variant="outline" 
-                  size="lg" 
-                  className="border-3 border-white bg-transparent text-white hover:bg-white hover:text-slate-800 px-8 py-4 text-lg font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 relative z-30"
-                  data-testid="events-cta-contact"
-                >
-                  Contact Us
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </section>
+        
       </div>
     </div>
   );
