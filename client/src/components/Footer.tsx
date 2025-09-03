@@ -120,7 +120,7 @@ export default function Footer() {
           </div>
         </div>
         
-        <div className="border-t border-slate-700 mt-12 pt-8 text-center">
+        <div className="mt-12 pt-8 text-center">
           <div className="flex flex-col sm:flex-row justify-center items-center gap-6 mb-6">
             <Link href="/privacy-policy" className="text-body text-slate-300 hover:text-white transition-colors" data-testid="footer-privacy">
               Privacy Policy
