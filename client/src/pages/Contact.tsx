@@ -53,7 +53,7 @@ export default function Contact() {
   };
 
   return (
-    <div className="min-h-screen py-16">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 py-16">
       <div className="container mx-auto px-6">
         
         {/* Hero Section */}

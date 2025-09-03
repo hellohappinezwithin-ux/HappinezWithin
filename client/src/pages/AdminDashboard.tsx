@@ -387,7 +387,7 @@ export default function AdminDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-amber-50 to-purple-50 p-6">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 p-6">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-gray-900">Admin Dashboard</h1>
@@ -409,7 +409,7 @@ export default function AdminDashboard() {
               <Card className="glass-card">
                 <CardContent className="p-6">
                   <div className="flex items-center">
-                    <Users className="h-8 w-8 text-orange-600" />
+                    <Users className="h-8 w-8 text-red-600" />
                     <div className="ml-4">
                       <p className="text-sm text-gray-600">Total Users</p>
                       <p className="text-2xl font-bold">{stats.totalUsers}</p>
