@@ -36,24 +36,6 @@ export default function Events() {
       attendees: 150,
       rating: 4.9,
       image: "https://images.unsplash.com/photo-1559027615-cd4628902d4a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400"
-    },
-    {
-      id: 2,
-      title: "Corporate Wellness Workshop",
-      description: "Stress management and team harmony session for leading tech companies.",
-      date: "Thursday, July 24, 2025",
-      attendees: 80,
-      rating: 4.8,
-      image: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400"
-    },
-    {
-      id: 3,
-      title: "Relationship Healing Circle",
-      description: "Monthly community gathering focusing on healing family and romantic relationships.",
-      date: "Sunday, July 27, 2025",
-      attendees: 45,
-      rating: 4.9,
-      image: "https://images.unsplash.com/photo-1544027993-37dbfe43562a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400"
     }
   ];
 
@@ -100,36 +82,58 @@ export default function Events() {
             
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {webinars.map((webinar: Webinar) => (
-                <Card key={webinar.id} className="shadow-card card-hover" data-testid={`event-${webinar.id}`}>
-                  {webinar.imagePath && (
-                    <img 
-                      src={webinar.imagePath} 
-                      alt={webinar.title}
-                      className="w-full h-48 object-cover"
-                    />
-                  )}
-                  <CardContent className="p-6">
-                    <div className="flex items-center gap-2 mb-4">
-                      <Badge className="bg-primary text-primary-foreground">
+                <Card key={webinar.id} className="shadow-card overflow-hidden card-hover" data-testid={`event-${webinar.id}`}>
+                  {/* Event Image Section */}
+                  <div className="relative h-48 bg-gradient-to-br from-primary/10 to-secondary/10">
+                    {webinar.imagePath ? (
+                      <img 
+                        src={webinar.imagePath} 
+                        alt={webinar.title}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="flex items-center justify-center h-full bg-gradient-to-br from-primary/20 to-secondary/20">
+                        <div className="text-center text-muted-foreground">
+                          <Calendar className="h-12 w-12 mx-auto mb-2 opacity-50" />
+                          <p className="text-sm">Event Image</p>
+                        </div>
+                      </div>
+                    )}
+                    {/* Overlay badges */}
+                    <div className="absolute top-3 left-3 flex gap-2">
+                      {webinar.isFeatured && (
+                        <Badge className="bg-yellow-500 text-white shadow-lg">⭐ Featured</Badge>
+                      )}
+                      <Badge className="bg-primary text-primary-foreground shadow-lg">
                         {webinar.isOnline ? 'Online' : 'In-Person'}
                       </Badge>
-                      {webinar.isFeatured && (
-                        <Badge variant="secondary">⭐ Featured</Badge>
-                      )}
-                      <Badge className="bg-green-100 text-green-700">{webinar.price}</Badge>
                     </div>
-                    
-                    <h3 className="text-xl font-bold mb-3">{webinar.title}</h3>
-                    <p className="text-muted-foreground mb-4 text-sm leading-relaxed">{webinar.description}</p>
+                    <div className="absolute top-3 right-3">
+                      <Badge className="bg-green-600 text-white shadow-lg text-sm font-bold">
+                        {webinar.price}
+                      </Badge>
+                    </div>
+                  </div>
+                  
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-bold mb-3 line-clamp-2">{webinar.title}</h3>
+                    <p className="text-muted-foreground mb-4 text-sm leading-relaxed line-clamp-3">{webinar.description}</p>
                     
                     <div className="space-y-2 mb-6">
                       <div className="flex items-center gap-2 text-sm">
                         <Calendar className="h-4 w-4 text-primary" />
-                        <span>{new Date(webinar.date).toLocaleDateString()}</span>
+                        <span className="font-medium">
+                          {new Date(webinar.date).toLocaleDateString('en-US', { 
+                            weekday: 'long', 
+                            year: 'numeric', 
+                            month: 'long', 
+                            day: 'numeric' 
+                          })}
+                        </span>
                       </div>
                       <div className="flex items-center gap-2 text-sm">
                         <Clock className="h-4 w-4 text-primary" />
-                        <span>{webinar.duration} minutes</span>
+                        <span>{webinar.duration} minutes duration</span>
                       </div>
                       {webinar.maxAttendees && (
                         <div className="flex items-center gap-2 text-sm">
@@ -145,11 +149,9 @@ export default function Events() {
                       )}
                     </div>
                     
-                    <div className="flex gap-2">
-                      <Button className="flex-1 gradient-bg text-white">
-                        {webinar.ctaButtonText || 'Register Now'}
-                      </Button>
-                    </div>
+                    <Button className="w-full gradient-bg text-white shadow-lg hover:shadow-xl transition-all">
+                      {webinar.ctaButtonText || 'Register Now'}
+                    </Button>
                   </CardContent>
                 </Card>
               ))}
