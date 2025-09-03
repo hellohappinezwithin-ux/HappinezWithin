@@ -40,18 +40,37 @@ export async function sendEmail(params: EmailParams): Promise<boolean> {
       msg.from = 'noreply.happinezwithin@gmail.com'; // Use verified Gmail address
     }
     
-    console.log('Attempting to send email to:', params.to, 'from:', msg.from);
+    console.log('📧 Attempting to send email:');
+    console.log('  To:', params.to);
+    console.log('  From:', msg.from);
+    console.log('  Subject:', params.subject);
+    
     const result = await sgMail.send(msg);
-    console.log('SendGrid response:', result[0].statusCode);
+    console.log('✅ SendGrid response:', result[0].statusCode);
+    console.log('📬 Email accepted for delivery to:', params.to);
+    
+    // Check if we have additional delivery info
+    if (result[0].headers && result[0].headers['x-message-id']) {
+      console.log('📨 Message ID:', result[0].headers['x-message-id']);
+    }
 
-    console.log('Email sent successfully to:', params.to);
     return true;
   } catch (error: any) {
-    console.error('SendGrid email error:', error);
+    console.error('🚨 SendGrid email error:', error);
+    
     if (error.code === 403) {
-      console.error('SendGrid 403 Error: This usually means the sender email is not verified.');
-      console.error('Please verify the sender email in your SendGrid account or use a verified domain.');
+      console.error('🔒 SENDER NOT VERIFIED: Your email address needs verification in SendGrid');
+      console.error('📝 Steps to fix:');
+      console.error('   1. Go to SendGrid Dashboard → Settings → Sender Authentication');
+      console.error('   2. Click "Single Sender Verification"');
+      console.error('   3. Add noreply.happinezwithin@gmail.com');
+      console.error('   4. Check Gmail and verify the email');
+    } else if (error.code === 429) {
+      console.error('⚠️  RATE LIMIT: Too many emails sent. Wait before trying again.');
+    } else if (error.response?.body?.errors) {
+      console.error('📋 SendGrid Error Details:', error.response.body.errors);
     }
+    
     return false;
   }
 }
