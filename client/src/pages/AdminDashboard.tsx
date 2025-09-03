@@ -448,73 +448,124 @@ export default function AdminDashboard() {
                 </CardContent>
               </Card>
 
-              {/* Excel-like Form Responses Table */}
+              {/* Comprehensive Excel-like Form Responses Table */}
               <Card>
                 <CardHeader>
-                  <CardTitle>Form Responses (Excel View)</CardTitle>
+                  <CardTitle>All Form Responses - Complete View</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="overflow-x-auto">
                     {Array.isArray(formResponses) && formResponses.length > 0 ? (
-                      <table className="w-full border-collapse border border-gray-300">
+                      <table className="w-full border-collapse border border-gray-300 text-xs">
                         <thead>
                           <tr className="bg-gray-50">
-                            <th className="border border-gray-300 px-3 py-2 text-left font-semibold">Form Type</th>
-                            <th className="border border-gray-300 px-3 py-2 text-left font-semibold">Name</th>
-                            <th className="border border-gray-300 px-3 py-2 text-left font-semibold">Email</th>
-                            <th className="border border-gray-300 px-3 py-2 text-left font-semibold">Phone</th>
-                            <th className="border border-gray-300 px-3 py-2 text-left font-semibold">Age</th>
-                            <th className="border border-gray-300 px-3 py-2 text-left font-semibold">Gender</th>
-                            <th className="border border-gray-300 px-3 py-2 text-left font-semibold">Occupation</th>
-                            <th className="border border-gray-300 px-3 py-2 text-left font-semibold">Challenges</th>
-                            <th className="border border-gray-300 px-3 py-2 text-left font-semibold">Goals/Motivation</th>
-                            <th className="border border-gray-300 px-3 py-2 text-left font-semibold">Submitted</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Form</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Name</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Email</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Phone/WhatsApp</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Age/Group</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Gender</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Occupation</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Challenges/Issues</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Goals/Achievement</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Urgency</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Previous Experience</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Heard About Us</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Primary Struggle</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Meditation Experience</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Time Slot</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Payment Mode</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">City</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">DOB</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Time of Birth</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Place of Birth</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Consent</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Submitted Date</th>
                           </tr>
                         </thead>
                         <tbody>
                           {formResponses.map((response: any) => {
                             const formData = response.responses || {};
                             const formTitle = forms.find((f: any) => f.id === response.formId)?.title || response.formId;
+                            const formType = formTitle.includes('Personal') ? 'Personal Consultancy' : 
+                                           formTitle.includes('Stage 1') ? 'Stage 1 Webinar' :
+                                           formTitle.includes('Stage 2') ? 'Stage 2 Webinar' :
+                                           formTitle.includes('Stage 3') ? 'Stage 3 Webinar' : 'Other';
                             
                             return (
                               <tr key={response.id} className="hover:bg-gray-50">
-                                <td className="border border-gray-300 px-3 py-2 text-sm">
+                                <td className="border border-gray-300 px-2 py-1">
                                   <Badge variant="outline" className="text-xs">
-                                    {formTitle.includes('Personal') ? 'Consultancy' : 
-                                     formTitle.includes('Stage') ? 'Webinar' : 'Other'}
+                                    {formType}
                                   </Badge>
                                 </td>
-                                <td className="border border-gray-300 px-3 py-2 text-sm font-medium">
-                                  {formData.fullName || 'N/A'}
+                                <td className="border border-gray-300 px-2 py-1 font-medium">
+                                  {formData.fullName || '-'}
                                 </td>
-                                <td className="border border-gray-300 px-3 py-2 text-sm">
-                                  {formData.email || 'N/A'}
+                                <td className="border border-gray-300 px-2 py-1">
+                                  {formData.email || '-'}
                                 </td>
-                                <td className="border border-gray-300 px-3 py-2 text-sm">
-                                  {formData.phone || formData.whatsappNumber || 'N/A'}
+                                <td className="border border-gray-300 px-2 py-1">
+                                  {formData.phone || formData.whatsappNumber || '-'}
                                 </td>
-                                <td className="border border-gray-300 px-3 py-2 text-sm">
-                                  {formData.age || formData.ageGroup || 'N/A'}
+                                <td className="border border-gray-300 px-2 py-1">
+                                  {formData.age || formData.ageGroup || '-'}
                                 </td>
-                                <td className="border border-gray-300 px-3 py-2 text-sm">
-                                  {formData.gender || 'N/A'}
+                                <td className="border border-gray-300 px-2 py-1">
+                                  {formData.gender || '-'}
                                 </td>
-                                <td className="border border-gray-300 px-3 py-2 text-sm">
-                                  {formData.occupation || 'N/A'}
+                                <td className="border border-gray-300 px-2 py-1">
+                                  {formData.occupation || '-'}
                                 </td>
-                                <td className="border border-gray-300 px-3 py-2 text-sm max-w-xs">
-                                  <div className="truncate">
+                                <td className="border border-gray-300 px-2 py-1 max-w-xs">
+                                  <div className="truncate" title={Array.isArray(formData.challenges) ? formData.challenges.join(', ') : formData.challenges || formData.biggestChallenge || '-'}>
                                     {Array.isArray(formData.challenges) ? 
                                       formData.challenges.join(', ') : 
-                                      formData.challenges || formData.biggestChallenge || 'N/A'}
+                                      formData.challenges || formData.biggestChallenge || '-'}
                                   </div>
                                 </td>
-                                <td className="border border-gray-300 px-3 py-2 text-sm max-w-xs">
-                                  <div className="truncate">
-                                    {formData.goals || formData.goalAchievement || formData.motivation || 'N/A'}
+                                <td className="border border-gray-300 px-2 py-1 max-w-xs">
+                                  <div className="truncate" title={formData.goals || formData.goalAchievement || '-'}>
+                                    {formData.goals || formData.goalAchievement || '-'}
                                   </div>
                                 </td>
-                                <td className="border border-gray-300 px-3 py-2 text-sm">
+                                <td className="border border-gray-300 px-2 py-1">
+                                  {formData.urgency || '-'}
+                                </td>
+                                <td className="border border-gray-300 px-2 py-1">
+                                  {formData.previousExperience || '-'}
+                                </td>
+                                <td className="border border-gray-300 px-2 py-1">
+                                  {formData.heardAboutUs || '-'}
+                                </td>
+                                <td className="border border-gray-300 px-2 py-1">
+                                  {formData.primaryStruggle || '-'}
+                                </td>
+                                <td className="border border-gray-300 px-2 py-1">
+                                  {formData.meditationExperience || '-'}
+                                </td>
+                                <td className="border border-gray-300 px-2 py-1">
+                                  {formData.timeSlot || '-'}
+                                </td>
+                                <td className="border border-gray-300 px-2 py-1">
+                                  {formData.paymentMode || '-'}
+                                </td>
+                                <td className="border border-gray-300 px-2 py-1">
+                                  {formData.city || '-'}
+                                </td>
+                                <td className="border border-gray-300 px-2 py-1">
+                                  {formData.dateOfBirth || '-'}
+                                </td>
+                                <td className="border border-gray-300 px-2 py-1">
+                                  {formData.timeOfBirth || '-'}
+                                </td>
+                                <td className="border border-gray-300 px-2 py-1">
+                                  {formData.placeOfBirth || '-'}
+                                </td>
+                                <td className="border border-gray-300 px-2 py-1">
+                                  {formData.consent ? '✓' : formData.consent === false ? '✗' : '-'}
+                                </td>
+                                <td className="border border-gray-300 px-2 py-1">
                                   {new Date(response.submittedAt).toLocaleDateString()}
                                 </td>
                               </tr>
