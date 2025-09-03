@@ -1036,9 +1036,22 @@ class DatabaseStorage implements IStorage {
 
   // Legacy unified registration operations (now using PostgreSQL form responses)
   async createUnifiedRegistration(registration: UnifiedRegistrationData): Promise<FormResponse> {
+    // Map registration types to correct form IDs that exist in database
+    let formId: string;
+    switch (registration.type) {
+      case 'consultancy':
+        formId = 'personal-consultancy-form';
+        break;
+      case 'webinar':
+        formId = 'stage1-introductory-webinar'; // Default to stage 1 webinar
+        break;
+      default:
+        formId = 'personal-consultancy-form'; // Fallback
+    }
+
     // Convert unified registration to form response format
     const formResponse: InsertFormResponse = {
-      formId: `${registration.type}-form`,
+      formId: formId,
       userId: undefined,
       responses: {
         ...registration,
