@@ -19,144 +19,130 @@ import {
 export default function Services() {
   const services = [
     {
-      icon: Mic,
-      title: "Motivational Speaking",
-      category: "Speaking",
-      description: "Keynote sessions for schools, colleges, and corporates. Inspiring talks for youth, professionals, and entrepreneurs.",
-      features: [
-        "Youth motivation sessions",
-        "Corporate keynotes", 
-        "Educational institution talks",
-        "Professional development seminars"
-      ],
-      price: "Contact for pricing",
-      duration: "1-3 hours"
-    },
-    {
-      icon: Heart,
-      title: "Life Coaching & Personal Counseling",
-      category: "Coaching",
-      description: "One-on-one coaching to overcome life's challenges. Self-growth and mindset transformation.",
-      features: [
-        "Personal breakthrough sessions",
-        "Goal setting and achievement",
-        "Mindset transformation",
-        "Emotional healing support"
-      ],
-      price: "₹2,500 per session",
-      duration: "60-90 minutes"
-    },
-    {
       icon: BarChart3,
-      title: "Full Life Analysis Report",
+      title: "Full Life Report",
       category: "Analysis",
-      description: "Personalized report using aura scanning, chakra healing, astrology, numerology. Identifying root causes of stress and roadblocks.",
+      description: "Based on six transformative sciences: Aura Scanning, Chakra Analysis, Astrology, Palmistry, Face Reading, and NLP",
       features: [
         "6-science integrated analysis",
         "Personalized action plan",
         "Strength & weakness mapping",
         "Life guidance roadmap"
       ],
-      price: "₹5,000",
+      price: "Contact for pricing",
       duration: "2-3 hours consultation"
     },
     {
       icon: Leaf,
-      title: "Aura Scanning & Chakra Healing",
+      title: "Chakra Healing & Aura Cleansing",
       category: "Healing",
-      description: "Holistic healing sessions to balance energy and emotions. Techniques to restore inner peace and positivity.",
+      description: "Through guided meditation",
       features: [
         "Energy field assessment",
         "Chakra balancing techniques",
-        "Meditation guidance",
+        "Guided meditation sessions",
         "Energy cleansing practices"
       ],
-      price: "₹1,800 per session",
+      price: "Contact for pricing",
       duration: "45-60 minutes"
     },
     {
-      icon: Star,
-      title: "Astrology & Numerology Consultation",
-      category: "Consultation",
-      description: "Personalized guidance for life decisions and relationships. Detailed horoscope and numerology analysis.",
+      icon: Heart,
+      title: "Life & Relationship Coaching",
+      category: "Coaching",
+      description: "For students, couples, parents, retired individuals, housewives, and professionals",
       features: [
-        "Birth chart analysis",
-        "Numerological insights",
-        "Relationship compatibility",
-        "Career guidance"
+        "Personal coaching sessions",
+        "Relationship guidance",
+        "Life transformation support",
+        "Goal achievement strategies"
       ],
-      price: "₹2,000",
-      duration: "60 minutes"
+      price: "Contact for pricing",
+      duration: "60-90 minutes"
     },
     {
       icon: Sparkles,
-      title: "Guided Meditation Sessions",
-      category: "Meditation",
-      description: "Stress relief, focus, and emotional healing. Group and individual meditation guidance.",
+      title: "Emotional Healing",
+      category: "Healing",
+      description: "For stress, anxiety, overthinking, and trauma",
       features: [
-        "Personalized meditation techniques",
-        "Stress relief practices",
-        "Mindfulness training",
-        "Group healing circles"
+        "Stress management techniques",
+        "Anxiety relief methods",
+        "Trauma healing support",
+        "Emotional balance restoration"
       ],
-      price: "₹800 per session",
-      duration: "30-45 minutes"
+      price: "Contact for pricing",
+      duration: "60 minutes"
     },
     {
-      icon: Users2,
-      title: "Relationship Counseling",
-      category: "Counseling",
-      description: "Marital harmony, parent-child communication, and conflict resolution. Healing relationships for families and couples.",
+      icon: Star,
+      title: "Self-Love & Self-Worth Coaching",
+      category: "Coaching",
+      description: "Using NLP and inner healing techniques",
       features: [
-        "Couple therapy sessions",
-        "Family communication improvement",
-        "Conflict resolution strategies",
-        "Relationship healing practices"
+        "NLP techniques",
+        "Inner healing practices",
+        "Self-confidence building",
+        "Self-acceptance guidance"
       ],
-      price: "₹3,000 per session",
-      duration: "75-90 minutes"
+      price: "Contact for pricing",
+      duration: "60-90 minutes"
     },
     {
       icon: GraduationCap,
-      title: "Student & Career Guidance",
+      title: "Career & Life Path Guidance",
       category: "Guidance",
-      description: "Motivation for academic performance and career clarity. Handling exam stress and building confidence.",
+      description: "Aligned with your energy and astrological profile",
       features: [
-        "Academic performance coaching",
         "Career path clarity",
-        "Exam stress management",
-        "Confidence building techniques"
+        "Energy alignment assessment",
+        "Astrological guidance",
+        "Life purpose discovery"
       ],
-      price: "₹1,500 per session",
+      price: "Contact for pricing",
+      duration: "60 minutes"
+    },
+    {
+      icon: Users2,
+      title: "Conflict Resolution Sessions",
+      category: "Counseling",
+      description: "For family, relationship, and workplace issues",
+      features: [
+        "Family conflict resolution",
+        "Relationship mediation",
+        "Workplace harmony",
+        "Communication improvement"
+      ],
+      price: "Contact for pricing",
+      duration: "75-90 minutes"
+    },
+    {
+      icon: Mic,
+      title: "Energy Balancing Sessions",
+      category: "Healing",
+      description: "To improve focus, emotional stability, and overall wellbeing",
+      features: [
+        "Focus enhancement",
+        "Emotional stability",
+        "Energy optimization",
+        "Overall wellbeing improvement"
+      ],
+      price: "Contact for pricing",
       duration: "45-60 minutes"
     },
     {
       icon: Presentation,
-      title: "Workshops, Webinars & Retreats",
-      category: "Workshops",
-      description: "Group workshops on self-development, motivation, and stress management. Online webinars and immersive healing retreats.",
+      title: "Spiritual Growth & Mindset Transformation",
+      category: "Transformation",
+      description: "Through practical and intuitive guidance",
       features: [
-        "Group healing workshops",
-        "Online webinar series",
-        "Multi-day retreats",
-        "Corporate wellness programs"
-      ],
-      price: "₹500 - ₹15,000",
-      duration: "2 hours - 3 days"
-    },
-    {
-      icon: Building,
-      title: "Corporate Training & Team Building",
-      category: "Corporate",
-      description: "Employee motivation, leadership skills, and workplace positivity. Customized sessions for organizations and institutions.",
-      features: [
-        "Leadership development",
-        "Team building activities",
-        "Workplace stress management",
-        "Employee wellness programs"
+        "Spiritual development",
+        "Mindset shifts",
+        "Practical guidance",
+        "Intuitive insights"
       ],
       price: "Contact for pricing",
-      duration: "Half day - Full day"
+      duration: "60-90 minutes"
     }
   ];
 
