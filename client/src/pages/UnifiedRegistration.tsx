@@ -91,7 +91,19 @@ export default function UnifiedRegistration() {
 
   const submitMutation = useMutation({
     mutationFn: async (data: UnifiedFormData) => {
-      return await apiRequest("POST", "/api/unified-registration", data);
+      const response = await fetch("/api/unified-registration", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+      
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      
+      return await response.json();
     },
     onSuccess: (response: any) => {
       // Check if it's a free webinar or paid service
