@@ -2,6 +2,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { 
   Mic, 
   Heart, 
@@ -16,140 +17,41 @@ import {
   ArrowRight,
   CheckCircle
 } from "lucide-react";
+import { servicesApi } from "@/lib/api";
 
 export default function Services() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const services = [
-    {
-      icon: BarChart3,
-      title: "Full Life Report",
-      category: "Analysis",
-      description: "Based on six transformative sciences: Aura Scanning, Chakra Analysis, Astrology, Palmistry, Face Reading, and NLP",
-      features: [
-        "6-science integrated analysis",
-        "Personalized action plan",
-        "Strength & weakness mapping",
-        "Life guidance roadmap"
-      ],
-      price: "Contact for pricing",
-      duration: "2-3 hours consultation"
-    },
-    {
-      icon: Leaf,
-      title: "Chakra Healing & Aura Cleansing",
-      category: "Healing",
-      description: "Through guided meditation",
-      features: [
-        "Energy field assessment",
-        "Chakra balancing techniques",
-        "Guided meditation sessions",
-        "Energy cleansing practices"
-      ],
-      price: "Contact for pricing",
-      duration: "45-60 minutes"
-    },
-    {
-      icon: Heart,
-      title: "Life & Relationship Coaching",
-      category: "Coaching",
-      description: "For students, couples, parents, retired individuals, housewives, and professionals",
-      features: [
-        "Personal coaching sessions",
-        "Relationship guidance",
-        "Life transformation support",
-        "Goal achievement strategies"
-      ],
-      price: "Contact for pricing",
-      duration: "60-90 minutes"
-    },
-    {
-      icon: Sparkles,
-      title: "Emotional Healing",
-      category: "Healing",
-      description: "For stress, anxiety, overthinking, and trauma",
-      features: [
-        "Stress management techniques",
-        "Anxiety relief methods",
-        "Trauma healing support",
-        "Emotional balance restoration"
-      ],
-      price: "Contact for pricing",
-      duration: "60 minutes"
-    },
-    {
-      icon: Star,
-      title: "Self-Love & Self-Worth Coaching",
-      category: "Coaching",
-      description: "Using NLP and inner healing techniques",
-      features: [
-        "NLP techniques",
-        "Inner healing practices",
-        "Self-confidence building",
-        "Self-acceptance guidance"
-      ],
-      price: "Contact for pricing",
-      duration: "60-90 minutes"
-    },
-    {
-      icon: GraduationCap,
-      title: "Career & Life Path Guidance",
-      category: "Guidance",
-      description: "Aligned with your energy and astrological profile",
-      features: [
-        "Career path clarity",
-        "Energy alignment assessment",
-        "Astrological guidance",
-        "Life purpose discovery"
-      ],
-      price: "Contact for pricing",
-      duration: "60 minutes"
-    },
-    {
-      icon: Users2,
-      title: "Conflict Resolution Sessions",
-      category: "Counseling",
-      description: "For family, relationship, and workplace issues",
-      features: [
-        "Family conflict resolution",
-        "Relationship mediation",
-        "Workplace harmony",
-        "Communication improvement"
-      ],
-      price: "Contact for pricing",
-      duration: "75-90 minutes"
-    },
-    {
-      icon: Mic,
-      title: "Energy Balancing Sessions",
-      category: "Healing",
-      description: "To improve focus, emotional stability, and overall wellbeing",
-      features: [
-        "Focus enhancement",
-        "Emotional stability",
-        "Energy optimization",
-        "Overall wellbeing improvement"
-      ],
-      price: "Contact for pricing",
-      duration: "45-60 minutes"
-    },
-    {
-      icon: Presentation,
-      title: "Spiritual Growth & Mindset Transformation",
-      category: "Transformation",
-      description: "Through practical and intuitive guidance",
-      features: [
-        "Spiritual development",
-        "Mindset shifts",
-        "Practical guidance",
-        "Intuitive insights"
-      ],
-      price: "Contact for pricing",
-      duration: "60-90 minutes"
-    }
-  ];
+  // Fetch services from backend
+  const { data: servicesData = [], isLoading } = useQuery({
+    queryKey: ["/api/services"],
+    queryFn: () => servicesApi.getAll(),
+  });
+
+  // Icon mapping for Lucide icons
+  const iconMap: Record<string, any> = {
+    BarChart3,
+    Leaf,
+    Heart,
+    Sparkles,
+    Star,
+    GraduationCap,
+    Users2,
+    Mic,
+    Presentation,
+    Building,
+    ArrowRight,
+    CheckCircle
+  };
+
+  // Transform backend data to match frontend format
+  const services = servicesData.map((service: any) => ({
+    ...service,
+    icon: iconMap[service.iconName] || CheckCircle, // Fallback to CheckCircle if icon not found
+    features: Array.isArray(service.features) ? service.features : []
+  }));
 
   const benefits = [
     "Emotional & Mental Health Support",
@@ -212,8 +114,14 @@ export default function Services() {
 
           {/* Services Grid */}
           <section className="mb-12">
-            <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
-              {services.map((service, index) => (
+            {isLoading ? (
+              <div className="text-center py-12">
+                <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+                <p className="mt-4 text-slate-600">Loading services...</p>
+              </div>
+            ) : (
+              <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+                {services.map((service, index) => (
                 <Card 
                   key={index} 
                   className="glass-card hover:scale-[1.02] transition-all duration-500 border-white/20 backdrop-blur-xl group"
@@ -259,8 +167,9 @@ export default function Services() {
                     </div>
                   </CardContent>
                 </Card>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </section>
 
           {/* Who Can Benefit Section */}
