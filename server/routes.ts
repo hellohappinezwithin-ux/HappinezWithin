@@ -175,12 +175,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
         eventDate = new Date(req.body.date);
       }
 
+      // Normalize image path if it's a presigned URL
+      let normalizedImagePath = req.body.imagePath;
+      if (normalizedImagePath && normalizedImagePath.includes('storage.googleapis.com')) {
+        const objectStorageService = new ObjectStorageService();
+        normalizedImagePath = objectStorageService.normalizeObjectEntityPath(normalizedImagePath);
+      }
+
       const webinarData = {
         ...req.body,
         id: nanoid(),
         date: eventDate,
         duration: parseInt(req.body.duration) || 120,
         maxAttendees: parseInt(req.body.maxAttendees) || 50,
+        imagePath: normalizedImagePath,
         createdBy: req.user.claims.sub,
         createdAt: new Date(),
         updatedAt: new Date()
@@ -210,6 +218,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Combine date and time
       const eventDateTime = new Date(`${date}T${time}`);
       
+      // Normalize image path if it's a presigned URL
+      let normalizedImagePath = imagePath;
+      if (imagePath && imagePath.includes('storage.googleapis.com')) {
+        const objectStorageService = new ObjectStorageService();
+        normalizedImagePath = objectStorageService.normalizeObjectEntityPath(imagePath);
+      }
+
       const updateData = {
         title,
         description,
@@ -218,7 +233,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         price,
         maxAttendees: parseInt(maxAttendees),
         zoomLink,
-        imagePath,
+        imagePath: normalizedImagePath,
         updatedAt: new Date(),
       };
       
