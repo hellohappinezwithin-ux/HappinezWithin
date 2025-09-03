@@ -404,7 +404,7 @@ export default function Landing() {
                 <div className="aspect-video relative">
                   {webinar.imagePath ? (
                     <img 
-                      src={`/api/serve${webinar.imagePath}`} 
+                      src={webinar.imagePath} 
                       alt={webinar.title}
                       className="w-full h-full object-cover"
                     />
