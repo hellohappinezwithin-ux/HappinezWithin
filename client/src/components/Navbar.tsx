@@ -146,8 +146,14 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="sm" className="md:hidden" data-testid="nav-mobile-menu">
+              <Button 
+                variant="outline" 
+                size="sm" 
+                className="md:hidden bg-white/90 backdrop-blur-sm border-slate-200 text-slate-700 hover:bg-white hover:text-slate-900 shadow-sm z-50" 
+                data-testid="nav-mobile-menu"
+              >
                 <Menu className="h-5 w-5" />
+                <span className="sr-only">Open menu</span>
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] sm:w-[400px]">
