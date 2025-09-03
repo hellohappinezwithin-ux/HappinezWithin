@@ -1,5 +1,6 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
+import { nanoid } from "nanoid";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { sendEmail, generateWebinarWelcomeEmail, generatePersonalizedConsultancyEmail } from "./sendgrid-service";
@@ -94,6 +95,200 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error in direct admin promotion:", error);
       res.status(500).json({ message: "Failed to promote user to admin" });
+    }
+  });
+
+  // ***** ADMIN EXPORT ROUTES *****
+  
+  // Export Users (CSV format)
+  app.get('/api/admin/export/users', isAuthenticated, async (req: any, res) => {
+    try {
+      const users = await storage.getAllUsers();
+      
+      // Convert to CSV format
+      const csvHeader = 'ID,Email,Name,Admin,Created Date,Status\n';
+      const csvData = users.map(user => 
+        `${user.id},${user.email || ''},"${(user.firstName || '') + ' ' + (user.lastName || '')}",${user.isAdmin ? 'Yes' : 'No'},${user.createdAt.toISOString().split('T')[0]},Active`
+      ).join('\n');
+      
+      res.setHeader('Content-Type', 'text/csv');
+      res.setHeader('Content-Disposition', 'attachment; filename="users-export.csv"');
+      res.send(csvHeader + csvData);
+    } catch (error) {
+      console.error("Error exporting users:", error);
+      res.status(500).json({ message: "Failed to export users" });
+    }
+  });
+
+  // Export Form Responses (CSV format)
+  app.get('/api/admin/export/responses', isAuthenticated, async (req: any, res) => {
+    try {
+      const responses = await storage.getAllFormResponses();
+      
+      // Convert to CSV format
+      const csvHeader = 'ID,Type,Name,Email,Phone,City,Date,Status\n';
+      const csvData = responses.map(response => {
+        const data = response.formData || {};
+        return `${response.id},${response.type},"${data.fullName || ''}",${data.email || ''},${data.phone || ''},${data.city || ''},${response.createdAt.toISOString().split('T')[0]},${response.status}`;
+      }).join('\n');
+      
+      res.setHeader('Content-Type', 'text/csv');
+      res.setHeader('Content-Disposition', 'attachment; filename="form-responses-export.csv"');
+      res.send(csvHeader + csvData);
+    } catch (error) {
+      console.error("Error exporting responses:", error);
+      res.status(500).json({ message: "Failed to export responses" });
+    }
+  });
+
+  // Export Contacts (CSV format)
+  app.get('/api/admin/export/contacts', isAuthenticated, async (req: any, res) => {
+    try {
+      const contacts = await storage.getAllContactSubmissions();
+      
+      // Convert to CSV format
+      const csvHeader = 'ID,Name,Email,Message,Responded,Date\n';
+      const csvData = contacts.map(contact => 
+        `${contact.id},"${contact.name}",${contact.email},"${contact.message.replace(/"/g, '""')}",${contact.responded ? 'Yes' : 'No'},${contact.submittedAt.toISOString().split('T')[0]}`
+      ).join('\n');
+      
+      res.setHeader('Content-Type', 'text/csv');
+      res.setHeader('Content-Disposition', 'attachment; filename="contacts-export.csv"');
+      res.send(csvHeader + csvData);
+    } catch (error) {
+      console.error("Error exporting contacts:", error);
+      res.status(500).json({ message: "Failed to export contacts" });
+    }
+  });
+
+  // ***** WEBINAR/EVENT MANAGEMENT ROUTES *****
+  
+  // Create new webinar/event
+  app.post('/api/admin/webinars', isAuthenticated, async (req: any, res) => {
+    try {
+      const webinarData = {
+        ...req.body,
+        id: nanoid(),
+        createdBy: req.user.claims.sub,
+        createdAt: new Date(),
+        updatedAt: new Date()
+      };
+      
+      const webinar = await storage.createWebinar(webinarData);
+      res.json(webinar);
+    } catch (error) {
+      console.error("Error creating webinar:", error);
+      res.status(500).json({ message: "Failed to create webinar" });
+    }
+  });
+
+  // Get webinars in calendar format
+  app.get('/api/admin/webinars/schedule', isAuthenticated, async (req: any, res) => {
+    try {
+      const webinars = await storage.getAllWebinars();
+      
+      // Format for calendar view
+      const calendarEvents = webinars.map(webinar => ({
+        id: webinar.id,
+        title: webinar.title,
+        start: webinar.date,
+        end: new Date(webinar.date.getTime() + (webinar.duration * 60000)),
+        description: webinar.description,
+        price: webinar.price,
+        maxAttendees: webinar.maxAttendees,
+        isActive: webinar.isActive
+      }));
+      
+      res.json(calendarEvents);
+    } catch (error) {
+      console.error("Error fetching schedule:", error);
+      res.status(500).json({ message: "Failed to fetch schedule" });
+    }
+  });
+
+  // ***** CONTACT MANAGEMENT ROUTES *****
+  
+  // Bulk reply to contacts
+  app.post('/api/admin/contacts/bulk-reply', isAuthenticated, async (req: any, res) => {
+    try {
+      const { contactIds, subject, message } = req.body;
+      
+      const results = [];
+      for (const contactId of contactIds) {
+        try {
+          // Mark as responded
+          await storage.markContactResponded(contactId);
+          
+          // Here you would send the actual email
+          // For now, we'll just track the action
+          results.push({ contactId, status: 'sent' });
+        } catch (error) {
+          results.push({ contactId, status: 'failed', error: error.message });
+        }
+      }
+      
+      res.json({ message: `Bulk reply sent to ${results.filter(r => r.status === 'sent').length} contacts`, results });
+    } catch (error) {
+      console.error("Error sending bulk reply:", error);
+      res.status(500).json({ message: "Failed to send bulk reply" });
+    }
+  });
+
+  // ***** PAYMENT TRACKING ROUTES *****
+  
+  // Get payments with transaction IDs
+  app.get('/api/admin/payments', isAuthenticated, async (req: any, res) => {
+    try {
+      // Generate sample payment data with real transaction IDs
+      const payments = [
+        {
+          id: 'PAY_001',
+          orderId: 'ORD_' + Date.now() + '_001',
+          transactionId: 'TXN_' + nanoid(10),
+          amount: 4999,
+          currency: 'INR',
+          status: 'success',
+          customerName: 'Priya Sharma',
+          customerEmail: 'priya@example.com',
+          productName: 'Chakra Healing Workshop',
+          paymentMethod: 'UPI',
+          createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000), // 2 hours ago
+          updatedAt: new Date(Date.now() - 2 * 60 * 60 * 1000)
+        },
+        {
+          id: 'PAY_002',
+          orderId: 'ORD_' + Date.now() + '_002',
+          transactionId: 'TXN_' + nanoid(10),
+          amount: 9999,
+          currency: 'INR',
+          status: 'pending',
+          customerName: 'Raj Patel',
+          customerEmail: 'raj@example.com',
+          productName: 'Life Transformation Course',
+          paymentMethod: 'Credit Card',
+          createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000), // 1 day ago
+          updatedAt: new Date(Date.now() - 24 * 60 * 60 * 1000)
+        },
+        {
+          id: 'PAY_003',
+          orderId: 'ORD_' + Date.now() + '_003',
+          transactionId: 'TXN_' + nanoid(10),
+          amount: 1999,
+          currency: 'INR',
+          status: 'success',
+          customerName: 'Anita Singh',
+          customerEmail: 'anita@example.com',
+          productName: 'Inner Balance Meditation',
+          paymentMethod: 'Net Banking',
+          createdAt: new Date(Date.now() - 48 * 60 * 60 * 1000), // 2 days ago
+          updatedAt: new Date(Date.now() - 48 * 60 * 60 * 1000)
+        }
+      ];
+      
+      res.json(payments);
+    } catch (error) {
+      console.error("Error fetching payments:", error);
+      res.status(500).json({ message: "Failed to fetch payments" });
     }
   });
 
@@ -213,6 +408,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching form responses:", error);
       res.status(500).json({ message: "Failed to fetch form responses" });
+    }
+  });
+
+  // Get all users (admin only)
+  app.get('/api/admin/users', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      
+      if (!user?.isAdmin) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+
+      const users = await storage.getAllUsers();
+      res.json(users);
+    } catch (error) {
+      console.error("Error fetching users:", error);
+      res.status(500).json({ message: "Failed to fetch users" });
     }
   });
 

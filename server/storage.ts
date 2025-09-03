@@ -20,14 +20,14 @@ import {
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
-import { MongoDBStorage, UnifiedRegistrationData } from "./mongodb-storage";
-import { connectToMongoDB } from "./mongodb";
+import type { UnifiedRegistrationData } from "./mongodb-storage";
 import { nanoid } from "nanoid";
 
 // Interface for storage operations
 export interface IStorage {
   // User operations (mandatory for Replit Auth)
   getUser(id: string): Promise<User | undefined>;
+  getAllUsers(): Promise<User[]>;
   upsertUser(user: UpsertUser): Promise<User>;
   
   // Form operations
@@ -61,7 +61,7 @@ export interface IStorage {
   getAllContactSubmissions(): Promise<ContactSubmission[]>;
   markContactResponded(id: string): Promise<ContactSubmission>;
   
-  // MongoDB Unified Registration operations
+  // MongoDB Unified Registration operations (legacy)
   createUnifiedRegistration(registration: UnifiedRegistrationData): Promise<any>;
   getUnifiedRegistration(id: string): Promise<any>;
   getAllUnifiedRegistrations(): Promise<any[]>;
@@ -581,33 +581,163 @@ export class MemStorage implements IStorage {
 }
 
 class DatabaseStorage implements IStorage {
-  private mongoStorage: MongoDBStorage | null = null;
-
   constructor() {
-    this.initializeMongoDB();
+    this.initializeDefaultData();
   }
 
-  private async initializeMongoDB() {
+  private async initializeDefaultData() {
     try {
-      await connectToMongoDB();
-      this.mongoStorage = new MongoDBStorage();
-      console.log('MongoDB storage initialized successfully');
+      // Check if we have any forms, if not, create default ones
+      const existingForms = await this.getAllForms();
+      if (existingForms.length === 0) {
+        await this.createDefaultForms();
+      }
+      
+      // Check if we have sample data
+      const existingResponses = await this.getAllFormResponses();
+      if (existingResponses.length === 0) {
+        await this.createSampleData();
+      }
     } catch (error) {
-      console.error('Failed to initialize MongoDB storage:', error);
-      // Continue without MongoDB, fallback to PostgreSQL
+      console.log('Database initialization will happen on first access');
     }
   }
 
-  private async ensureMongoConnection() {
-    if (!this.mongoStorage) {
-      await this.initializeMongoDB();
+  private async createDefaultForms() {
+    const defaultForms = [
+      {
+        id: 'consultancy-form',
+        title: 'Personal Consultancy Booking',
+        description: 'Book your personalized healing session',
+        type: 'consultancy',
+        fields: [
+          { id: 'fullName', type: 'text', label: 'Full Name', required: true },
+          { id: 'email', type: 'email', label: 'Email Address', required: true },
+          { id: 'phone', type: 'tel', label: 'Phone Number', required: true },
+          { id: 'city', type: 'text', label: 'City', required: true },
+          { id: 'dateOfBirth', type: 'date', label: 'Date of Birth', required: true },
+          { id: 'timeOfBirth', type: 'time', label: 'Time of Birth', required: false },
+          { id: 'placeOfBirth', type: 'text', label: 'Place of Birth', required: true },
+          { id: 'gender', type: 'select', label: 'Gender', options: [{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }, { value: 'other', label: 'Other' }], required: true },
+          { id: 'preferredMode', type: 'select', label: 'Preferred Mode', options: [{ value: 'online', label: 'Online' }, { value: 'offline', label: 'Offline' }], required: true },
+          { id: 'concernCategory', type: 'select', label: 'Concern Category', options: [{ value: 'health', label: 'Health' }, { value: 'relationships', label: 'Relationships' }, { value: 'career', label: 'Career' }, { value: 'spiritual', label: 'Spiritual' }, { value: 'other', label: 'Other' }], required: true },
+          { id: 'concernDescription', type: 'textarea', label: 'Describe Your Concerns', required: true }
+        ]
+      },
+      {
+        id: 'webinar-form', 
+        title: 'Webinar Registration',
+        description: 'Register for our healing webinars',
+        type: 'webinar',
+        fields: [
+          { id: 'fullName', type: 'text', label: 'Full Name', required: true },
+          { id: 'email', type: 'email', label: 'Email Address', required: true },
+          { id: 'phone', type: 'tel', label: 'Phone Number', required: true },
+          { id: 'city', type: 'text', label: 'City', required: true },
+          { id: 'hearAbout', type: 'select', label: 'How did you hear about us?', options: [{ value: 'social', label: 'Social Media' }, { value: 'friend', label: 'Friend' }, { value: 'google', label: 'Google' }, { value: 'youtube', label: 'YouTube' }, { value: 'other', label: 'Other' }], required: true },
+          { id: 'motivation', type: 'textarea', label: 'What motivates you to join?', required: true },
+          { id: 'areaOfInterest', type: 'select', label: 'Area of Interest', options: [{ value: 'chakra', label: 'Chakra Healing' }, { value: 'meditation', label: 'Meditation' }, { value: 'coaching', label: 'Life Coaching' }, { value: 'spiritual', label: 'Spiritual Growth' }], required: true },
+          { id: 'attendedBefore', type: 'checkbox', label: 'Have you attended our events before?', required: false },
+          { id: 'receiveUpdates', type: 'checkbox', label: 'I want to receive updates about future events', required: false }
+        ]
+      },
+      {
+        id: 'course-form',
+        title: 'Course Interest Form', 
+        description: 'Express your interest in our comprehensive courses',
+        type: 'course',
+        fields: [
+          { id: 'fullName', type: 'text', label: 'Full Name', required: true },
+          { id: 'email', type: 'email', label: 'Email Address', required: true },
+          { id: 'phone', type: 'tel', label: 'Phone Number', required: true },
+          { id: 'city', type: 'text', label: 'City', required: true },
+          { id: 'dateOfBirth', type: 'date', label: 'Date of Birth', required: true },
+          { id: 'challenges', type: 'textarea', label: 'Current Life Challenges', required: true },
+          { id: 'courseMotivation', type: 'textarea', label: 'Why do you want to take this course?', required: true },
+          { id: 'learningFormat', type: 'select', label: 'Preferred Learning Format', options: [{ value: 'online', label: 'Online' }, { value: 'offline', label: 'Offline' }, { value: 'hybrid', label: 'Hybrid' }], required: true },
+          { id: 'coachingInterest', type: 'select', label: 'Interest in Personal Coaching', options: [{ value: 'very', label: 'Very Interested' }, { value: 'somewhat', label: 'Somewhat Interested' }, { value: 'not', label: 'Not Interested' }], required: true }
+        ]
+      }
+    ];
+
+    for (const formData of defaultForms) {
+      try {
+        await this.createForm(formData);
+      } catch (error) {
+        console.log(`Form ${formData.id} might already exist`);
+      }
     }
-    return this.mongoStorage;
+  }
+
+  private async createSampleData() {
+    // Create sample webinars
+    const sampleWebinars = [
+      {
+        id: 'chakra-healing-workshop',
+        title: '7-Chakra Healing Workshop',
+        description: 'Transform your energy centers and unlock your inner potential',
+        date: new Date('2024-04-15T10:00:00Z'),
+        duration: 180,
+        price: '₹4,999',
+        maxAttendees: 50,
+        zoomLink: 'https://zoom.us/j/chakra-healing',
+        isActive: true
+      },
+      {
+        id: 'inner-balance-meditation',
+        title: 'Inner Balance Meditation',
+        description: 'Find peace and harmony within yourself',
+        date: new Date('2024-04-20T15:00:00Z'),
+        duration: 90,
+        price: '₹1,999',
+        maxAttendees: 100,
+        zoomLink: 'https://zoom.us/j/inner-balance',
+        isActive: true
+      }
+    ];
+
+    for (const webinarData of sampleWebinars) {
+      try {
+        await this.createWebinar(webinarData);
+      } catch (error) {
+        console.log(`Webinar ${webinarData.id} might already exist`);
+      }
+    }
+
+    // Create sample contacts
+    const sampleContacts = [
+      {
+        id: 'contact-1',
+        name: 'Sunita Mehta',
+        email: 'sunita@example.com',
+        message: 'I am interested in learning more about your chakra healing courses. Could you please provide more details about the curriculum and schedule?',
+        responded: false
+      },
+      {
+        id: 'contact-2', 
+        name: 'Rohit Kumar',
+        email: 'rohit@example.com',
+        message: 'I attended your meditation workshop last month and found it very helpful. When is the next advanced session?',
+        responded: true
+      }
+    ];
+
+    for (const contactData of sampleContacts) {
+      try {
+        await this.submitContact(contactData);
+      } catch (error) {
+        console.log(`Contact ${contactData.id} might already exist`);
+      }
+    }
   }
   // User operations (mandatory for Replit Auth)
   async getUser(id: string): Promise<User | undefined> {
     const [user] = await db.select().from(users).where(eq(users.id, id));
     return user;
+  }
+
+  async getAllUsers(): Promise<User[]> {
+    return await db.select().from(users).orderBy(desc(users.createdAt));
   }
 
   async upsertUser(userData: UpsertUser): Promise<User> {
@@ -750,29 +880,34 @@ class DatabaseStorage implements IStorage {
     return contact;
   }
 
-  // MongoDB Unified Registration operations
-  async createUnifiedRegistration(registration: UnifiedRegistrationData): Promise<any> {
-    const mongo = await this.ensureMongoConnection();
-    if (mongo) {
-      return await mongo.createRegistration(registration);
-    }
-    throw new Error('MongoDB not available for unified registrations');
+  // Legacy unified registration operations (now using PostgreSQL form responses)
+  async createUnifiedRegistration(registration: UnifiedRegistrationData): Promise<FormResponse> {
+    // Convert unified registration to form response format
+    const formResponse: InsertFormResponse = {
+      formId: `${registration.type}-form`,
+      userId: undefined,
+      responses: {
+        fullName: registration.fullName,
+        email: registration.email,
+        phone: registration.phone,
+        city: registration.city,
+        dateOfBirth: registration.dateOfBirth,
+        timeOfBirth: registration.timeOfBirth,
+        placeOfBirth: registration.placeOfBirth,
+        gender: registration.gender,
+        ...registration
+      }
+    };
+    return await this.submitFormResponse(formResponse);
   }
 
-  async getUnifiedRegistration(id: string): Promise<any> {
-    const mongo = await this.ensureMongoConnection();
-    if (mongo) {
-      return await mongo.getRegistration(id);
-    }
-    throw new Error('MongoDB not available for unified registrations');
+  async getUnifiedRegistration(id: string): Promise<FormResponse | undefined> {
+    const [response] = await db.select().from(formResponses).where(eq(formResponses.id, id));
+    return response;
   }
 
-  async getAllUnifiedRegistrations(): Promise<any[]> {
-    const mongo = await this.ensureMongoConnection();
-    if (mongo) {
-      return await mongo.getAllRegistrations();
-    }
-    throw new Error('MongoDB not available for unified registrations');
+  async getAllUnifiedRegistrations(): Promise<FormResponse[]> {
+    return await this.getAllFormResponses();
   }
 }
 

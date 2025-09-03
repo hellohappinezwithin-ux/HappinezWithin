@@ -63,7 +63,13 @@ export interface UnifiedRegistrationData {
 export interface IMongoStorage {
   // User operations (mandatory for Replit Auth)
   getUser(id: string): Promise<MongoUser | undefined>;
+  getAllUsers(): Promise<MongoUser[]>;
   upsertUser(user: Partial<MongoUser>): Promise<MongoUser>;
+  
+  // Form operations
+  getAllForms(): Promise<any[]>;
+  getFormByType(type: string): Promise<any>;
+  getAllFormResponses(): Promise<MongoFormResponse[]>;
   
   // Unified Registration operations
   createRegistration(registration: UnifiedRegistrationData): Promise<MongoFormResponse>;
@@ -115,6 +121,16 @@ export class MongoDBStorage implements IMongoStorage {
       return user || undefined;
     } catch (error) {
       console.error('Error getting user:', error);
+      throw error;
+    }
+  }
+
+  async getAllUsers(): Promise<MongoUser[]> {
+    try {
+      const users = await this.users.find({}).toArray();
+      return users;
+    } catch (error) {
+      console.error('Error getting all users:', error);
       throw error;
     }
   }

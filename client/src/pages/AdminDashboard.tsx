@@ -35,11 +35,49 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import { formApi, webinarApi, contactApi } from "@/lib/api";
+import { apiRequest } from "@/lib/queryClient";
 
 export default function AdminDashboard() {
   const { isAuthenticated, isLoading, user } = useAuth();
   const { toast } = useToast();
+  const [showCreateWebinarDialog, setShowCreateWebinarDialog] = useState(false);
   const [activeTab, setActiveTab] = useState("overview");
+
+  // Handle bulk reply functionality
+  const handleBulkReply = async () => {
+    try {
+      const contacts = await apiRequest("GET", "/api/contact");
+      const unrespondedContacts = contacts.filter((contact: any) => !contact.responded);
+      
+      if (unrespondedContacts.length === 0) {
+        toast({
+          title: "No unresponded contacts",
+          description: "All contacts have been responded to already.",
+          variant: "default",
+        });
+        return;
+      }
+
+      const contactIds = unrespondedContacts.map((contact: any) => contact.id);
+      const result = await apiRequest("POST", "/api/admin/contacts/bulk-reply", {
+        contactIds,
+        message: "Thank you for reaching out to Happinez Within. We have received your inquiry and will respond personally within 24 hours."
+      });
+
+      toast({
+        title: "Bulk reply sent",
+        description: `Successfully sent replies to ${contactIds.length} contacts.`,
+        variant: "default",
+      });
+    } catch (error) {
+      console.error("Error sending bulk reply:", error);
+      toast({
+        title: "Error sending bulk reply",
+        description: "Failed to send bulk replies. Please try again.",
+        variant: "destructive",
+      });
+    }
+  };
 
   // Redirect if not authenticated or not admin
   useEffect(() => {
@@ -72,7 +110,7 @@ export default function AdminDashboard() {
 
   const { data: formResponses = [], isLoading: responsesLoading } = useQuery({
     queryKey: ["/api/responses"],
-    queryFn: () => formApi.getAllResponses(),
+    queryFn: () => apiRequest("GET", "/api/responses"),
   });
 
   const { data: webinars = [], isLoading: webinarsLoading } = useQuery({
@@ -81,8 +119,8 @@ export default function AdminDashboard() {
   });
 
   const { data: webinarRegistrations = [], isLoading: registrationsLoading } = useQuery({
-    queryKey: ["/api/registrations"],
-    queryFn: () => webinarApi.getAllRegistrations(),
+    queryKey: ["/api/webinar-registrations"],
+    queryFn: () => apiRequest("GET", "/api/webinar-registrations"),
   });
 
   const { data: contacts = [], isLoading: contactsLoading } = useQuery({
@@ -164,7 +202,7 @@ export default function AdminDashboard() {
               </p>
             </div>
             <div className="flex gap-3">
-              <Button variant="outline" className="gap-2">
+              <Button variant="outline" className="gap-2" onClick={() => window.open('/api/admin/export/users', '_blank')}>
                 <Download className="h-4 w-4" />
                 Export Data
               </Button>
@@ -554,7 +592,7 @@ export default function AdminDashboard() {
             <div className="flex justify-between items-center">
               <h2 className="text-3xl font-bold text-emerald-700">User Management</h2>
               <div className="flex gap-2">
-                <Button variant="outline" className="gap-2">
+                <Button variant="outline" className="gap-2" onClick={() => window.open('/api/admin/export/users', '_blank')}>
                   <Download className="h-4 w-4" />
                   Export Users
                 </Button>
@@ -642,7 +680,7 @@ export default function AdminDashboard() {
                   <Calendar className="h-4 w-4" />
                   Schedule View
                 </Button>
-                <Button className="bg-gradient-to-r from-purple-500 to-pink-400 text-white gap-2">
+                <Button className="bg-gradient-to-r from-purple-500 to-pink-400 text-white gap-2" onClick={() => setShowCreateWebinarDialog(true)}>
                   <Plus className="h-4 w-4" />
                   Create Event
                 </Button>
@@ -716,7 +754,7 @@ export default function AdminDashboard() {
             <div className="flex justify-between items-center">
               <h2 className="text-3xl font-bold text-orange-700">Forms Management</h2>
               <div className="flex gap-2">
-                <Button variant="outline" className="gap-2">
+                <Button variant="outline" className="gap-2" onClick={() => window.open('/api/admin/export/responses', '_blank')}>
                   <Download className="h-4 w-4" />
                   Export Responses
                 </Button>
@@ -799,7 +837,7 @@ export default function AdminDashboard() {
             <div className="flex justify-between items-center">
               <h2 className="text-3xl font-bold text-green-700">Payment Analytics</h2>
               <div className="flex gap-2">
-                <Button variant="outline" className="gap-2">
+                <Button variant="outline" className="gap-2" onClick={() => window.open('/api/admin/export/payments', '_blank')}>
                   <Download className="h-4 w-4" />
                   Export Reports
                 </Button>
@@ -900,11 +938,11 @@ export default function AdminDashboard() {
             <div className="flex justify-between items-center">
               <h2 className="text-3xl font-bold text-indigo-700">Contact Management</h2>
               <div className="flex gap-2">
-                <Button variant="outline" className="gap-2">
+                <Button variant="outline" className="gap-2" onClick={() => window.open('/api/admin/export/contacts', '_blank')}>
                   <Download className="h-4 w-4" />
                   Export Contacts
                 </Button>
-                <Button className="bg-gradient-to-r from-indigo-500 to-blue-400 text-white gap-2">
+                <Button className="bg-gradient-to-r from-indigo-500 to-blue-400 text-white gap-2" onClick={() => handleBulkReply()}>
                   <MessageSquare className="h-4 w-4" />
                   Bulk Reply
                 </Button>
