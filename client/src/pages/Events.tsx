@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "wouter";
+import { useTranslation } from 'react-i18next';
 import { 
   Calendar,
   Clock,
@@ -18,6 +19,7 @@ import { webinarApi } from "@/lib/api";
 import type { Webinar } from "@shared/schema";
 
 export default function Events() {
+  const { t } = useTranslation();
   const { data: webinars = [], isLoading } = useQuery<Webinar[]>({
     queryKey: ["/api/webinars"],
     queryFn: () => webinarApi.getAll(),
@@ -43,7 +45,7 @@ export default function Events() {
     return (
       <div className="min-h-screen py-8 flex items-center justify-center bg-gradient-to-br from-rose-50 via-pink-50 to-orange-50">
         <div className="loading-skeleton w-16 h-16 rounded-full"></div>
-        <p className="ml-4 text-slate-600">Loading events...</p>
+        <p className="ml-4 text-slate-600">{t('events.loading')}</p>
       </div>
     );
   }
@@ -77,22 +79,28 @@ export default function Events() {
         {/* Hero Section */}
         <section className="text-center mb-6">
           <h1 className="text-5xl font-bold mb-6 gradient-text" data-testid="events-hero-title">
-            Events & Activities
+            {t('events.hero.title')}
           </h1>
           <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-            Join our transformative experiences and connect with a community of growth-minded individuals
+            {t('events.hero.description')}
           </p>
           
           {/* Event Categories */}
           <div className="flex flex-wrap justify-center gap-3 mb-8">
-            {["All Events", "Workshops", "Webinars", "Retreats", "Group Sessions"].map((category) => (
+            {[
+              { key: "all_events", label: t('events.filters.all_events') },
+              { key: "workshops", label: t('events.filters.workshops') },
+              { key: "webinars", label: t('events.filters.webinars') },
+              { key: "retreats", label: t('events.filters.retreats') },
+              { key: "group_sessions", label: t('events.filters.group_sessions') }
+            ].map((category, index) => (
               <Button
-                key={category}
-                variant={category === "All Events" ? "default" : "outline"}
-                className={category === "All Events" ? "gradient-bg text-white" : ""}
-                data-testid={`filter-${category.toLowerCase().replace(' ', '-')}`}
+                key={category.key}
+                variant={index === 0 ? "default" : "outline"}
+                className={index === 0 ? "gradient-bg text-white" : ""}
+                data-testid={`filter-${category.key}`}
               >
-                {category}
+                {category.label}
               </Button>
             ))}
           </div>
@@ -101,7 +109,7 @@ export default function Events() {
         {/* Backend Created Events/Webinars */}
         {Array.isArray(webinars) && webinars.length > 0 && (
           <section className="mb-16">
-            <h2 className="text-3xl font-bold text-center mb-12 gradient-text">Upcoming Events</h2>
+            <h2 className="text-3xl font-bold text-center mb-12 gradient-text">{t('events.upcoming')}</h2>
             
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {webinars.map((webinar: Webinar) => (
@@ -125,10 +133,10 @@ export default function Events() {
                     {/* Overlay badges */}
                     <div className="absolute top-3 left-3 flex gap-2">
                       {webinar.isFeatured && (
-                        <Badge className="bg-pink-500 text-white shadow-lg">⭐ Featured</Badge>
+                        <Badge className="bg-pink-500 text-white shadow-lg">{t('events.featured')}</Badge>
                       )}
                       <Badge className="bg-primary text-primary-foreground shadow-lg">
-                        {webinar.isOnline ? 'Online' : 'In-Person'}
+                        {webinar.isOnline ? t('events.online') : t('events.in_person')}
                       </Badge>
                     </div>
                     <div className="absolute top-3 right-3">
@@ -173,7 +181,7 @@ export default function Events() {
                     </div>
                     
                     <Button className="w-full gradient-bg text-white shadow-lg hover:shadow-xl transition-all">
-                      {webinar.ctaButtonText || 'Register Now'}
+                      {webinar.ctaButtonText || t('events.register_now')}
                     </Button>
                   </CardContent>
                 </Card>
@@ -184,7 +192,7 @@ export default function Events() {
 
         {/* Recent Activities */}
         <section className="mb-16">
-          <h2 className="text-3xl font-bold text-center mb-12 gradient-text">Recent Activities</h2>
+          <h2 className="text-3xl font-bold text-center mb-12 gradient-text">{t('events.recent')}</h2>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {recentActivities.map((activity) => (
@@ -231,9 +239,9 @@ export default function Events() {
           <Card className="shadow-soft bg-gradient-to-r from-primary/5 to-secondary/5">
             <CardContent className="p-8">
               <div className="text-center mb-8">
-                <h2 className="text-3xl font-bold mb-4 gradient-text">Why Attend Our Events?</h2>
+                <h2 className="text-3xl font-bold mb-4 gradient-text">{t('events.benefits.title')}</h2>
                 <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                  Experience transformation in a supportive community environment
+                  {t('events.benefits.description')}
                 </p>
               </div>
               
@@ -242,9 +250,9 @@ export default function Events() {
                   <div className="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
                     <Users className="h-8 w-8 text-white" />
                   </div>
-                  <h3 className="text-xl font-semibold mb-3">Community Connection</h3>
+                  <h3 className="text-xl font-semibold mb-3">{t('events.benefits.community.title')}</h3>
                   <p className="text-muted-foreground">
-                    Connect with like-minded individuals on similar journeys of growth and transformation
+                    {t('events.benefits.community.description')}
                   </p>
                 </div>
                 
@@ -252,9 +260,9 @@ export default function Events() {
                   <div className="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
                     <Sparkles className="h-8 w-8 text-white" />
                   </div>
-                  <h3 className="text-xl font-semibold mb-3">Practical Techniques</h3>
+                  <h3 className="text-xl font-semibold mb-3">{t('events.benefits.techniques.title')}</h3>
                   <p className="text-muted-foreground">
-                    Learn hands-on healing methods and tools you can apply immediately in your daily life
+                    {t('events.benefits.techniques.description')}
                   </p>
                 </div>
                 
@@ -262,9 +270,9 @@ export default function Events() {
                   <div className="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
                     <CheckCircle className="h-8 w-8 text-white" />
                   </div>
-                  <h3 className="text-xl font-semibold mb-3">Lasting Impact</h3>
+                  <h3 className="text-xl font-semibold mb-3">{t('events.benefits.impact.title')}</h3>
                   <p className="text-muted-foreground">
-                    Experience profound shifts that continue to unfold long after the event ends
+                    {t('events.benefits.impact.description')}
                   </p>
                 </div>
               </div>

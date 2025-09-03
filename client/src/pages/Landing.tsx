@@ -399,49 +399,70 @@ export default function Landing() {
           </div>
           
           <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            {upcomingEvents.map((event: any, index: number) => (
-              <div key={event.id} className="glass-card rounded-3xl overflow-hidden glass-hover">
+            {upcomingEvents.map((webinar: any, index: number) => (
+              <div key={webinar.id} className="glass-card rounded-3xl overflow-hidden glass-hover">
                 <div className="aspect-video relative">
-                  <img
-                    src={event.image}
-                    alt={event.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <Badge className="glass-button text-white px-3 py-1">
-                      {event.type}
+                  {webinar.imagePath ? (
+                    <img 
+                      src={`/api/serve${webinar.imagePath}`} 
+                      alt={webinar.title}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex items-center justify-center h-full bg-gradient-to-br from-rose-200/30 to-orange-200/20">
+                      <div className="text-center text-slate-500">
+                        <Calendar className="h-12 w-12 mx-auto mb-2 opacity-50" />
+                        <p className="text-sm">Event Image</p>
+                      </div>
+                    </div>
+                  )}
+                  <div className="absolute top-4 left-4 flex gap-2">
+                    {webinar.isFeatured && (
+                      <Badge className="bg-pink-500/90 text-white px-3 py-1 backdrop-blur-sm">
+                        {t('events.featured')}
+                      </Badge>
+                    )}
+                    <Badge className="glass-button text-white px-3 py-1 backdrop-blur-sm">
+                      {webinar.isOnline ? t('events.online') : t('events.in_person')}
                     </Badge>
                   </div>
                   <div className="absolute top-4 right-4">
-                    <Badge className="bg-rose-500/90 text-white px-3 py-1 backdrop-blur-sm">
-                      {event.seatsLeft} {t('events.seats_left')}
+                    <Badge className="bg-green-600/90 text-white px-3 py-1 backdrop-blur-sm font-bold">
+                      {webinar.price}
                     </Badge>
                   </div>
                 </div>
                 <div className="p-6">
                   <h3 className="heading-secondary text-xl mb-3 text-slate-800">
-                    {event.title}
+                    {webinar.title}
                   </h3>
-                  <p className="text-body text-slate-600 mb-6">
-                    {event.description}
+                  <p className="text-body text-slate-600 mb-6 line-clamp-3">
+                    {webinar.description}
                   </p>
                   <div className="space-y-3 mb-6">
                     <div className="flex items-center text-sm text-slate-600">
                       <Calendar className="h-4 w-4 mr-3" />
-                      {event.date}
+                      {new Date(webinar.date).toLocaleDateString('en-US', { 
+                        weekday: 'long', 
+                        year: 'numeric', 
+                        month: 'long', 
+                        day: 'numeric' 
+                      })}
                     </div>
                     <div className="flex items-center text-sm text-slate-600">
                       <Clock className="h-4 w-4 mr-3" />
-                      {event.time}
+                      {webinar.duration} minutes duration
                     </div>
-                    <div className="flex items-center text-sm text-slate-600">
-                      <MapPin className="h-4 w-4 mr-3" />
-                      {event.location}
-                    </div>
+                    {webinar.location && (
+                      <div className="flex items-center text-sm text-slate-600">
+                        <MapPin className="h-4 w-4 mr-3" />
+                        {webinar.location}
+                      </div>
+                    )}
                   </div>
                   <Link href="/register">
-                    <Button className="w-full glass-button rounded-xl" data-testid={`event-register-${event.id}`}>
-                      {t('events.register')}
+                    <Button className="w-full glass-button rounded-xl" data-testid={`event-register-${webinar.id}`}>
+                      {webinar.ctaButtonText || t('events.register')}
                     </Button>
                   </Link>
                 </div>

@@ -2,6 +2,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "wouter";
+import { useTranslation } from 'react-i18next';
 import { 
   Star, 
   Users, 
@@ -28,6 +29,8 @@ import _61AfwCaSXfL__SY466_ from "@assets/61AfwCaSXfL._SY466_.jpg";
 import whatsappImage from "@assets/WhatsApp Image 2025-07-30 at 8.58.16 AM_1753947603288-C224xjkw_1756930719759.jpeg";
 
 export default function About() {
+  const { t } = useTranslation();
+  
   return (
     <div className="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-orange-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 py-3">
       {/* Enhanced Floating Spheres Background */}
@@ -62,16 +65,16 @@ export default function About() {
             <div className="text-center mb-16">
               <div className="inline-block mb-6">
                 <Badge className="px-6 py-2 bg-gradient-to-r from-rose-100 to-orange-100 text-slate-700 border border-rose-200 text-lg font-semibold">
-                  ✨ The Journey of Transformation
+                  {t('about.hero.badge')}
                 </Badge>
               </div>
               <h1 className="text-6xl lg:text-7xl font-bold mb-8 leading-tight">
                 <span className="bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">
-                  Tushar Mehta
+                  {t('about.hero.title')}
                 </span>
               </h1>
               <p className="text-2xl text-slate-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-                A compassionate guide transforming lives through ancient wisdom and modern healing
+                {t('about.hero.description')}
               </p>
             </div>
 
@@ -91,12 +94,12 @@ export default function About() {
                 </div>
                 
                 <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent">
-                  Founder of Happinez Within
+                  {t('about.hero.founder')}
                 </h2>
                 <div className="space-y-4 mb-8">
-                  <p className="text-xl font-semibold text-slate-700">Life Coach • Spiritual Healer • Published Author</p>
+                  <p className="text-xl font-semibold text-slate-700">{t('about.hero.roles')}</p>
                   <p className="text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
-                    A compassionate guide, mentor, and healer dedicated to helping people rediscover peace, love, and harmony within themselves and their relationships. Blending spiritual insight with practical tools to dissolve inner blocks and live with clarity and purpose.
+                    {t('about.hero.intro')}
                   </p>
                 </div>
                 
@@ -104,13 +107,13 @@ export default function About() {
                 <div className="glass-card rounded-2xl p-8 mb-8 bg-gradient-to-r from-rose-50 to-orange-50 border border-rose-200">
                   <Quote className="h-12 w-12 text-rose-500 mx-auto mb-4" />
                   <p className="text-2xl italic font-medium bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent">
-                    "Understanding heals and love sustains."
+                    "{t('about.hero.quote')}"
                   </p>
                 </div>
                 
                 {/* Credentials */}
                 <div className="flex flex-wrap justify-center gap-3">
-                  {['Life Coach', 'Relationship Coach', 'Spiritual Healer', 'Published Author', 'Meditation Guide'].map((credential, index) => (
+                  {t('about.hero.credentials', { returnObjects: true }).map((credential, index) => (
                     <span key={index} className="px-4 py-2 bg-gradient-to-r from-rose-100 to-orange-100 text-sm font-medium text-slate-700 rounded-full border border-rose-200">
                       {credential}
                     </span>
@@ -125,10 +128,10 @@ export default function About() {
         <section className="py-20 mb-16">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">
-              A Journey of Healing and Transformation
+              {t('about.journey.title')}
             </h2>
             <p className="text-xl text-slate-600 max-w-4xl mx-auto leading-relaxed">
-              Guided by the belief that understanding heals and love sustains, Tushar's coaching philosophy is both compassionate and disciplined
+              {t('about.journey.description')}
             </p>
           </div>
 
@@ -137,21 +140,21 @@ export default function About() {
               <div className="text-center mb-8">
                 <Heart className="h-16 w-16 text-rose-500 mx-auto mb-6" />
                 <h3 className="text-3xl font-bold mb-6 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent">
-                  Compassionate Guide and Healer
+                  {t('about.journey.subtitle')}
                 </h3>
               </div>
               
               <div className="space-y-6 text-lg text-slate-600 leading-relaxed">
                 <p>
-                  Tushar Mehta is a Life & Relationship Coach and the founder of Happinez Within, a heart-centered platform dedicated to healing, growth, and conscious relationships. Blending spiritual insight with practical tools, Tushar guides individuals, couples, families, students, and professionals to dissolve inner blocks, strengthen relationships, and live with clarity and purpose.
+                  {t('about.journey.content1')}
                 </p>
                 
                 <p>
-                  He listens deeply, reflects patterns without judgment, and translates complex spiritual concepts into easy, everyday practices—breathwork, intention setting, mindful communication, journaling prompts, and subtle shifts in routine that create measurable change.
+                  {t('about.journey.content2')}
                 </p>
                 
                 <p>
-                  His sessions are known for their warmth, clarity, and the quiet confidence they instill. Tushar's work spans relationship harmony (marital alignment, separation & reconciliation decisions, family dynamics), student mentoring (focus, habits, exam anxiety, career clarity), emotional well-being (anxiety, stress, grief, self-esteem), and professional life (employer–employee alignment, work culture, values-led leadership).
+                  {t('about.journey.content3')}
                 </p>
               </div>
 
@@ -160,23 +163,23 @@ export default function About() {
                 {[
                   {
                     icon: Sparkles,
-                    title: "Every individual has the power to transform their life",
-                    description: "Drawing on years of personal practice and study, integrating Cosmic Healing principles and Quantum Manifestation processes with practical coaching methods"
+                    title: t('about.journey.principles.title1'),
+                    description: t('about.journey.principles.desc1')
                   },
                   {
                     icon: Heart,
-                    title: "Understanding begins with compassionate listening",
-                    description: "Sessions known for their warmth, clarity, and the quiet confidence they instill in every client's transformation journey"
+                    title: t('about.journey.principles.title2'),
+                    description: t('about.journey.principles.desc2')
                   },
                   {
                     icon: Target,
-                    title: "Holistic healing addresses mind, body, and spirit",
-                    description: "Comprehensive approach to emotional well-being, relationship harmony, and spiritual growth for all ages and backgrounds"
+                    title: t('about.journey.principles.title3'),
+                    description: t('about.journey.principles.desc3')
                   },
                   {
                     icon: Brain,
-                    title: "Practical wisdom for everyday transformation",
-                    description: "Translating complex spiritual concepts into easy, everyday practices that create measurable positive change"
+                    title: t('about.journey.principles.title4'),
+                    description: t('about.journey.principles.desc4')
                   }
                 ].map((principle, index) => (
                   <div key={index} className="flex items-start gap-4 p-6 bg-white/50 rounded-2xl border border-rose-100">
@@ -198,10 +201,10 @@ export default function About() {
         <section className="py-20 mb-16">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">
-              Professional Expertise & Offerings
+              {t('about.expertise.title')}
             </h2>
             <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-              Decades of experience in holistic healing, life coaching, and spiritual guidance
+              {t('about.expertise.description')}
             </p>
           </div>
 
@@ -210,25 +213,25 @@ export default function About() {
             {[
               {
                 icon: BookOpen,
-                title: "Full Life Report",
-                subtitle: "Integrated Assessment",
-                description: "Integrated 6-science assessment combining Aura Scanning, Chakra Analysis, Astrology, Palmistry, Face Reading, and NLP with personalized action plan.",
+                title: t('about.expertise.services.life_report.title'),
+                subtitle: t('about.expertise.services.life_report.subtitle'),
+                description: t('about.expertise.services.life_report.description'),
                 color: "from-rose-500 to-pink-500",
                 bgColor: "from-rose-50 to-pink-50"
               },
               {
                 icon: Zap,
-                title: "Chakra & Aura Healing",
-                subtitle: "Energy Restoration",
-                description: "Guided meditations, energy hygiene practices, and cosmic healing principles to restore balance and vitality.",
+                title: t('about.expertise.services.chakra_healing.title'),
+                subtitle: t('about.expertise.services.chakra_healing.subtitle'),
+                description: t('about.expertise.services.chakra_healing.description'),
                 color: "from-pink-500 to-orange-500",
                 bgColor: "from-pink-50 to-orange-50"
               },
               {
                 icon: Heart,
-                title: "Relationship & Life Coaching",
-                subtitle: "Conscious Growth",
-                description: "Clarity, communication, and alignment coaching for individuals, couples, families, and professionals seeking conscious relationships.",
+                title: t('about.expertise.services.life_coaching.title'),
+                subtitle: t('about.expertise.services.life_coaching.subtitle'),
+                description: t('about.expertise.services.life_coaching.description'),
                 color: "from-orange-500 to-rose-500",
                 bgColor: "from-orange-50 to-rose-50"
               }
@@ -254,14 +257,14 @@ export default function About() {
           <div className="glass-card rounded-3xl p-12 text-center bg-gradient-to-r from-rose-50 via-pink-50 to-orange-50 border border-rose-200 max-w-4xl mx-auto mt-16">
             <Sparkles className="h-16 w-16 text-rose-500 mx-auto mb-6" />
             <h3 className="text-3xl font-bold mb-6 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent">
-              The Happinez Within Philosophy
+              {t('about.expertise.philosophy.title')}
             </h3>
             <p className="text-lg text-slate-600 leading-relaxed mb-8">
-              What sets Tushar apart is his unwavering belief that healing starts from within. He inspires clients to embrace their own power, build stronger relationships, and live with clarity and compassion. Through this approach, countless individuals have transformed pain into peace, confusion into clarity, and longing into love.
+              {t('about.expertise.philosophy.description')}
             </p>
             <div className="glass-card rounded-2xl p-6 bg-gradient-to-r from-rose-100 to-orange-100 border border-rose-200">
               <p className="text-lg italic font-medium text-slate-700">
-                "When he is not coaching, writing, or designing healing programs, Tushar enjoys contemplative study, meaningful conversations, and curating practices that make inner work approachable for all ages—from kids to retired individuals. His north star is simple: heal within, relate with grace, and grow with purpose."
+                "{t('about.expertise.philosophy.quote')}"
               </p>
             </div>
           </div>
@@ -272,10 +275,10 @@ export default function About() {
         <section className="py-20 mb-16">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">
-              Published Works
+              {t('about.books.title')}
             </h2>
             <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-              Transformative books that guide readers on their journey of self-discovery and emotional healing
+              {t('about.books.description')}
             </p>
           </div>
 
@@ -292,22 +295,22 @@ export default function About() {
                   />
                 </div>
                 <h3 className="text-2xl font-bold mb-2 bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent">
-                  Echoes of Being Understood
+                  {t('about.books.book1.title')}
                 </h3>
-                <p className="text-lg font-semibold text-slate-700 mb-4">Inner Voice of Heart</p>
+                <p className="text-lg font-semibold text-slate-700 mb-4">{t('about.books.book1.subtitle')}</p>
                 <Badge className="px-4 py-2 bg-gradient-to-r from-green-500 to-emerald-500 text-white text-sm font-medium">
-                  📖 Available Now
+                  {t('about.books.book1.available')}
                 </Badge>
               </div>
               <p className="text-slate-600 leading-relaxed mb-8 text-center">
-                "More than a book—it's a mirror for the heart." Real-life lessons on love, empathy, and the transformative power of truly being heard and understood. This profound work guides readers toward deeper self-awareness and meaningful connections.
+                {t('about.books.book1.description')}
               </p>
               <div className="text-center space-x-4">
                 <Button className="bg-gradient-to-r from-rose-500 to-pink-500 text-white px-6 py-3 rounded-full hover:shadow-lg transition-all duration-300">
-                  📚 Buy on Amazon
+                  {t('about.books.book1.buy_amazon')}
                 </Button>
                 <Button variant="outline" className="border-2 border-rose-300 text-slate-700 px-6 py-3 rounded-full hover:bg-rose-50 transition-all duration-300">
-                  📱 Buy on Flipkart
+                  {t('about.books.book1.buy_flipkart')}
                 </Button>
               </div>
             </div>
@@ -324,15 +327,15 @@ export default function About() {
                   />
                 </div>
                 <h3 className="text-2xl font-bold mb-2 bg-gradient-to-r from-pink-600 to-orange-600 bg-clip-text text-transparent">
-                  Somebody Understands Me
+                  {t('about.books.book2.title')}
                 </h3>
-                <p className="text-lg font-semibold text-slate-700 mb-4">Inner Voice of Heart</p>
+                <p className="text-lg font-semibold text-slate-700 mb-4">{t('about.books.book2.subtitle')}</p>
                 <Badge className="px-4 py-2 bg-gradient-to-r from-green-500 to-emerald-500 text-white text-sm font-medium">
-                  📖 Available Now
+                  {t('about.books.book2.available')}
                 </Badge>
               </div>
               <p className="text-slate-600 leading-relaxed mb-8 text-center">
-                A collection of short stories exploring human connection, empathy, and the universal longing to be truly seen. The book reflects the same ethos he brings to his sessions: an insistence on kindness, self-verification, and conscious communication.
+                {t('about.books.book2.description')}
               </p>
               <div className="text-center">
                 <a href="https://www.amazon.com/dp/1965413935" target="_blank" rel="noopener noreferrer">
@@ -344,9 +347,9 @@ export default function About() {
               
               {/* Gujarati Edition Info */}
               <div className="mt-6 glass-card rounded-2xl p-4 bg-gradient-to-r from-orange-100 to-pink-100 border border-orange-200">
-                <p className="text-sm font-semibold text-slate-700 mb-2">Also Available:</p>
+                <p className="text-sm font-semibold text-slate-700 mb-2">{t('about.books.book2.gujarati_note')}</p>
                 <p className="text-sm text-slate-600">
-                  <span className="font-medium">કોઈ તો સમજો મને (Koi To Samjo Mane)</span> - Gujarati edition bringing the message of understanding and empathy to the Gujarati-speaking community.
+                  <span className="font-medium">{t('about.books.book2.subtitle')}</span> - {t('about.books.book2.gujarati_desc')}
                 </p>
               </div>
             </div>

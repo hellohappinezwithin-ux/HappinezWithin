@@ -117,6 +117,212 @@
     "cancel": "Cancel",
     "required": "Required"
   },
+  "about": {
+    "hero": {
+      "badge": "✨ The Journey of Transformation",
+      "title": "Tushar Mehta",
+      "description": "A compassionate guide transforming lives through ancient wisdom and modern healing",
+      "founder": "Founder of Happinez Within",
+      "roles": "Life Coach • Spiritual Healer • Published Author",
+      "intro": "A compassionate guide, mentor, and healer dedicated to helping people rediscover peace, love, and harmony within themselves and their relationships. Blending spiritual insight with practical tools to dissolve inner blocks and live with clarity and purpose.",
+      "quote": "Understanding heals and love sustains.",
+      "credentials": ["Life Coach", "Relationship Coach", "Spiritual Healer", "Published Author", "Meditation Guide"]
+    },
+    "journey": {
+      "title": "A Journey of Healing and Transformation",
+      "description": "Guided by the belief that understanding heals and love sustains, Tushar's coaching philosophy is both compassionate and disciplined",
+      "subtitle": "Compassionate Guide and Healer",
+      "content1": "Tushar Mehta is a Life & Relationship Coach and the founder of Happinez Within, a heart-centered platform dedicated to healing, growth, and conscious relationships. Blending spiritual insight with practical tools, Tushar guides individuals, couples, families, students, and professionals to dissolve inner blocks, strengthen relationships, and live with clarity and purpose.",
+      "content2": "He listens deeply, reflects patterns without judgment, and translates complex spiritual concepts into easy, everyday practices—breathwork, intention setting, mindful communication, journaling prompts, and subtle shifts in routine that create measurable change.",
+      "content3": "His sessions are known for their warmth, clarity, and the quiet confidence they instill. Tushar's work spans relationship harmony (marital alignment, separation & reconciliation decisions, family dynamics), student mentoring (focus, habits, exam anxiety, career clarity), emotional well-being (anxiety, stress, grief, self-esteem), and professional life (employer–employee alignment, work culture, values-led leadership).",
+      "principles": {
+        "title1": "Every individual has the power to transform their life",
+        "desc1": "Drawing on years of personal practice and study, integrating Cosmic Healing principles and Quantum Manifestation processes with practical coaching methods",
+        "title2": "Understanding begins with compassionate listening",
+        "desc2": "Sessions known for their warmth, clarity, and the quiet confidence they instill in every client's transformation journey",
+        "title3": "Holistic healing addresses mind, body, and spirit",
+        "desc3": "Comprehensive approach to emotional well-being, relationship harmony, and spiritual growth for all ages and backgrounds",
+        "title4": "Practical wisdom for everyday transformation",
+        "desc4": "Translating complex spiritual concepts into easy, everyday practices that create measurable positive change"
+      }
+    },
+    "expertise": {
+      "title": "Professional Expertise & Offerings",
+      "description": "Decades of experience in holistic healing, life coaching, and spiritual guidance",
+      "services": {
+        "life_report": {
+          "title": "Full Life Report",
+          "subtitle": "Integrated Assessment",
+          "description": "Integrated 6-science assessment combining Aura Scanning, Chakra Analysis, Astrology, Palmistry, Face Reading, and NLP with personalized action plan."
+        },
+        "chakra_healing": {
+          "title": "Chakra & Aura Healing",
+          "subtitle": "Energy Restoration",
+          "description": "Guided meditations, energy hygiene practices, and cosmic healing principles to restore balance and vitality."
+        },
+        "life_coaching": {
+          "title": "Relationship & Life Coaching",
+          "subtitle": "Conscious Growth",
+          "description": "Clarity, communication, and alignment coaching for individuals, couples, families, and professionals seeking conscious relationships."
+        }
+      },
+      "philosophy": {
+        "title": "The Happinez Within Philosophy",
+        "description": "What sets Tushar apart is his unwavering belief that healing starts from within. He inspires clients to embrace their own power, build stronger relationships, and live with clarity and compassion. Through this approach, countless individuals have transformed pain into peace, confusion into clarity, and longing into love.",
+        "quote": "When he is not coaching, writing, or designing healing programs, Tushar enjoys contemplative study, meaningful conversations, and curating practices that make inner work approachable for all ages—from kids to retired individuals. His north star is simple: heal within, relate with grace, and grow with purpose."
+      }
+    },
+    "books": {
+      "title": "Published Works & Wisdom",
+      "description": "Beyond coaching, Tushar shares wisdom through transformative books that guide readers to deeper understanding",
+      "book1": {
+        "title": "Echoes of Being Understood",
+        "subtitle": "Inner Voice of Heart",
+        "description": "\"More than a book—it's a mirror for the heart.\" Real-life lessons on love, empathy, and the transformative power of truly being heard and understood. This profound work guides readers toward deeper self-awareness and meaningful connections.",
+        "available": "📖 Available Now",
+        "buy_amazon": "📚 Buy on Amazon",
+        "buy_flipkart": "📱 Buy on Flipkart"
+      },
+      "book2": {
+        "title": "Somebody Understands Me",
+        "subtitle": "કોઈ તો સમજો મને (Koi To Samjo Mane)",
+        "description": "A collection of short stories exploring human connection, empathy, and the universal longing to be truly seen. The book reflects the same ethos he brings to his sessions: an insistence on kindness, self-verification, and conscious communication.",
+        "available": "📖 Available Now",
+        "gujarati_note": "Also Available:",
+        "gujarati_desc": "Gujarati edition bringing the message of understanding and empathy to the Gujarati-speaking community."
+      }
+    }
+  },
+  "contact": {
+    "hero": {
+      "badge": "✨ Let's Connect",
+      "title_part1": "Start Your",
+      "title_part2": "Transformation",
+      "description": "Ready to begin your healing journey? We're here to guide and support you every step of the way with compassion, wisdom, and personalized care.",
+      "whatsapp_btn": "Quick WhatsApp Chat",
+      "call_btn": "Call Now",
+      "trust_indicators": {
+        "lives": "10,000+ Lives Transformed",
+        "response": "24hr Response Time",
+        "reach": "Global Reach"
+      }
+    },
+    "connection_methods": {
+      "title": "Choose Your Connection",
+      "description": "Multiple ways to reach out and begin your transformation journey",
+      "whatsapp": {
+        "title": "WhatsApp Chat",
+        "description": "Quick consultations and immediate support. Get instant responses to your questions.",
+        "badge": "⚡ Instant Response",
+        "button": "Start Chat"
+      },
+      "phone": {
+        "title": "Direct Call",
+        "description": "Personal conversation with Tushar. Schedule consultations and get detailed guidance.",
+        "badge": "📞 +1 470 501 8240",
+        "button": "Call Now"
+      },
+      "email": {
+        "title": "Email Support",
+        "description": "Detailed inquiries and comprehensive information. Perfect for complex questions.",
+        "badge": "📧 24hr Response",
+        "button": "Send Email"
+      }
+    },
+    "availability": {
+      "title": "When We're Available",
+      "weekdays": "Monday - Saturday",
+      "weekdays_time": "9:00 AM - 8:00 PM IST",
+      "sunday": "Sunday",
+      "sunday_time": "10:00 AM - 6:00 PM IST",
+      "global_note": "🌍 Global Reach: We accommodate different time zones for international clients"
+    },
+    "social": {
+      "title": "Follow Our Journey",
+      "platforms": {
+        "facebook": "Facebook",
+        "instagram": "Instagram",
+        "youtube": "YouTube",
+        "linkedin": "LinkedIn"
+      }
+    },
+    "form": {
+      "title": "Send a Message",
+      "description": "Share your story with us. Every transformation begins with a conversation.",
+      "full_name": "Full Name *",
+      "email": "Email Address *",
+      "message": "Your Message *",
+      "message_placeholder": "Tell us about your challenges, questions, or how we can help you on your transformation journey...",
+      "send_button": "Send Message",
+      "sending": "Sending...",
+      "response_note": "We typically respond within 24 hours. For immediate assistance,",
+      "whatsapp_link": "WhatsApp us"
+    },
+    "faq": {
+      "title": "Common Questions",
+      "description": "Everything you need to know about starting your transformation journey",
+      "questions": {
+        "q1": {
+          "question": "How quickly can I schedule a consultation?",
+          "answer": "Most consultations can be scheduled within 2-3 days. For urgent matters, we offer same-day availability via WhatsApp consultation."
+        },
+        "q2": {
+          "question": "Are online sessions as effective as in-person?",
+          "answer": "Yes, our online sessions are equally powerful. Energy healing and coaching transcend physical boundaries, and many clients prefer the comfort of their own space."
+        },
+        "q3": {
+          "question": "What languages do you offer sessions in?",
+          "answer": "Sessions are available in English, Hindi, and Gujarati to ensure you're comfortable expressing yourself in your preferred language."
+        },
+        "q4": {
+          "question": "Is there support after sessions?",
+          "answer": "Yes, we provide follow-up support via WhatsApp for questions and guidance between sessions to ensure continuous progress."
+        }
+      }
+    }
+  },
+  "events": {
+    "title": "Transformative Events & Experiences",
+    "description": "Join our healing community and experience profound transformation through workshops, webinars, and group sessions",
+    "hero": {
+      "title": "Events & Activities",
+      "description": "Join our transformative experiences and connect with a community of growth-minded individuals"
+    },
+    "filters": {
+      "all_events": "All Events",
+      "workshops": "Workshops",
+      "webinars": "Webinars",
+      "retreats": "Retreats",
+      "group_sessions": "Group Sessions"
+    },
+    "upcoming": "Upcoming Events",
+    "recent": "Recent Activities",
+    "benefits": {
+      "title": "Why Attend Our Events?",
+      "description": "Experience transformation in a supportive community environment",
+      "community": {
+        "title": "Community Connection",
+        "description": "Connect with like-minded individuals on similar journeys of growth and transformation"
+      },
+      "techniques": {
+        "title": "Practical Techniques",
+        "description": "Learn hands-on healing methods and tools you can apply immediately in your daily life"
+      },
+      "impact": {
+        "title": "Lasting Impact",
+        "description": "Experience profound shifts that continue to unfold long after the event ends"
+      }
+    },
+    "online": "Online",
+    "in_person": "In-Person",
+    "featured": "⭐ Featured",
+    "register_now": "Register Now",
+    "register": "Register Now",
+    "join_webinar": "Join Free Webinar",
+    "view_all": "View All Events",
+    "seats_left": "seats left",
+    "loading": "Loading events..."
+  },
   "common": {
     "loading": "Loading...",
     "error": "Error occurred",
