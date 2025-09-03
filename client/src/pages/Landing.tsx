@@ -460,7 +460,7 @@ export default function Landing() {
                       </div>
                     )}
                   </div>
-                  <Link href="/register">
+                  <Link href={`/register?webinarId=${webinar.id}&type=webinar`}>
                     <Button className="w-full glass-button rounded-xl" data-testid={`event-register-${webinar.id}`}>
                       {webinar.ctaButtonText || t('events.register')}
                     </Button>

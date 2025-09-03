@@ -169,9 +169,11 @@ export default function Events() {
                       )}
                     </div>
                     
-                    <Button className="w-full gradient-bg text-white shadow-lg hover:shadow-xl transition-all">
-                      {webinar.ctaButtonText || t('events.register_now')}
-                    </Button>
+                    <Link href={`/register?webinarId=${webinar.id}&type=webinar`}>
+                      <Button className="w-full gradient-bg text-white shadow-lg hover:shadow-xl transition-all">
+                        {webinar.ctaButtonText || t('events.register_now')}
+                      </Button>
+                    </Link>
                   </CardContent>
                 </Card>
               ))}

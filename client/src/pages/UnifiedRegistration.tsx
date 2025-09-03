@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useLocation } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -16,6 +16,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, ArrowRight, Calendar, Clock, MapPin, User, Mail, Phone, Globe } from "lucide-react";
+import { webinarApi } from "@/lib/api";
 
 // Form validation schema
 const baseSchema = z.object({
@@ -72,10 +73,31 @@ export default function UnifiedRegistration() {
   const { toast } = useToast();
   const [, setLocation] = useLocation();
   const [registrationType, setRegistrationType] = useState<"consultancy" | "webinar" | "course">("webinar");
+  const [selectedWebinarId, setSelectedWebinarId] = useState<string | null>(null);
 
-  // Scroll to top when component mounts
+  // Fetch webinars to show selected webinar details
+  const { data: webinars = [] } = useQuery({
+    queryKey: ["/api/webinars"],
+    queryFn: () => webinarApi.getAll(),
+    enabled: registrationType === "webinar"
+  });
+
+  const selectedWebinar = webinars.find((w: any) => w.id === selectedWebinarId);
+
+  // Read URL parameters and scroll to top when component mounts
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    
+    const urlParams = new URLSearchParams(window.location.search);
+    const typeParam = urlParams.get('type');
+    const webinarIdParam = urlParams.get('webinarId');
+    
+    if (typeParam) {
+      setRegistrationType(typeParam as "consultancy" | "webinar" | "course");
+    }
+    if (webinarIdParam) {
+      setSelectedWebinarId(webinarIdParam);
+    }
   }, []);
 
   const form = useForm<UnifiedFormData>({
@@ -102,7 +124,8 @@ export default function UnifiedRegistration() {
 
       const requestData = {
         registrationType: data.registrationType,
-        userData: userData
+        userData: userData,
+        webinarId: selectedWebinarId
       };
 
       const response = await fetch("/api/unified-registration", {
@@ -197,6 +220,44 @@ export default function UnifiedRegistration() {
             </p>
           </div>
         </div>
+
+        {/* Selected Webinar Display */}
+        {selectedWebinar && (
+          <Card className="shadow-lg border-0 bg-gradient-to-r from-rose-50 to-orange-50 mb-6">
+            <CardContent className="p-6">
+              <div className="flex items-center gap-4">
+                {selectedWebinar.imagePath && (
+                  <img 
+                    src={selectedWebinar.imagePath} 
+                    alt={selectedWebinar.title}
+                    className="w-20 h-20 rounded-lg object-cover"
+                  />
+                )}
+                <div className="flex-1">
+                  <h3 className="text-xl font-semibold text-rose-800 mb-1">
+                    {selectedWebinar.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 mb-2">
+                    {selectedWebinar.shortDescription}
+                  </p>
+                  <div className="flex items-center gap-4 text-sm text-slate-500">
+                    <div className="flex items-center gap-1">
+                      <Calendar className="h-4 w-4" />
+                      {new Date(selectedWebinar.date).toLocaleDateString()}
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Clock className="h-4 w-4" />
+                      {selectedWebinar.duration} min
+                    </div>
+                    <div className="font-semibold text-green-600">
+                      {selectedWebinar.price}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         <Card className="shadow-2xl border-0 bg-white/95 backdrop-blur-sm overflow-hidden">
           <CardHeader className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-8">
