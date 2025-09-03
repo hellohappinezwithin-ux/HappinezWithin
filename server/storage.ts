@@ -1099,9 +1099,19 @@ class DatabaseStorage implements IStorage {
   }
 
   async updateService(id: string, updates: Partial<InsertService>): Promise<Service> {
+    // Remove timestamp fields that could cause issues
+    const cleanUpdates = { ...updates };
+    delete cleanUpdates.createdAt;
+    delete cleanUpdates.updatedAt;
+    delete cleanUpdates.id;
+    delete cleanUpdates.createdBy;
+    
     const [service] = await db
       .update(services)
-      .set({ ...updates, updatedAt: new Date() })
+      .set({ 
+        ...cleanUpdates, 
+        updatedAt: new Date()
+      })
       .where(eq(services.id, id))
       .returning();
     return service;
