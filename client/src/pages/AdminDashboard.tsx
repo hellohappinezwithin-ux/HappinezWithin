@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { Users, Video, FileText, DollarSign, Plus, Calendar, Download, Eye, Edit, MessageSquare, ChevronLeft, ChevronRight } from "lucide-react";
+import { Users, Video, FileText, DollarSign, Plus, Calendar, Download, Eye, Edit, MessageSquare, ChevronLeft, ChevronRight, Filter } from "lucide-react";
 import { formApi, webinarApi, contactApi } from "@/lib/api";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 
@@ -24,6 +24,13 @@ export default function AdminDashboard() {
   const [showCreateUserDialog, setShowCreateUserDialog] = useState(false);
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [activeTab, setActiveTab] = useState("overview");
+  const [showFilters, setShowFilters] = useState(false);
+  const [filters, setFilters] = useState({
+    formType: 'all',
+    dateFrom: '',
+    dateTo: '',
+    search: ''
+  });
   
   // Form states
   const [newUser, setNewUser] = useState({
@@ -47,14 +54,22 @@ export default function AdminDashboard() {
   // Data queries
   const { data: forms = [] } = useQuery({
     queryKey: ["/api/forms"],
-    queryFn: () => formApi.getAll(),
+    queryFn: async () => {
+      try {
+        const data = await formApi.getAll();
+        return Array.isArray(data) ? data : [];
+      } catch (error) {
+        console.error("Error fetching forms:", error);
+        return [];
+      }
+    },
   });
 
   const { data: formResponses = [] } = useQuery({
-    queryKey: ["/api/responses"],
+    queryKey: ["/api/unified-registrations"],
     queryFn: async () => {
       try {
-        const response = await apiRequest("/api/responses");
+        const response = await apiRequest("/api/unified-registrations");
         const data = await response.json();
         return Array.isArray(data) ? data : [];
       } catch (error) {
@@ -87,6 +102,109 @@ export default function AdminDashboard() {
     queryKey: ["/api/contact"],
     queryFn: () => contactApi.getAll()
   });
+
+  // Filter form responses
+  const filteredResponses = formResponses.filter((response: any) => {
+    const formData = JSON.parse(response.formData || '{}');
+    const submitDate = new Date(response.submittedAt);
+    const searchTerm = filters.search.toLowerCase();
+    
+    // Form type filter
+    if (filters.formType !== 'all') {
+      const responseType = response.type || 'unknown';
+      if (filters.formType !== responseType) return false;
+    }
+    
+    // Date range filter
+    if (filters.dateFrom && submitDate < new Date(filters.dateFrom)) return false;
+    if (filters.dateTo && submitDate > new Date(filters.dateTo + 'T23:59:59')) return false;
+    
+    // Search filter
+    if (filters.search) {
+      const searchableText = `${formData.fullName || ''} ${formData.email || ''} ${formData.phone || ''} ${response.formId || ''}`.toLowerCase();
+      if (!searchableText.includes(searchTerm)) return false;
+    }
+    
+    return true;
+  });
+
+  // Payment status helper
+  const getPaymentStatus = (response: any) => {
+    const formData = JSON.parse(response.formData || '{}');
+    if (formData.paymentStatus) return formData.paymentStatus;
+    if (response.type === 'consultancy' && formData.preferredSessionType) {
+      return formData.preferredSessionType.includes('Free') ? 'Free' : 'Pending';
+    }
+    return 'Free';
+  };
+
+  // Payment amount helper
+  const getPaymentAmount = (response: any) => {
+    const formData = JSON.parse(response.formData || '{}');
+    if (formData.amount) return `₹${formData.amount}`;
+    if (response.type === 'consultancy' && formData.preferredSessionType) {
+      if (formData.preferredSessionType.includes('₹')) {
+        const match = formData.preferredSessionType.match(/₹(\d+)/); 
+        return match ? `₹${match[1]}` : '₹0';
+      }
+    }
+    return '₹0';
+  };
+
+  // Export functionality
+  const exportAllData = () => {
+    const csvData = filteredResponses.map((response: any, index: number) => {
+      const formData = JSON.parse(response.formData || '{}');
+      return {
+        'Row#': index + 1,
+        'Form Type': response.type || 'Unknown',
+        'Form ID': response.formId || '-',
+        'Full Name': formData.fullName || '-',
+        'Email': formData.email || '-',
+        'Phone': formData.phone || '-',
+        'Age': formData.age || '-',
+        'Gender': formData.gender || '-',
+        'City': formData.city || '-',
+        'Occupation': formData.occupation || '-',
+        'Experience': formData.meditationExperience || formData.previousExperience || '-',
+        'Session Type': formData.preferredSessionType || '-',
+        'Concern Category': formData.concernCategory || '-',
+        'Availability': formData.availability || '-',
+        'Expectations': formData.expectations || '-',
+        'Questions': formData.specificQuestions || '-',
+        'How Found': formData.howDidYouFindUs || '-',
+        'Emergency Contact': formData.emergencyContact || '-',
+        'Medical History': formData.medicalHistory || '-',
+        'Reason for Joining': formData.reasonForJoining || '-',
+        'Special Requirements': formData.specialRequirements || '-',
+        'Communication Preference': formData.communicationPreference || '-',
+        'Profile Photo': formData.profilePhoto || '-',
+        'Consent': formData.consent ? 'Yes' : 'No',
+        'Payment Status': getPaymentStatus(response),
+        'Amount': getPaymentAmount(response),
+        'Submitted Date': new Date(response.submittedAt).toLocaleDateString()
+      };
+    });
+    
+    if (csvData.length === 0) {
+      toast({
+        title: "No data to export",
+        description: "There are no form responses to export.",
+        variant: "destructive"
+      });
+      return;
+    }
+    
+    const csvContent = "data:text/csv;charset=utf-8," 
+      + [Object.keys(csvData[0]).join(',')]
+        .concat(csvData.map(row => Object.values(row).map(val => `"${val}"`).join(',')))
+        .join('\n');
+    
+    const link = document.createElement('a');
+    link.setAttribute('href', encodeURI(csvContent));
+    link.setAttribute('download', `happinez-within-responses-${new Date().toISOString().split('T')[0]}.csv`);
+    link.click();
+  };
 
   // Handlers
   const handleCreateUser = async () => {
@@ -432,16 +550,12 @@ export default function AdminDashboard() {
                   </div>
                   <div className="space-y-4">
                     {Array.isArray(forms) ? forms.map((form: any) => (
-                      <div key={form.id} className="flex items-center justify-between p-4 border rounded-lg">
+                      <div key={form.id} className="p-4 border rounded-lg">
                         <div>
                           <h3 className="font-medium">{form.title}</h3>
                           <p className="text-sm text-gray-600">{form.description}</p>
                           <p className="text-xs text-gray-500">Form ID: {form.id}</p>
                         </div>
-                        <Button variant="outline" size="sm">
-                          <Eye className="h-4 w-4 mr-2" />
-                          View Responses
-                        </Button>
                       </div>
                     )) : <div className="text-gray-500">No forms found</div>}
                   </div>
@@ -450,8 +564,68 @@ export default function AdminDashboard() {
 
               {/* Comprehensive Excel-like Form Responses Table */}
               <Card>
-                <CardHeader>
-                  <CardTitle>All Form Responses - Complete View</CardTitle>
+                <CardHeader className="space-y-4">
+                  <div className="flex justify-between items-center">
+                    <CardTitle>All Form Responses - Complete View</CardTitle>
+                    <div className="flex gap-2">
+                      <Button variant="outline" size="sm" onClick={() => setShowFilters(!showFilters)}>
+                        <Filter className="h-4 w-4 mr-2" />
+                        {showFilters ? 'Hide Filters' : 'Show Filters'}
+                      </Button>
+                      <Button variant="outline" size="sm" onClick={exportAllData}>
+                        <Download className="h-4 w-4 mr-2" />
+                        Export All Data
+                      </Button>
+                    </div>
+                  </div>
+                  
+                  {showFilters && (
+                    <div className="grid md:grid-cols-4 gap-4 p-4 bg-gray-50 rounded-lg">
+                      <div>
+                        <label className="text-sm font-medium mb-2 block">Form Type</label>
+                        <Select value={filters.formType} onValueChange={(value) => setFilters(prev => ({...prev, formType: value}))}>
+                          <SelectTrigger>
+                            <SelectValue placeholder="All Forms" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="all">All Forms</SelectItem>
+                            <SelectItem value="consultancy">Personal Consultancy</SelectItem>
+                            <SelectItem value="webinar">Webinar Registration</SelectItem>
+                            <SelectItem value="event">Event Registration</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      
+                      <div>
+                        <label className="text-sm font-medium mb-2 block">Date Range</label>
+                        <Input
+                          type="date"
+                          placeholder="From date"
+                          value={filters.dateFrom}
+                          onChange={(e) => setFilters(prev => ({...prev, dateFrom: e.target.value}))}
+                        />
+                      </div>
+                      
+                      <div>
+                        <label className="text-sm font-medium mb-2 block">To Date</label>
+                        <Input
+                          type="date"
+                          placeholder="To date"
+                          value={filters.dateTo}
+                          onChange={(e) => setFilters(prev => ({...prev, dateTo: e.target.value}))}
+                        />
+                      </div>
+                      
+                      <div>
+                        <label className="text-sm font-medium mb-2 block">Search</label>
+                        <Input
+                          placeholder="Search name, email..."
+                          value={filters.search}
+                          onChange={(e) => setFilters(prev => ({...prev, search: e.target.value}))}
+                        />
+                      </div>
+                    </div>
+                  )}
                 </CardHeader>
                 <CardContent>
                   <div className="overflow-x-auto">
@@ -459,6 +633,7 @@ export default function AdminDashboard() {
                       <table className="w-full border-collapse border border-gray-300 text-xs">
                         <thead>
                           <tr className="bg-gray-50">
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">#</th>
                             <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Form</th>
                             <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Name</th>
                             <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Email</th>
@@ -480,11 +655,13 @@ export default function AdminDashboard() {
                             <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Time of Birth</th>
                             <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Place of Birth</th>
                             <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Consent</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Payment Status</th>
+                            <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Amount</th>
                             <th className="border border-gray-300 px-2 py-1 text-left font-semibold">Submitted Date</th>
                           </tr>
                         </thead>
                         <tbody>
-                          {formResponses.map((response: any) => {
+                          {filteredResponses.map((response: any, index: number) => {
                             const formData = response.responses || {};
                             const formTitle = forms.find((f: any) => f.id === response.formId)?.title || response.formId;
                             const formType = formTitle.includes('Personal') ? 'Personal Consultancy' : 
@@ -494,6 +671,9 @@ export default function AdminDashboard() {
                             
                             return (
                               <tr key={response.id} className="hover:bg-gray-50">
+                                <td className="border border-gray-300 px-2 py-1 text-center font-mono text-sm">
+                                  {index + 1}
+                                </td>
                                 <td className="border border-gray-300 px-2 py-1">
                                   <Badge variant="outline" className="text-xs">
                                     {formType}
@@ -564,6 +744,14 @@ export default function AdminDashboard() {
                                 </td>
                                 <td className="border border-gray-300 px-2 py-1">
                                   {formData.consent ? '✓' : formData.consent === false ? '✗' : '-'}
+                                </td>
+                                <td className="border border-gray-300 px-2 py-1">
+                                  <Badge variant={getPaymentStatus(response) === 'Paid' ? 'default' : getPaymentStatus(response) === 'Pending' ? 'secondary' : 'outline'}>
+                                    {getPaymentStatus(response)}
+                                  </Badge>
+                                </td>
+                                <td className="border border-gray-300 px-2 py-1 font-mono">
+                                  {getPaymentAmount(response)}
                                 </td>
                                 <td className="border border-gray-300 px-2 py-1">
                                   {new Date(response.submittedAt).toLocaleDateString()}
