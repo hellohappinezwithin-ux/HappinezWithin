@@ -63,6 +63,40 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Direct admin promotion (for specific authorized user)
+  app.post("/api/direct-admin-promotion", async (req, res) => {
+    try {
+      const targetUserId = "47181247"; // Your user ID
+      const targetEmail = "stronpicjunior@gmail.com"; // Your email
+      
+      console.log('🔧 Direct admin promotion for:', targetEmail, targetUserId);
+      
+      // Update user to admin status
+      const updatedUser = await storage.upsertUser({
+        id: targetUserId,
+        email: targetEmail,
+        isAdmin: true,
+        firstName: null,
+        lastName: null,
+        profileImageUrl: null,
+      });
+
+      console.log('✅ Direct admin promotion successful:', updatedUser.email);
+      
+      res.json({ 
+        message: "Successfully promoted to admin", 
+        user: {
+          id: updatedUser.id,
+          email: updatedUser.email,
+          isAdmin: updatedUser.isAdmin
+        }
+      });
+    } catch (error) {
+      console.error("Error in direct admin promotion:", error);
+      res.status(500).json({ message: "Failed to promote user to admin" });
+    }
+  });
+
   // Form routes
   app.get('/api/forms', async (req, res) => {
     try {
