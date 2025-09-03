@@ -205,7 +205,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const { id } = req.params;
-      const { title, description, date, time, price, maxAttendees, duration, zoomLink, eventImage } = req.body;
+      const { title, description, date, time, price, maxAttendees, duration, zoomLink, imagePath } = req.body;
       
       // Combine date and time
       const eventDateTime = new Date(`${date}T${time}`);
@@ -218,7 +218,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         price,
         maxAttendees: parseInt(maxAttendees),
         zoomLink,
-        imagePath: eventImage,
+        imagePath,
         updatedAt: new Date(),
       };
       
