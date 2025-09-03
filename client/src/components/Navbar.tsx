@@ -37,15 +37,16 @@ export default function Navbar() {
   const isActive = (path: string) => location === path;
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border/30 shadow-sm">
+    <nav className="sticky top-0 z-50 gradient-light backdrop-blur-sm border-b border-border shadow-soft">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          {/* Logo with Rainbow Gradient like reference site */}
+          {/* Logo */}
           <Link href="/" className="flex items-center space-x-3" data-testid="nav-logo">
-            <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{background: 'var(--gradient-logo)'}}>
-              <span className="text-white font-bold text-lg">H</span>
-            </div>
-            <span className="gradient-text text-2xl font-bold tracking-wide">HAPPINEZ WITHIN</span>
+            <img 
+              src={logoUrl} 
+              alt="Happinez Within Logo" 
+              className="h-12 w-auto filter drop-shadow-sm"
+            />
           </Link>
           
           {/* Desktop Navigation */}
@@ -82,7 +83,7 @@ export default function Navbar() {
                     <Button variant="ghost" size="sm" className="relative h-8 w-8 rounded-full" data-testid="nav-user-menu">
                       <Avatar className="h-8 w-8">
                         <AvatarImage src={user?.profileImageUrl || ""} />
-                        <AvatarFallback className="gradient-bg text-white">
+                        <AvatarFallback className="btn-gradient text-white">
                           {user?.firstName?.[0] || user?.email?.[0]?.toUpperCase() || "U"}
                         </AvatarFallback>
                       </Avatar>
@@ -119,10 +120,10 @@ export default function Navbar() {
             ) : (
               <Button 
                 asChild 
-                className="btn-cta-orange px-6 py-2 rounded-full font-semibold text-sm"
+                className="btn-gradient text-white"
                 data-testid="nav-login"
               >
-                <a href="/api/login">Register for Free Webinar</a>
+                <a href="/api/login">{t('nav.login')}</a>
               </Button>
             )}
             
@@ -204,10 +205,10 @@ export default function Navbar() {
                   <div className="pt-4 border-t border-border">
                     <Button 
                       asChild 
-                      className="w-full btn-cta-orange text-white"
+                      className="w-full btn-gradient text-white"
                       data-testid="nav-mobile-login"
                     >
-                      <a href="/api/login">Register for Free Webinar</a>
+                      <a href="/api/login">Login</a>
                     </Button>
                   </div>
                 )}
