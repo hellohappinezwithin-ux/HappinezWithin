@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 
 import _61AfwCaSXfL__SY466_ from "@assets/61AfwCaSXfL._SY466_.jpg";
+import whatsappImage from "@assets/WhatsApp Image 2025-07-30 at 8.58.16 AM_1753947603288-C224xjkw_1756930719759.jpeg";
 
 export default function About() {
   return (
@@ -81,7 +82,7 @@ export default function About() {
                   <div className="absolute -inset-8 bg-gradient-to-r from-rose-500 via-pink-500 to-orange-500 rounded-full opacity-20 group-hover:opacity-30 transition-opacity duration-500 blur-2xl"></div>
                   <div className="relative">
                     <img 
-                      src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2001_00_13%20PM_1753947298609-CgsfP7ak.png" 
+                      src={whatsappImage} 
                       alt="Tushar Mehta - Life Coach and Healer" 
                       className="w-80 h-80 mx-auto rounded-full object-cover border-8 border-white/50 shadow-2xl"
                       data-testid="about-profile-image"
@@ -95,7 +96,7 @@ export default function About() {
                 <div className="space-y-4 mb-8">
                   <p className="text-xl font-semibold text-slate-700">Life Coach • Spiritual Healer • Published Author</p>
                   <p className="text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
-                    With over 15+ years of experience and 10,000+ lives transformed, Tushar blends ancient wisdom with modern therapeutic techniques to create lasting positive change through his unique six-science integrated methodology.
+                    A compassionate guide, mentor, and healer dedicated to helping people rediscover peace, love, and harmony within themselves and their relationships. Blending spiritual insight with practical tools to dissolve inner blocks and live with clarity and purpose.
                   </p>
                 </div>
                 
@@ -107,171 +108,162 @@ export default function About() {
                   </p>
                 </div>
                 
-                {/* Recognition Badge */}
-                <div className="inline-flex items-center gap-3 px-6 py-4 bg-gradient-to-r from-rose-100 to-orange-100 rounded-full border border-rose-200">
-                  <Crown className="h-6 w-6 text-rose-600" />
-                  <span className="text-lg font-semibold text-slate-700">Dr. A.P.J. Abdul Kalam "Bharatiya Ratna Samman" Award Winner</span>
+                {/* Credentials */}
+                <div className="flex flex-wrap justify-center gap-3">
+                  {['Life Coach', 'Relationship Coach', 'Spiritual Healer', 'Published Author', 'Meditation Guide'].map((credential, index) => (
+                    <span key={index} className="px-4 py-2 bg-gradient-to-r from-rose-100 to-orange-100 text-sm font-medium text-slate-700 rounded-full border border-rose-200">
+                      {credential}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Six Science Methodology - Creative Layout */}
+        {/* Journey & Philosophy Section */}
         <section className="py-20 mb-16">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">
-              The Six-Science Methodology
+              A Journey of Healing and Transformation
             </h2>
             <p className="text-xl text-slate-600 max-w-4xl mx-auto leading-relaxed">
-              A revolutionary integrated approach that combines ancient wisdom with modern science to create the most comprehensive healing experience
+              Guided by the belief that understanding heals and love sustains, Tushar's coaching philosophy is both compassionate and disciplined
             </p>
           </div>
 
-          {/* Creative Six Sciences Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+          <div className="max-w-5xl mx-auto">
+            <div className="glass-card rounded-3xl p-12 bg-gradient-to-r from-rose-50 via-pink-50 to-orange-50 border border-rose-200 mb-12">
+              <div className="text-center mb-8">
+                <Heart className="h-16 w-16 text-rose-500 mx-auto mb-6" />
+                <h3 className="text-3xl font-bold mb-6 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent">
+                  Compassionate Guide and Healer
+                </h3>
+              </div>
+              
+              <div className="space-y-6 text-lg text-slate-600 leading-relaxed">
+                <p>
+                  Tushar Mehta is a Life & Relationship Coach and the founder of Happinez Within, a heart-centered platform dedicated to healing, growth, and conscious relationships. Blending spiritual insight with practical tools, Tushar guides individuals, couples, families, students, and professionals to dissolve inner blocks, strengthen relationships, and live with clarity and purpose.
+                </p>
+                
+                <p>
+                  He listens deeply, reflects patterns without judgment, and translates complex spiritual concepts into easy, everyday practices—breathwork, intention setting, mindful communication, journaling prompts, and subtle shifts in routine that create measurable change.
+                </p>
+                
+                <p>
+                  His sessions are known for their warmth, clarity, and the quiet confidence they instill. Tushar's work spans relationship harmony (marital alignment, separation & reconciliation decisions, family dynamics), student mentoring (focus, habits, exam anxiety, career clarity), emotional well-being (anxiety, stress, grief, self-esteem), and professional life (employer–employee alignment, work culture, values-led leadership).
+                </p>
+              </div>
+
+              {/* Core Principles */}
+              <div className="mt-12 grid md:grid-cols-2 gap-8">
+                {[
+                  {
+                    icon: Sparkles,
+                    title: "Every individual has the power to transform their life",
+                    description: "Drawing on years of personal practice and study, integrating Cosmic Healing principles and Quantum Manifestation processes with practical coaching methods"
+                  },
+                  {
+                    icon: Heart,
+                    title: "Understanding begins with compassionate listening",
+                    description: "Sessions known for their warmth, clarity, and the quiet confidence they instill in every client's transformation journey"
+                  },
+                  {
+                    icon: Target,
+                    title: "Holistic healing addresses mind, body, and spirit",
+                    description: "Comprehensive approach to emotional well-being, relationship harmony, and spiritual growth for all ages and backgrounds"
+                  },
+                  {
+                    icon: Brain,
+                    title: "Practical wisdom for everyday transformation",
+                    description: "Translating complex spiritual concepts into easy, everyday practices that create measurable positive change"
+                  }
+                ].map((principle, index) => (
+                  <div key={index} className="flex items-start gap-4 p-6 bg-white/50 rounded-2xl border border-rose-100">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 flex items-center justify-center flex-shrink-0">
+                      <principle.icon className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-800 mb-2">{principle.title}</h4>
+                      <p className="text-sm text-slate-600">{principle.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Professional Expertise Section */}
+        <section className="py-20 mb-16">
+          <div className="text-center mb-16">
+            <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">
+              Professional Expertise & Offerings
+            </h2>
+            <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+              Decades of experience in holistic healing, life coaching, and spiritual guidance
+            </p>
+          </div>
+
+          {/* Signature Offerings */}
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {[
               {
-                icon: Eye,
-                title: "Aura Scanning",
-                subtitle: "Energy Field Analysis",
-                description: "Advanced technique to read and interpret your unique energy signature",
+                icon: BookOpen,
+                title: "Full Life Report",
+                subtitle: "Integrated Assessment",
+                description: "Integrated 6-science assessment combining Aura Scanning, Chakra Analysis, Astrology, Palmistry, Face Reading, and NLP with personalized action plan.",
                 color: "from-rose-500 to-pink-500",
                 bgColor: "from-rose-50 to-pink-50"
               },
               {
                 icon: Zap,
-                title: "Chakra Analysis",
-                subtitle: "Energy Center Healing",
-                description: "Deep assessment and balancing of your seven main energy centers",
+                title: "Chakra & Aura Healing",
+                subtitle: "Energy Restoration",
+                description: "Guided meditations, energy hygiene practices, and cosmic healing principles to restore balance and vitality.",
                 color: "from-pink-500 to-orange-500",
                 bgColor: "from-pink-50 to-orange-50"
               },
               {
-                icon: Star,
-                title: "Vedic Astrology",
-                subtitle: "Cosmic Blueprint Reading",
-                description: "Ancient wisdom to understand your life patterns and divine timing",
+                icon: Heart,
+                title: "Relationship & Life Coaching",
+                subtitle: "Conscious Growth",
+                description: "Clarity, communication, and alignment coaching for individuals, couples, families, and professionals seeking conscious relationships.",
                 color: "from-orange-500 to-rose-500",
                 bgColor: "from-orange-50 to-rose-50"
-              },
-              {
-                icon: HandHeart,
-                title: "Palmistry",
-                subtitle: "Life Lines & Destiny",
-                description: "Reading your hands to reveal your life path and hidden potentials",
-                color: "from-rose-500 to-orange-500",
-                bgColor: "from-rose-50 to-orange-50"
-              },
-              {
-                icon: Brain,
-                title: "Face Reading",
-                subtitle: "Personality Analysis",
-                description: "Understanding character traits and life tendencies through facial features",
-                color: "from-pink-500 to-rose-500",
-                bgColor: "from-pink-50 to-rose-50"
-              },
-              {
-                icon: Lightbulb,
-                title: "NLP Techniques",
-                subtitle: "Mind Reprogramming",
-                description: "Modern psychological tools to reshape limiting beliefs and patterns",
-                color: "from-orange-500 to-pink-500",
-                bgColor: "from-orange-50 to-pink-50"
               }
-            ].map((science, index) => (
-              <div key={index} className={`glass-card rounded-3xl p-8 text-center group hover:scale-105 transition-all duration-500 bg-gradient-to-br ${science.bgColor} border border-white/30`}>
-                <div className={`w-20 h-20 rounded-2xl bg-gradient-to-r ${science.color} flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:shadow-xl transition-all duration-300`}>
-                  <science.icon className="h-10 w-10 text-white" />
+            ].map((service, index) => (
+              <div key={index} className={`glass-card rounded-3xl p-8 text-center group hover:scale-105 transition-all duration-500 bg-gradient-to-br ${service.bgColor} border border-white/30`}>
+                <div className={`w-20 h-20 rounded-2xl bg-gradient-to-r ${service.color} flex items-center justify-center mx-auto mb-6 shadow-lg`}>
+                  <service.icon className="h-10 w-10 text-white" />
                 </div>
                 <h3 className="text-2xl font-bold mb-2 text-slate-800">
-                  {science.title}
+                  {service.title}
                 </h3>
-                <p className={`text-sm font-semibold bg-gradient-to-r ${science.color} bg-clip-text text-transparent mb-4`}>
-                  {science.subtitle}
+                <p className={`text-sm font-semibold bg-gradient-to-r ${service.color} bg-clip-text text-transparent mb-4`}>
+                  {service.subtitle}
                 </p>
                 <p className="text-slate-600 leading-relaxed">
-                  {science.description}
+                  {service.description}
                 </p>
               </div>
             ))}
           </div>
 
-          {/* Central Integration Message */}
-          <div className="glass-card rounded-3xl p-12 text-center bg-gradient-to-r from-rose-50 via-pink-50 to-orange-50 border border-rose-200 max-w-4xl mx-auto">
-            <Infinity className="h-16 w-16 text-rose-500 mx-auto mb-6" />
+          {/* Happinez Within Philosophy */}
+          <div className="glass-card rounded-3xl p-12 text-center bg-gradient-to-r from-rose-50 via-pink-50 to-orange-50 border border-rose-200 max-w-4xl mx-auto mt-16">
+            <Sparkles className="h-16 w-16 text-rose-500 mx-auto mb-6" />
             <h3 className="text-3xl font-bold mb-6 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent">
-              The Full Life Report
+              The Happinez Within Philosophy
             </h3>
             <p className="text-lg text-slate-600 leading-relaxed mb-8">
-              All six sciences unite into a single, coherent process that culminates in your personalized Full Life Report - a comprehensive blueprint that reveals your energies, patterns, strengths, and areas for growth.
+              What sets Tushar apart is his unwavering belief that healing starts from within. He inspires clients to embrace their own power, build stronger relationships, and live with clarity and compassion. Through this approach, countless individuals have transformed pain into peace, confusion into clarity, and longing into love.
             </p>
-            <Link href="/services">
-              <Button className="bg-gradient-to-r from-rose-500 via-pink-500 to-orange-500 text-white px-8 py-3 rounded-full text-lg font-semibold hover:shadow-lg transition-all duration-300">
-                Discover Your Full Life Report
-              </Button>
-            </Link>
-          </div>
-        </section>
-
-        {/* Impact & Recognition - Creative Section */}
-        <section className="py-20 mb-16">
-          <div className="text-center mb-16">
-            <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">
-              Impact & Recognition
-            </h2>
-            <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-              Transforming lives globally through compassionate healing and spiritual guidance
-            </p>
-          </div>
-
-          {/* Impact Stats */}
-          <div className="grid md:grid-cols-3 gap-8 mb-16">
-            {[
-              {
-                icon: Heart,
-                number: "10,000+",
-                label: "Lives Transformed",
-                description: "Individuals, couples, and families who found healing and clarity"
-              },
-              {
-                icon: Calendar,
-                number: "15+",
-                label: "Years Experience",
-                description: "Dedicated to spiritual healing and life coaching mastery"
-              },
-              {
-                icon: Star,
-                number: "98%",
-                label: "Success Rate",
-                description: "Client satisfaction and positive life transformation outcomes"
-              }
-            ].map((stat, index) => (
-              <div key={index} className="glass-card rounded-3xl p-8 text-center group hover:scale-105 transition-all duration-500">
-                <div className="w-20 h-20 rounded-2xl bg-gradient-to-r from-rose-500 to-orange-500 flex items-center justify-center mx-auto mb-6 shadow-lg">
-                  <stat.icon className="h-10 w-10 text-white" />
-                </div>
-                <div className="text-4xl font-bold mb-2 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent">
-                  {stat.number}
-                </div>
-                <h3 className="text-xl font-semibold mb-3 text-slate-800">{stat.label}</h3>
-                <p className="text-slate-600 leading-relaxed">{stat.description}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* Award Section */}
-          <div className="glass-card rounded-3xl p-12 text-center bg-gradient-to-r from-rose-50 via-pink-50 to-orange-50 border border-rose-200 max-w-4xl mx-auto">
-            <div className="w-24 h-24 rounded-full bg-gradient-to-r from-rose-500 to-orange-500 flex items-center justify-center mx-auto mb-8 shadow-2xl">
-              <Award className="h-12 w-12 text-white" />
+            <div className="glass-card rounded-2xl p-6 bg-gradient-to-r from-rose-100 to-orange-100 border border-rose-200">
+              <p className="text-lg italic font-medium text-slate-700">
+                "When he is not coaching, writing, or designing healing programs, Tushar enjoys contemplative study, meaningful conversations, and curating practices that make inner work approachable for all ages—from kids to retired individuals. His north star is simple: heal within, relate with grace, and grow with purpose."
+              </p>
             </div>
-            <h3 className="text-3xl font-bold mb-4 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent">
-              Dr. A.P.J. Abdul Kalam "Bharatiya Ratna Samman" Award
-            </h3>
-            <p className="text-xl text-slate-700 font-semibold mb-6">Excellence in Emotional Well-being</p>
-            <p className="text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-              Honored with this prestigious global award for outstanding contributions to emotional healing, spiritual guidance, and transformational coaching that has positively impacted thousands of lives worldwide.
-            </p>
           </div>
         </section>
 
@@ -308,11 +300,14 @@ export default function About() {
                 </Badge>
               </div>
               <p className="text-slate-600 leading-relaxed mb-8 text-center">
-                Real-life lessons on love, empathy, and the transformative power of truly being heard and understood. A journey into the depths of human connection and emotional healing.
+                "More than a book—it's a mirror for the heart." Real-life lessons on love, empathy, and the transformative power of truly being heard and understood. This profound work guides readers toward deeper self-awareness and meaningful connections.
               </p>
-              <div className="text-center">
-                <Button className="bg-gradient-to-r from-rose-500 to-pink-500 text-white px-8 py-3 rounded-full hover:shadow-lg transition-all duration-300">
-                  📚 Get on Amazon
+              <div className="text-center space-x-4">
+                <Button className="bg-gradient-to-r from-rose-500 to-pink-500 text-white px-6 py-3 rounded-full hover:shadow-lg transition-all duration-300">
+                  📚 Buy on Amazon
+                </Button>
+                <Button variant="outline" className="border-2 border-rose-300 text-slate-700 px-6 py-3 rounded-full hover:bg-rose-50 transition-all duration-300">
+                  📱 Buy on Flipkart
                 </Button>
               </div>
             </div>
@@ -337,7 +332,7 @@ export default function About() {
                 </Badge>
               </div>
               <p className="text-slate-600 leading-relaxed mb-8 text-center">
-                The result of seven years of research. A helpful guide to understand self and others with empathy. A comprehensive manual for emotional intelligence and meaningful relationships.
+                A collection of short stories exploring human connection, empathy, and the universal longing to be truly seen. The book reflects the same ethos he brings to his sessions: an insistence on kindness, self-verification, and conscious communication.
               </p>
               <div className="text-center">
                 <a href="https://www.amazon.com/dp/1965413935" target="_blank" rel="noopener noreferrer">
@@ -345,6 +340,14 @@ export default function About() {
                     📚 Get on Amazon
                   </Button>
                 </a>
+              </div>
+              
+              {/* Gujarati Edition Info */}
+              <div className="mt-6 glass-card rounded-2xl p-4 bg-gradient-to-r from-orange-100 to-pink-100 border border-orange-200">
+                <p className="text-sm font-semibold text-slate-700 mb-2">Also Available:</p>
+                <p className="text-sm text-slate-600">
+                  <span className="font-medium">કોઈ તો સમજો મને (Koi To Samjo Mane)</span> - Gujarati edition bringing the message of understanding and empathy to the Gujarati-speaking community.
+                </p>
               </div>
             </div>
           </div>
