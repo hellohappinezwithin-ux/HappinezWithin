@@ -145,55 +145,67 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen">
-      {/* Modern Hero Section */}
-      <section className="gradient-hero text-white py-24 lg:py-32 relative overflow-hidden">
-        <div className="absolute inset-0 bg-black bg-opacity-20 z-10"></div>
-        
+      {/* Hero Section */}
+      <section className="py-16 lg:py-24 relative overflow-hidden">
         {/* Floating elements */}
-        <div className="floating absolute top-20 left-10 w-20 h-20 bg-white bg-opacity-10 rounded-full blur-xl"></div>
-        <div className="floating-delay absolute top-40 right-20 w-32 h-32 bg-blue-300 bg-opacity-20 rounded-full blur-2xl"></div>
-        <div className="floating-slow absolute bottom-20 left-1/4 w-24 h-24 bg-purple-300 bg-opacity-15 rounded-full blur-xl"></div>
+        <div className="floating absolute top-20 left-10 w-32 h-32 bg-purple-200 bg-opacity-30 rounded-full blur-3xl"></div>
+        <div className="floating-delay absolute top-40 right-20 w-40 h-40 bg-pink-200 bg-opacity-20 rounded-full blur-3xl"></div>
+        <div className="floating-slow absolute bottom-20 left-1/4 w-24 h-24 bg-purple-300 bg-opacity-25 rounded-full blur-2xl"></div>
         
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
-          <div className="text-center">
-            <h1 className="text-5xl lg:text-7xl font-serif font-bold mb-6 leading-tight">
-              {t('hero.title')}
-              <span className="block text-blue-200">{t('hero.subtitle')}</span>
-            </h1>
-            <p className="text-xl lg:text-2xl mb-8 text-blue-100 max-w-3xl mx-auto leading-relaxed">
-              {t('hero.description')}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-              <Link href="/register">
-                <Button size="lg" className="bg-white text-blue-600 hover:bg-blue-50 px-8 py-4 rounded-full text-lg font-semibold pulse-glow" data-testid="hero-book-consultation">
-                  {t('hero.cta_primary')}
-                </Button>
-              </Link>
-              <Link href="/events">
-                <Button variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-blue-600 px-8 py-4 rounded-full text-lg font-semibold" data-testid="hero-upcoming-events">
-                  {t('hero.cta_secondary')}
-                </Button>
-              </Link>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left Content */}
+            <div className="lg:pr-8">
+              <h2 className="text-2xl text-gray-600 mb-4 font-medium">Welcome to</h2>
+              <h1 className="text-4xl lg:text-6xl font-bold mb-6 leading-tight text-gray-800">
+                Happinez Within
+              </h1>
+              <p className="text-lg text-gray-600 mb-4 font-medium">
+                Life Coach | Healer | Author | Motivational Speaker
+              </p>
+              <p className="text-base text-gray-600 mb-8 leading-relaxed max-w-lg">
+                Transform your life with personalized coaching, healing sessions, and spiritual guidance. Discover inner peace, strengthen relationships, and unlock your true potential with Tushar Mehta.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link href="/register">
+                  <Button className="btn-cta-orange px-6 py-3 rounded-full text-base font-semibold" data-testid="hero-register-webinar">
+                    Register for Free Webinar
+                  </Button>
+                </Link>
+                <Link href="/about">
+                  <Button variant="outline" className="px-6 py-3 rounded-full text-base font-semibold border-gray-300 text-gray-600 hover:bg-gray-50" data-testid="hero-learn-about">
+                    Learn About Tushar
+                  </Button>
+                </Link>
+              </div>
             </div>
             
-            {/* Success Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-white mb-2">10,000+</div>
-                <div className="text-blue-200 text-sm">{t('hero.stats.lives_transformed')}</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-white mb-2">500+</div>
-                <div className="text-blue-200 text-sm">{t('hero.stats.workshops')}</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-white mb-2">15+</div>
-                <div className="text-blue-200 text-sm">{t('hero.stats.experience')}</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-white mb-2">50+</div>
-                <div className="text-blue-200 text-sm">{t('hero.stats.trainings')}</div>
-              </div>
+            {/* Right Content - Profile Card */}
+            <div className="lg:pl-8 flex justify-center lg:justify-end">
+              <Card className="p-6 max-w-sm w-full bg-white shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <CardContent className="p-0 text-center">
+                  <div className="relative mb-4">
+                    <img 
+                      src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2001_00_13%20PM_1753947298609-CgsfP7ak.png" 
+                      alt="Tushar Mehta - Life Coach and Healer" 
+                      className="w-32 h-32 mx-auto rounded-full object-cover shadow-md floating"
+                      data-testid="hero-profile-image"
+                    />
+                    <div className="absolute top-2 right-8">
+                      <Badge className="bg-green-100 text-green-700 text-xs px-2 py-1">
+                        Holistic
+                      </Badge>
+                    </div>
+                    <div className="absolute bottom-2 left-8">
+                      <Badge className="bg-blue-100 text-blue-700 text-xs px-2 py-1">
+                        Spiritual
+                      </Badge>
+                    </div>
+                  </div>
+                  <h3 className="text-xl font-bold text-gray-800 mb-1">Tushar Mehta</h3>
+                  <p className="text-sm text-gray-600">Life Coach • Healer • Author</p>
+                </CardContent>
+              </Card>
             </div>
           </div>
         </div>
