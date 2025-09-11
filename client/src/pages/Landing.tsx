@@ -35,6 +35,8 @@ import {
   Shield
 } from "lucide-react";
 
+import photo from "@assets/photo.png";
+
 export default function Landing() {
   const { t } = useTranslation();
   
@@ -166,7 +168,6 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-orange-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
-      
       {/* Enhanced Floating Spheres Background */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
         {/* Large floating spheres */}
@@ -188,7 +189,6 @@ export default function Landing() {
         <div className="absolute top-3/4 left-1/2 w-20 h-20 bg-gradient-to-bl from-orange-400/18 to-rose-300/12 rounded-full blur-lg animate-pulse delay-2800"></div>
         <div className="absolute bottom-2/3 right-2/3 w-18 h-18 bg-gradient-to-tr from-pink-300/16 to-orange-200/14 rounded-full blur-lg animate-pulse delay-3800"></div>
       </div>
-
       {/* Modern Responsive Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden py-20">
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
@@ -236,7 +236,7 @@ export default function Landing() {
                 <div className="absolute -inset-8 bg-gradient-to-r from-rose-500 via-pink-500 to-orange-500 rounded-full opacity-20 group-hover:opacity-30 transition-opacity duration-500 blur-2xl"></div>
                 <div className="relative">
                   <img 
-                    src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2001_00_13%20PM_1753947298609-CgsfP7ak.png" 
+                    src={photo} 
                     alt="Tushar Mehta - Life Coach and Healer" 
                     className="w-72 h-72 mx-auto rounded-full object-cover border-8 border-white/50 shadow-2xl"
                     data-testid="hero-profile-image"
@@ -284,7 +284,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* Enhanced Glassmorphism Services Section */}
       <section className="py-16 px-8 lg:px-12">
         <div className="max-w-7xl mx-auto px-4 lg:px-6">
@@ -332,7 +331,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* Glassmorphism Beneficiaries Section */}
       <section className="py-6">
         <div className="max-w-7xl mx-auto px-4 lg:px-6">
@@ -381,9 +379,7 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* Testimonials section removed - will be added later with real data */}
-
       {/* Glassmorphism Events Section */}
       <section className="py-6">
         <div className="max-w-7xl mx-auto px-4 lg:px-6">
@@ -479,7 +475,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* Glassmorphism CTA Section */}
       <section className="py-6">
         <div className="max-w-6xl mx-auto px-8 lg:px-12">
