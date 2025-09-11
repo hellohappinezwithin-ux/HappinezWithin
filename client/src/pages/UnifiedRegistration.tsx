@@ -216,24 +216,28 @@ export default function UnifiedRegistration() {
         <Card className="shadow-2xl border-0 bg-white/95 backdrop-blur-sm overflow-hidden">
           <CardHeader className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-8">
             <CardTitle className="text-2xl md:text-3xl text-center font-light tracking-wide">
-              Personal Information & Service Selection
+              {t('forms.unified_registration.header.title')}
             </CardTitle>
             <p className="text-center text-blue-100 mt-2 text-sm md:text-base">
-              Please fill in your details below
+              {t('forms.unified_registration.header.subtitle')}
             </p>
           </CardHeader>
           
           <CardContent className="p-6 md:p-8 lg:p-10">
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-10">
+            <form 
+              key={`${i18n.language}-${registrationType}`}
+              onSubmit={form.handleSubmit(onSubmit)} 
+              className="space-y-10"
+            >
               
               {/* Section A: Common Header (Always Shown) */}
               <div className="space-y-6">
                 <div className="text-center">
                   <h3 className="text-xl md:text-2xl font-semibold text-gray-800 mb-2">
-                    Tell us about yourself
+                    {t('forms.unified_registration.sections.personal_info.title')}
                   </h3>
                   <p className="text-gray-600 text-sm md:text-base">
-                    Your personal details help us provide the best service for you
+                    {t('forms.unified_registration.sections.personal_info.subtitle')}
                   </p>
                 </div>
                 
@@ -241,13 +245,13 @@ export default function UnifiedRegistration() {
                 <div className="space-y-3">
                   <Label htmlFor="fullName" className="flex items-center text-sm font-medium text-gray-700">
                     <User className="h-4 w-4 mr-2 text-blue-600" />
-                    Full Name *
+                    {t('forms.unified_registration.fields.full_name.label')}
                   </Label>
                   <Input
                     id="fullName"
                     {...form.register("fullName")}
                     className="h-12 text-base border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                    placeholder="Enter your full name"
+                    placeholder={t('forms.unified_registration.fields.full_name.placeholder')}
                     data-testid="input-full-name"
                   />
                   {form.formState.errors.fullName && (
@@ -261,7 +265,7 @@ export default function UnifiedRegistration() {
                 <div className="space-y-3">
                   <Label htmlFor="dateOfBirth" className="flex items-center text-sm font-medium text-gray-700">
                     <Calendar className="h-4 w-4 mr-2 text-blue-600" />
-                    Date of Birth *
+                    {t('forms.unified_registration.fields.date_of_birth.label')}
                   </Label>
                   <Input
                     id="dateOfBirth"
@@ -275,7 +279,7 @@ export default function UnifiedRegistration() {
                 <div className="space-y-3">
                   <Label htmlFor="timeOfBirth" className="flex items-center text-sm font-medium text-gray-700">
                     <Clock className="h-4 w-4 mr-2 text-blue-600" />
-                    Time of Birth (Optional)
+                    {t('forms.unified_registration.fields.time_of_birth.label')}
                   </Label>
                   <Input
                     id="timeOfBirth"
@@ -289,19 +293,19 @@ export default function UnifiedRegistration() {
                 <div className="space-y-3">
                   <Label htmlFor="placeOfBirth" className="flex items-center text-sm font-medium text-gray-700">
                     <MapPin className="h-4 w-4 mr-2 text-blue-600" />
-                    Place of Birth *
+                    {t('forms.unified_registration.fields.place_of_birth.label')}
                   </Label>
                   <Input
                     id="placeOfBirth"
                     {...form.register("placeOfBirth")}
                     className="h-12 text-base border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                    placeholder="City, State, Country"
+                    placeholder={t('forms.unified_registration.fields.place_of_birth.placeholder')}
                     data-testid="input-place-of-birth"
                   />
                 </div>
 
                 <div className="space-y-3 lg:col-span-2">
-                  <Label className="text-sm font-medium text-gray-700">Gender *</Label>
+                  <Label className="text-sm font-medium text-gray-700">{t('forms.unified_registration.fields.gender.label')}</Label>
                   <RadioGroup
                     value={form.watch("gender")}
                     onValueChange={(value) => form.setValue("gender", value as any)}
@@ -309,15 +313,15 @@ export default function UnifiedRegistration() {
                   >
                     <div className="flex items-center space-x-2">
                       <RadioGroupItem value="male" id="male" className="text-blue-600" />
-                      <Label htmlFor="male" className="cursor-pointer">Male</Label>
+                      <Label htmlFor="male" className="cursor-pointer">{t('forms.unified_registration.fields.gender.options.male')}</Label>
                     </div>
                     <div className="flex items-center space-x-2">
                       <RadioGroupItem value="female" id="female" className="text-blue-600" />
-                      <Label htmlFor="female" className="cursor-pointer">Female</Label>
+                      <Label htmlFor="female" className="cursor-pointer">{t('forms.unified_registration.fields.gender.options.female')}</Label>
                     </div>
                     <div className="flex items-center space-x-2">
                       <RadioGroupItem value="prefer-not-to-say" id="prefer-not-to-say" className="text-blue-600" />
-                      <Label htmlFor="prefer-not-to-say" className="cursor-pointer">Prefer not to say</Label>
+                      <Label htmlFor="prefer-not-to-say" className="cursor-pointer">{t('forms.unified_registration.fields.gender.options.prefer_not_to_say')}</Label>
                     </div>
                   </RadioGroup>
                 </div>
@@ -325,14 +329,14 @@ export default function UnifiedRegistration() {
                 <div className="space-y-3">
                   <Label htmlFor="email" className="flex items-center text-sm font-medium text-gray-700">
                     <Mail className="h-4 w-4 mr-2 text-blue-600" />
-                    Email Address *
+                    {t('forms.unified_registration.fields.email.label')}
                   </Label>
                   <Input
                     id="email"
                     type="email"
                     {...form.register("email")}
                     className="h-12 text-base border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                    placeholder="your@email.com"
+                    placeholder={t('forms.unified_registration.fields.email.placeholder')}
                     data-testid="input-email"
                   />
                 </div>
@@ -340,14 +344,14 @@ export default function UnifiedRegistration() {
                 <div className="space-y-3">
                   <Label htmlFor="phone" className="flex items-center text-sm font-medium text-gray-700">
                     <Phone className="h-4 w-4 mr-2 text-blue-600" />
-                    Phone / WhatsApp *
+                    {t('forms.unified_registration.fields.phone.label')}
                   </Label>
                   <Input
                     id="phone"
                     type="tel"
                     {...form.register("phone")}
                     className="h-12 text-base border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                    placeholder="+91 98765 43210"
+                    placeholder={t('forms.unified_registration.fields.phone.placeholder')}
                     data-testid="input-phone"
                   />
                 </div>
@@ -355,13 +359,13 @@ export default function UnifiedRegistration() {
                 <div className="space-y-3">
                   <Label htmlFor="city" className="flex items-center text-sm font-medium text-gray-700">
                     <Globe className="h-4 w-4 mr-2 text-blue-600" />
-                    City / Location *
+                    {t('forms.unified_registration.fields.city.label')}
                   </Label>
                   <Input
                     id="city"
                     {...form.register("city")}
                     className="h-12 text-base border-gray-300 focus:border-blue-500 focus:ring-blue-500"
-                    placeholder="Your city name"
+                    placeholder={t('forms.unified_registration.fields.city.placeholder')}
                     data-testid="input-city"
                   />
                 </div>
@@ -372,10 +376,10 @@ export default function UnifiedRegistration() {
               <div className="space-y-6 border-t border-gray-200 pt-8">
                 <div className="text-center space-y-3">
                   <h3 className="text-xl md:text-2xl font-semibold text-gray-800">
-                    What would you like to register for today?
+                    {t('forms.unified_registration.sections.service_selection.title')}
                   </h3>
                   <p className="text-gray-600 text-sm md:text-base">
-                    Choose the service that best matches your current needs
+                    {t('forms.unified_registration.sections.service_selection.subtitle')}
                   </p>
                 </div>
                 
@@ -403,9 +407,9 @@ export default function UnifiedRegistration() {
                           <User className="h-6 w-6 text-white" />
                         </div>
                         <Label htmlFor="consultancy" className="cursor-pointer block">
-                          <div className="font-semibold text-lg text-gray-800">Personal Consultancy</div>
-                          <div className="text-sm text-gray-600 mt-1">One-on-one coaching session</div>
-                          <div className="text-xs text-blue-600 font-medium mt-2">₹2,999</div>
+                          <div className="font-semibold text-lg text-gray-800">{t('forms.unified_registration.service_types.consultancy.title')}</div>
+                          <div className="text-sm text-gray-600 mt-1">{t('forms.unified_registration.service_types.consultancy.description')}</div>
+                          <div className="text-xs text-blue-600 font-medium mt-2">{t('forms.unified_registration.service_types.consultancy.price')}</div>
                         </Label>
                       </div>
                     </CardContent>
@@ -427,9 +431,9 @@ export default function UnifiedRegistration() {
                           <Globe className="h-6 w-6 text-white" />
                         </div>
                         <Label htmlFor="webinar" className="cursor-pointer block">
-                          <div className="font-semibold text-lg text-gray-800">Introductory Webinar</div>
-                          <div className="text-sm text-gray-600 mt-1">50-minute awareness session</div>
-                          <div className="text-xs text-green-600 font-medium mt-2">FREE</div>
+                          <div className="font-semibold text-lg text-gray-800">{t('forms.unified_registration.service_types.webinar.title')}</div>
+                          <div className="text-sm text-gray-600 mt-1">{t('forms.unified_registration.service_types.webinar.description')}</div>
+                          <div className="text-xs text-green-600 font-medium mt-2">{t('forms.unified_registration.service_types.webinar.price')}</div>
                         </Label>
                       </div>
                     </CardContent>
@@ -451,9 +455,9 @@ export default function UnifiedRegistration() {
                           <Calendar className="h-6 w-6 text-white" />
                         </div>
                         <Label htmlFor="course" className="cursor-pointer block">
-                          <div className="font-semibold text-lg text-gray-800">Course Interest</div>
-                          <div className="text-sm text-gray-600 mt-1">Advanced healing programs</div>
-                          <div className="text-xs text-purple-600 font-medium mt-2">₹4,999</div>
+                          <div className="font-semibold text-lg text-gray-800">{t('forms.unified_registration.service_types.course.title')}</div>
+                          <div className="text-sm text-gray-600 mt-1">{t('forms.unified_registration.service_types.course.description')}</div>
+                          <div className="text-xs text-purple-600 font-medium mt-2">{t('forms.unified_registration.service_types.course.price')}</div>
                         </Label>
                       </div>
                     </CardContent>
@@ -466,33 +470,33 @@ export default function UnifiedRegistration() {
                 <div className="border-t border-gray-200 pt-8 space-y-8 bg-gradient-to-r from-blue-50 to-purple-50 -mx-6 md:-mx-8 lg:-mx-10 px-6 md:px-8 lg:px-10 py-8 rounded-lg">
                   <div className="text-center">
                     <h3 className="text-xl md:text-2xl font-semibold text-gray-800 mb-2">
-                      Consultancy Details
+                      {t('forms.unified_registration.sections.consultancy.title')}
                     </h3>
                     <p className="text-gray-600 text-sm md:text-base">
-                      Help us customize your personal coaching experience
+                      {t('forms.unified_registration.sections.consultancy.subtitle')}
                     </p>
                   </div>
                   
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   <div className="space-y-3">
-                    <Label className="text-sm font-medium text-gray-700">Preferred Mode *</Label>
+                    <Label className="text-sm font-medium text-gray-700">{t('forms.unified_registration.fields.preferred_mode.label')}</Label>
                     <Select onValueChange={(value) => form.setValue("preferredMode", value as any)}>
                       <SelectTrigger className="h-12 text-base border-gray-300 focus:border-blue-500">
-                        <SelectValue placeholder="Choose your preference" />
+                        <SelectValue placeholder={t('forms.unified_registration.fields.preferred_mode.placeholder')} />
                       </SelectTrigger>
                       <SelectContent className="z-50 bg-white border border-gray-200 rounded-md shadow-lg">
                         <SelectItem value="in-person" className="py-3 px-4 hover:bg-blue-50">
-                          🏠 In-person
+                          🏠 {t('forms.unified_registration.fields.preferred_mode.options.in_person')}
                         </SelectItem>
                         <SelectItem value="online" className="py-3 px-4 hover:bg-blue-50">
-                          💻 Online
+                          💻 {t('forms.unified_registration.fields.preferred_mode.options.online')}
                         </SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
 
                   <div className="space-y-3">
-                    <Label className="text-sm font-medium text-gray-700">Preferred Day *</Label>
+                    <Label className="text-sm font-medium text-gray-700">{t('forms.unified_registration.fields.preferred_day.label')}</Label>
                     <RadioGroup 
                       onValueChange={(value) => form.setValue("preferredDay", value as any)}
                       className="grid grid-cols-1 sm:grid-cols-3 gap-3"
@@ -500,26 +504,26 @@ export default function UnifiedRegistration() {
                       <Card className="p-4 cursor-pointer hover:bg-blue-50 border">
                         <div className="flex items-center space-x-3">
                           <RadioGroupItem value="weekdays" id="weekdays" className="text-blue-600" />
-                          <Label htmlFor="weekdays" className="cursor-pointer font-medium">📅 Weekdays</Label>
+                          <Label htmlFor="weekdays" className="cursor-pointer font-medium">📅 {t('forms.unified_registration.fields.preferred_day.options.weekdays')}</Label>
                         </div>
                       </Card>
                       <Card className="p-4 cursor-pointer hover:bg-blue-50 border">
                         <div className="flex items-center space-x-3">
                           <RadioGroupItem value="weekends" id="weekends" className="text-blue-600" />
-                          <Label htmlFor="weekends" className="cursor-pointer font-medium">🏖️ Weekends</Label>
+                          <Label htmlFor="weekends" className="cursor-pointer font-medium">🏖️ {t('forms.unified_registration.fields.preferred_day.options.weekends')}</Label>
                         </div>
                       </Card>
                       <Card className="p-4 cursor-pointer hover:bg-blue-50 border">
                         <div className="flex items-center space-x-3">
                           <RadioGroupItem value="flexible" id="flexible" className="text-blue-600" />
-                          <Label htmlFor="flexible" className="cursor-pointer font-medium">🕐 Flexible</Label>
+                          <Label htmlFor="flexible" className="cursor-pointer font-medium">🕐 {t('forms.unified_registration.fields.preferred_day.options.flexible')}</Label>
                         </div>
                       </Card>
                     </RadioGroup>
                   </div>
 
                   <div className="space-y-3">
-                    <Label className="text-sm font-medium text-gray-700">Preferred Time *</Label>
+                    <Label className="text-sm font-medium text-gray-700">{t('forms.unified_registration.fields.preferred_time.label')}</Label>
                     <RadioGroup 
                       onValueChange={(value) => form.setValue("preferredTime", value as any)}
                       className="grid grid-cols-1 sm:grid-cols-3 gap-3"
@@ -527,19 +531,19 @@ export default function UnifiedRegistration() {
                       <Card className="p-4 cursor-pointer hover:bg-blue-50 border">
                         <div className="flex items-center space-x-3">
                           <RadioGroupItem value="morning" id="morning" className="text-blue-600" />
-                          <Label htmlFor="morning" className="cursor-pointer font-medium">🌅 Morning</Label>
+                          <Label htmlFor="morning" className="cursor-pointer font-medium">🌅 {t('forms.unified_registration.fields.preferred_time.options.morning')}</Label>
                         </div>
                       </Card>
                       <Card className="p-4 cursor-pointer hover:bg-blue-50 border">
                         <div className="flex items-center space-x-3">
                           <RadioGroupItem value="afternoon" id="afternoon" className="text-blue-600" />
-                          <Label htmlFor="afternoon" className="cursor-pointer font-medium">☀️ Afternoon</Label>
+                          <Label htmlFor="afternoon" className="cursor-pointer font-medium">☀️ {t('forms.unified_registration.fields.preferred_time.options.afternoon')}</Label>
                         </div>
                       </Card>
                       <Card className="p-4 cursor-pointer hover:bg-blue-50 border">
                         <div className="flex items-center space-x-3">
                           <RadioGroupItem value="evening" id="evening" className="text-blue-600" />
-                          <Label htmlFor="evening" className="cursor-pointer font-medium">🌙 Evening</Label>
+                          <Label htmlFor="evening" className="cursor-pointer font-medium">🌙 {t('forms.unified_registration.fields.preferred_time.options.evening')}</Label>
                         </div>
                       </Card>
                     </RadioGroup>
@@ -547,26 +551,26 @@ export default function UnifiedRegistration() {
                   </div>
 
                   <div className="space-y-3">
-                    <Label className="text-sm font-medium text-gray-700">Main Concern Category *</Label>
+                    <Label className="text-sm font-medium text-gray-700">{t('forms.unified_registration.fields.concern_category.label')}</Label>
                     <Select onValueChange={(value) => form.setValue("concernCategory", value as any)}>
                       <SelectTrigger className="h-12 text-base border-gray-300 focus:border-blue-500">
-                        <SelectValue placeholder="Select your main concern" />
+                        <SelectValue placeholder={t('forms.unified_registration.fields.concern_category.placeholder')} />
                       </SelectTrigger>
                       <SelectContent className="z-50 bg-white border border-gray-200 rounded-md shadow-lg">
                         <SelectItem value="relationship" className="py-3 px-4 hover:bg-blue-50">
-                          💕 Relationship
+                          💕 {t('forms.unified_registration.fields.concern_category.options.relationship')}
                         </SelectItem>
                         <SelectItem value="parenting" className="py-3 px-4 hover:bg-blue-50">
-                          👶 Parenting
+                          👶 {t('forms.unified_registration.fields.concern_category.options.parenting')}
                         </SelectItem>
                         <SelectItem value="mental-awareness" className="py-3 px-4 hover:bg-blue-50">
-                          🧠 Mental Awareness
+                          🧠 {t('forms.unified_registration.fields.concern_category.options.mental_awareness')}
                         </SelectItem>
                         <SelectItem value="work-life-balance" className="py-3 px-4 hover:bg-blue-50">
-                          ⚖️ Work-Life Balance
+                          ⚖️ {t('forms.unified_registration.fields.concern_category.options.work_life_balance')}
                         </SelectItem>
                         <SelectItem value="self-growth" className="py-3 px-4 hover:bg-blue-50">
-                          🌱 Self-growth
+                          🌱 {t('forms.unified_registration.fields.concern_category.options.self_growth')}
                         </SelectItem>
                       </SelectContent>
                     </Select>
@@ -574,12 +578,12 @@ export default function UnifiedRegistration() {
 
                   <div className="space-y-3">
                     <Label htmlFor="concernDescription" className="text-sm font-medium text-gray-700">
-                      Describe your concern in detail
+                      {t('forms.unified_registration.fields.concern_description.label')}
                     </Label>
                     <Textarea
                       id="concernDescription"
                       {...form.register("concernDescription")}
-                      placeholder="Please describe what you'd like to work on in your session..."
+                      placeholder={t('forms.unified_registration.fields.concern_description.placeholder')}
                       className="min-h-[120px] text-base border-gray-300 focus:border-blue-500 focus:ring-blue-500 resize-none"
                     />
                   </div>

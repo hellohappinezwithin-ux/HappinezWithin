@@ -7,9 +7,9 @@ export const getBaseSchema = (t: TFunction) => {
     fullName: z.string()
       .min(2, t('forms.unified_registration.validation.full_name_min'))
       .min(1, t('forms.unified_registration.validation.full_name_required')),
-    dateOfBirth: z.string().min(1, "Date of birth is required"),
+    dateOfBirth: z.string().min(1, t('forms.unified_registration.validation.date_of_birth_required')),
     timeOfBirth: z.string().optional(),
-    placeOfBirth: z.string().min(1, "Place of birth is required"),
+    placeOfBirth: z.string().min(1, t('forms.unified_registration.validation.place_of_birth_required')),
     gender: z.enum(["male", "female", "prefer-not-to-say"], {
       errorMap: () => ({ message: t('forms.unified_registration.validation.gender_required') })
     }),
@@ -19,7 +19,7 @@ export const getBaseSchema = (t: TFunction) => {
     phone: z.string()
       .min(1, t('forms.unified_registration.validation.phone_required'))
       .min(10, t('forms.unified_registration.validation.phone_invalid')),
-    city: z.string().min(1, "City is required"),
+    city: z.string().min(1, t('forms.unified_registration.validation.city_required')),
     registrationType: z.enum(["consultancy", "webinar", "course"]),
   });
 };

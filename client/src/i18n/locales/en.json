@@ -160,6 +160,9 @@
       "validation": {
         "full_name_required": "Full name is required",
         "full_name_min": "Full name must be at least 2 characters",
+        "date_of_birth_required": "Date of birth is required",
+        "place_of_birth_required": "Place of birth is required",
+        "city_required": "City is required",
         "email_required": "Email address is required",
         "email_invalid": "Please enter a valid email address",
         "phone_required": "Phone number is required",
