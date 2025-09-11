@@ -65,97 +65,55 @@ export default function Landing() {
   const beneficiaryGroups = [
     {
       icon: GraduationCap,
-      title: "Students & Young Adults",
-      subtitle: "Building Foundation for Success",
-      description: "Navigate academic pressures, career confusion, and personal growth challenges with confidence and clarity.",
-      benefits: [
-        "Academic stress management & study techniques",
-        "Career guidance & goal setting strategies", 
-        "Confidence building & self-esteem development",
-        "Relationship skills & social anxiety support",
-        "Exam anxiety & performance enhancement",
-        "Future planning & decision making clarity"
-      ],
+      title: t('beneficiaries.groups.students.title'),
+      subtitle: t('beneficiaries.groups.students.subtitle'),
+      description: t('beneficiaries.groups.students.description'),
+      benefits: t('beneficiaries.groups.students.features', { returnObjects: true }) as string[],
       color: "from-blue-500 to-cyan-500",
       bgColor: "from-blue-50 to-cyan-50"
     },
     {
       icon: Heart,
-      title: "Couples & Relationships", 
-      subtitle: "Strengthening Bonds of Love",
-      description: "Transform relationship challenges into deeper connections through healing communication and mutual understanding.",
-      benefits: [
-        "Communication skills & conflict resolution",
-        "Trust rebuilding & emotional intimacy",
-        "Marriage preparation & compatibility guidance",
-        "Family planning & relationship goals",
-        "Overcoming past trauma & healing together",
-        "Creating lasting love & partnership harmony"
-      ],
+      title: t('beneficiaries.groups.couples.title'),
+      subtitle: t('beneficiaries.groups.couples.subtitle'),
+      description: t('beneficiaries.groups.couples.description'),
+      benefits: t('beneficiaries.groups.couples.features', { returnObjects: true }) as string[],
       color: "from-rose-500 to-pink-500", 
       bgColor: "from-rose-50 to-pink-50"
     },
     {
       icon: Users,
-      title: "Families & Parents",
-      subtitle: "Creating Harmonious Homes", 
-      description: "Build stronger family bonds, improve parent-child relationships, and create a nurturing home environment.",
-      benefits: [
-        "Parenting strategies & child development guidance",
-        "Family conflict resolution & communication",
-        "Sibling rivalry & household harmony",
-        "Teenage challenges & adolescent support", 
-        "Multi-generational healing & traditions",
-        "Creating family values & legacy building"
-      ],
+      title: t('beneficiaries.groups.families.title'),
+      subtitle: t('beneficiaries.groups.families.subtitle'),
+      description: t('beneficiaries.groups.families.description'),
+      benefits: t('beneficiaries.groups.families.features', { returnObjects: true }) as string[],
       color: "from-green-500 to-emerald-500",
       bgColor: "from-green-50 to-emerald-50"
     },
     {
-      icon: Briefcase, 
-      title: "Working Professionals",
-      subtitle: "Achieving Work-Life Balance",
-      description: "Excel in your career while maintaining personal well-being, managing stress, and building meaningful relationships.",
-      benefits: [
-        "Career growth & leadership development",
-        "Work-life balance & stress management", 
-        "Professional networking & communication skills",
-        "Workplace conflict resolution & team dynamics",
-        "Entrepreneurship guidance & business mindset",
-        "Burnout prevention & energy management"
-      ],
+      icon: Briefcase,
+      title: t('beneficiaries.groups.entrepreneurs.title'),
+      subtitle: t('beneficiaries.groups.entrepreneurs.subtitle'),
+      description: t('beneficiaries.groups.entrepreneurs.description'),
+      benefits: t('beneficiaries.groups.entrepreneurs.features', { returnObjects: true }) as string[],
       color: "from-orange-500 to-amber-500",
       bgColor: "from-orange-50 to-amber-50"
     },
     {
       icon: Baby,
-      title: "New Parents & Expecting",
-      subtitle: "Nurturing New Beginnings",
-      description: "Navigate the beautiful journey of parenthood with confidence, creating a loving environment for your growing family.",
-      benefits: [
-        "Pregnancy support & emotional preparation",
-        "Postpartum healing & adjustment guidance",
-        "Parent bonding & attachment strategies",
-        "Sleep training & infant care confidence",
-        "Managing parent anxiety & overwhelming feelings",
-        "Creating healthy family routines & boundaries"
-      ],
+      title: t('beneficiaries.groups.new_parents.title'),
+      subtitle: t('beneficiaries.groups.new_parents.subtitle'),
+      description: t('beneficiaries.groups.new_parents.description'),
+      benefits: t('beneficiaries.groups.new_parents.features', { returnObjects: true }) as string[],
       color: "from-purple-500 to-violet-500",
       bgColor: "from-purple-50 to-violet-50"
     },
     {
       icon: UserCheck,
-      title: "Seniors & Retirees",
-      subtitle: "Embracing Golden Years",  
-      description: "Find new purpose, maintain vitality, and create meaningful connections in your retirement years with wisdom and grace.",
-      benefits: [
-        "Life transition & retirement adjustment",
-        "Health & wellness maintenance strategies",
-        "Relationship nurturing & social connections", 
-        "Legacy planning & wisdom sharing",
-        "Overcoming loneliness & isolation",
-        "Spiritual growth & life reflection"
-      ],
+      title: t('beneficiaries.groups.seniors.title'),
+      subtitle: t('beneficiaries.groups.seniors.subtitle'),  
+      description: t('beneficiaries.groups.seniors.description'),
+      benefits: t('beneficiaries.groups.seniors.features', { returnObjects: true }) as string[],
       color: "from-indigo-500 to-blue-500",
       bgColor: "from-indigo-50 to-blue-50"
     }
@@ -197,33 +155,32 @@ export default function Landing() {
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-rose-100 to-orange-100 rounded-full mb-8">
               <div className="w-2 h-2 bg-gradient-to-r from-rose-500 to-orange-500 rounded-full animate-pulse"></div>
-              <span className="text-sm font-medium text-slate-700 tracking-wide">Welcome to Transformation</span>
+              <span className="text-sm font-medium text-slate-700 tracking-wide">{t('hero.badge')}</span>
             </div>
             
             <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold mb-8 leading-tight">
               <span className="bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent block mb-4">
-                Happinez
+                {t('hero.title')}
               </span>
               <span className="text-slate-800 dark:text-slate-200 text-5xl md:text-6xl lg:text-7xl">
-                Within
+                {t('hero.subtitle')}
               </span>
             </h1>
             
             <p className="text-xl md:text-2xl text-slate-600 max-w-4xl mx-auto leading-relaxed mb-12">
-              Transform your life with personalized coaching, healing sessions, and spiritual guidance. 
-              Discover inner peace, strengthen relationships, and unlock your true potential.
+              {t('hero.description')}
             </p>
             
             <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-20">
               <Link href="/services">
                 <Button className="glass-button px-10 py-6 text-lg rounded-2xl font-semibold group hover:scale-105 transition-all duration-300">
-                  Explore Services
+                  {t('hero.cta_primary')}
                   <div className="ml-2 group-hover:translate-x-1 transition-transform">→</div>
                 </Button>
               </Link>
               <Link href="/contact">
                 <Button variant="outline" className="px-10 py-6 text-lg rounded-2xl font-semibold border-2 border-slate-300 hover:border-rose-300 hover:bg-rose-50 transition-all duration-300">
-                  Book Consultation
+                  {t('hero.cta_secondary')}
                 </Button>
               </Link>
             </div>
@@ -237,7 +194,7 @@ export default function Landing() {
                 <div className="relative">
                   <img 
                     src={photo} 
-                    alt="Tushar Mehta - Life Coach and Healer" 
+                    alt={t('hero.photo_alt')} 
                     className="w-72 h-72 mx-auto rounded-full object-cover border-8 border-white/50 shadow-2xl"
                     data-testid="hero-profile-image"
                   />
@@ -245,20 +202,19 @@ export default function Landing() {
               </div>
               
               <h3 className="text-5xl font-bold mb-4 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent">
-                Tushar Mehta
+                {t('hero.name')}
               </h3>
               <div className="space-y-4 mb-8">
-                <p className="text-2xl font-semibold text-slate-700">Life Coach & Spiritual Healer</p>
-                <p className="text-lg text-slate-600">Author • Motivational Speaker • Wellness Guide</p>
+                <p className="text-2xl font-semibold text-slate-700">{t('hero.founder')}</p>
+                <p className="text-lg text-slate-600">{t('hero.roles')}</p>
                 <p className="text-slate-600 max-w-xl mx-auto leading-relaxed">
-                  Transforming lives through personalized healing, spiritual guidance, and holistic wellness approaches. 
-                  Helping individuals discover their inner strength and create lasting positive change.
+                  {t('hero.intro')}
                 </p>
               </div>
               
               {/* Credentials */}
               <div className="flex flex-wrap justify-center gap-3">
-                {['Certified Life Coach', 'Spiritual Healer', 'Published Author', 'Motivational Speaker', 'Wellness Expert'].map((credential, index) => (
+                {(t('hero.credentials', { returnObjects: true }) as string[]).map((credential: string, index: number) => (
                   <span key={index} className="px-4 py-2 bg-gradient-to-r from-rose-100 to-orange-100 text-sm font-medium text-slate-700 rounded-full border border-rose-200">
                     {credential}
                   </span>
@@ -269,17 +225,13 @@ export default function Landing() {
 
           {/* Trust Indicators */}
           <div className="mt-20 text-center">
-            <p className="text-sm text-slate-500 mb-8 uppercase tracking-wider">Trusted By</p>
+            <p className="text-sm text-slate-500 mb-8 uppercase tracking-wider">{t('trust.title')}</p>
             <div className="flex flex-wrap justify-center items-center gap-8 opacity-60">
-              <div className="glass-card px-6 py-3 rounded-xl">
-                <span className="text-sm font-medium text-slate-600">Mumbai Wellness Center</span>
-              </div>
-              <div className="glass-card px-6 py-3 rounded-xl">
-                <span className="text-sm font-medium text-slate-600">Delhi Healing Hub</span>
-              </div>
-              <div className="glass-card px-6 py-3 rounded-xl">
-                <span className="text-sm font-medium text-slate-600">Bangalore Mindfulness</span>
-              </div>
+              {(t('trust.partners', { returnObjects: true }) as string[]).map((partner: string, index: number) => (
+                <div key={index} className="glass-card px-6 py-3 rounded-xl">
+                  <span className="text-sm font-medium text-slate-600">{partner}</span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -365,7 +317,7 @@ export default function Landing() {
                     </p>
                   </div>
                   <div className="space-y-3">
-                    <h4 className="font-semibold text-slate-700 mb-3">How We Help:</h4>
+                    <h4 className="font-semibold text-slate-700 mb-3">{t('beneficiaries.help_heading')}</h4>
                     {beneficiary.benefits.map((benefit, idx) => (
                       <div key={idx} className="flex items-start gap-3 text-sm text-slate-600">
                         <div className={`w-2 h-2 rounded-full bg-gradient-to-r ${beneficiary.color} flex-shrink-0 mt-2`}></div>
@@ -408,7 +360,7 @@ export default function Landing() {
                     <div className="flex items-center justify-center h-full bg-gradient-to-br from-rose-200/30 to-orange-200/20">
                       <div className="text-center text-slate-500">
                         <Calendar className="h-12 w-12 mx-auto mb-2 opacity-50" />
-                        <p className="text-sm">Event Image</p>
+                        <p className="text-sm">{t('events.image_placeholder')}</p>
                       </div>
                     </div>
                   )}

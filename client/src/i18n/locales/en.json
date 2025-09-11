@@ -12,11 +12,18 @@
     "dashboard": "Dashboard"
   },
   "hero": {
-    "title": "Transform Your Life",
-    "subtitle": "Find Your Purpose",
-    "description": "Join thousands who have discovered inner peace, healed relationships, and unlocked their true potential with Tushar Mehta's holistic approach to life transformation.",
-    "cta_primary": "Start Your Journey",
-    "cta_secondary": "Explore Events",
+    "badge": "Welcome to Transformation",
+    "title": "Happinez",
+    "subtitle": "Within",
+    "description": "Transform your life with personalized coaching, healing sessions, and spiritual guidance. Discover inner peace, strengthen relationships, and unlock your true potential.",
+    "cta_primary": "Explore Services",
+    "cta_secondary": "Book Consultation",
+    "name": "Tushar Mehta",
+    "founder": "Life Coach & Spiritual Healer",
+    "roles": "Author • Motivational Speaker • Wellness Guide",
+    "intro": "Transforming lives through personalized healing, spiritual guidance, and holistic wellness approaches. Helping individuals discover their inner strength and create lasting positive change.",
+    "photo_alt": "Tushar Mehta - Life Coach and Healer",
+    "credentials": ["Certified Life Coach", "Spiritual Healer", "Published Author", "Motivational Speaker", "Wellness Expert"],
     "stats": {
       "lives_transformed": "Lives Transformed",
       "workshops": "Workshops Conducted", 
@@ -66,28 +73,91 @@
   "beneficiaries": {
     "title": "Who Can Benefit",
     "description": "Our holistic approach helps individuals from all walks of life transform their challenges into opportunities for growth and healing.",
+    "help_heading": "How We Help:",
     "groups": {
       "students": {
-        "title": "Students & Professionals",
-        "description": "Overcome exam stress, build confidence, and achieve career clarity with personalized guidance and motivation.",
-        "features": ["Academic Performance", "Career Growth", "Stress Management"]
+        "title": "Students & Young Adults",
+        "subtitle": "Building Foundation for Success",
+        "description": "Navigate academic pressures, career confusion, and personal growth challenges with confidence and clarity.",
+        "features": [
+          "Academic stress management & study techniques",
+          "Career guidance & goal setting strategies", 
+          "Confidence building & self-esteem development",
+          "Relationship skills & social anxiety support",
+          "Exam anxiety & performance enhancement",
+          "Future planning & decision making clarity"
+        ]
       },
       "couples": {
-        "title": "Couples & Families",
-        "description": "Strengthen relationships, improve communication, and create lasting harmony in your personal connections.",
-        "features": ["Relationship Healing", "Family Bonds", "Communication Skills"]
+        "title": "Couples & Relationships",
+        "subtitle": "Strengthening Bonds of Love",
+        "description": "Transform relationship challenges into deeper connections through healing communication and mutual understanding.",
+        "features": [
+          "Communication skills & conflict resolution",
+          "Trust rebuilding & emotional intimacy",
+          "Marriage preparation & compatibility guidance",
+          "Family planning & relationship goals",
+          "Overcoming past trauma & healing together",
+          "Creating lasting love & partnership harmony"
+        ]
+      },
+      "families": {
+        "title": "Families & Parents",
+        "subtitle": "Creating Harmonious Homes",
+        "description": "Build stronger family bonds, improve parent-child relationships, and create a nurturing home environment.",
+        "features": [
+          "Parenting strategies & child development guidance",
+          "Family conflict resolution & communication",
+          "Sibling rivalry & household harmony",
+          "Teenage challenges & adolescent support", 
+          "Multi-generational healing & traditions",
+          "Creating family values & legacy building"
+        ]
       },
       "entrepreneurs": {
-        "title": "Entrepreneurs & Leaders",
-        "description": "Develop leadership skills, overcome challenges, and achieve sustainable success in your ventures.",
-        "features": ["Leadership Development", "Business Growth", "Decision Making"]
+        "title": "Working Professionals",
+        "subtitle": "Achieving Work-Life Balance",
+        "description": "Excel in your career while maintaining personal well-being, managing stress, and building meaningful relationships.",
+        "features": [
+          "Career growth & leadership development",
+          "Work-life balance & stress management", 
+          "Professional networking & communication skills",
+          "Workplace conflict resolution & team dynamics",
+          "Entrepreneurship guidance & business mindset",
+          "Burnout prevention & energy management"
+        ]
       },
-      "seekers": {
-        "title": "Spiritual Seekers",
-        "description": "Deepen your spiritual journey, find inner peace, and connect with your higher purpose through guided practices.",
-        "features": ["Inner Peace", "Spiritual Growth", "Purpose Discovery"]
+      "new_parents": {
+        "title": "New Parents & Expecting",
+        "subtitle": "Nurturing New Beginnings",
+        "description": "Navigate the beautiful journey of parenthood with confidence, creating a loving environment for your growing family.",
+        "features": [
+          "Pregnancy support & emotional preparation",
+          "Postpartum healing & adjustment guidance",
+          "Parent bonding & attachment strategies",
+          "Sleep training & infant care confidence",
+          "Managing parent anxiety & overwhelming feelings",
+          "Creating healthy family routines & boundaries"
+        ]
+      },
+      "seniors": {
+        "title": "Seniors & Retirees",
+        "subtitle": "Embracing Golden Years",
+        "description": "Find new purpose, maintain vitality, and create meaningful connections in your retirement years with wisdom and grace.",
+        "features": [
+          "Life transition & retirement adjustment",
+          "Health & wellness maintenance strategies",
+          "Relationship nurturing & social connections",
+          "Legacy planning & wisdom sharing",
+          "Overcoming loneliness & isolation",
+          "Spiritual growth & life reflection"
+        ]
       }
     }
+  },
+  "trust": {
+    "title": "Trusted By",
+    "partners": ["Mumbai Wellness Center", "Delhi Healing Hub", "Bangalore Mindfulness"]
   },
   "testimonials": {
     "title": "Success Stories",
@@ -98,7 +168,8 @@
     "description": "Join our transformative workshops and healing sessions. Experience the power of collective growth and healing.",
     "view_all": "View All Events",
     "register": "Register Now",
-    "seats_left": "seats left"
+    "seats_left": "seats left",
+    "image_placeholder": "Event Image"
   },
   "cta": {
     "title": "Ready to Transform Your Life?",
