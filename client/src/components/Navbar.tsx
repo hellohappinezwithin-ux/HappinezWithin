@@ -73,7 +73,7 @@ export default function Navbar() {
               className="bg-gradient-to-r from-rose-500 to-pink-500 text-white px-6 py-2 rounded-2xl text-sm hover:from-rose-600 hover:to-pink-600 shadow-sm"
               data-testid="nav-register-webinar"
             >
-              <Link href="/events">Register for Webinar</Link>
+              <Link href="/events">{t('nav.register_webinar')}</Link>
             </Button>
             
             {isAuthenticated ? (
@@ -184,7 +184,7 @@ export default function Navbar() {
                   className="w-full bg-gradient-to-r from-rose-500 to-pink-500 text-white hover:from-rose-600 hover:to-pink-600 rounded-lg py-3 text-base font-medium shadow-sm mt-4"
                   data-testid="nav-mobile-register-webinar-always"
                 >
-                  <Link href="/events" onClick={() => setIsOpen(false)}>Register for Webinar</Link>
+                  <Link href="/events" onClick={() => setIsOpen(false)}>{t('nav.register_webinar')}</Link>
                 </Button>
                 
                 {isAuthenticated ? (
