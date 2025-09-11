@@ -236,10 +236,14 @@ export default function Landing() {
                 <div className="absolute -inset-8 bg-gradient-to-r from-rose-500 via-pink-500 to-orange-500 rounded-full opacity-20 group-hover:opacity-30 transition-opacity duration-500 blur-2xl"></div>
                 <div className="relative">
                   <img 
-                    src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2001_00_13%20PM_1753947298609-CgsfP7ak.png" 
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&h=800&q=80" 
                     alt="Tushar Mehta - Life Coach and Healer" 
                     className="w-72 h-72 mx-auto rounded-full object-cover border-8 border-white/50 shadow-2xl"
                     data-testid="hero-profile-image"
+                    onError={(e) => {
+                      console.log('Profile image failed to load');
+                      e.currentTarget.src = 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800&q=80';
+                    }}
                   />
                 </div>
               </div>
