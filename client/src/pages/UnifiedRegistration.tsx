@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useTranslation } from 'react-i18next';
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -17,63 +17,20 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, ArrowRight, Calendar, Clock, MapPin, User, Mail, Phone, Globe } from "lucide-react";
 import { webinarApi } from "@/lib/api";
-
-// Form validation schema
-const baseSchema = z.object({
-  fullName: z.string().min(2, "Full name is required"),
-  dateOfBirth: z.string().min(1, "Date of birth is required"),
-  timeOfBirth: z.string().optional(),
-  placeOfBirth: z.string().min(1, "Place of birth is required"),
-  gender: z.enum(["male", "female", "prefer-not-to-say"]),
-  email: z.string().email("Valid email is required"),
-  phone: z.string().min(10, "Valid phone number is required"),
-  city: z.string().min(1, "City is required"),
-  registrationType: z.enum(["consultancy", "webinar", "course"]),
-});
-
-const consultancySchema = baseSchema.extend({
-  preferredMode: z.enum(["in-person", "online"]).optional(),
-  preferredDay: z.enum(["weekdays", "weekends", "flexible"]).optional(),
-  preferredTime: z.enum(["morning", "afternoon", "evening"]).optional(),
-  concernCategory: z.enum(["relationship", "parenting", "mental-awareness", "work-life-balance", "self-growth"]).optional(),
-  concernDescription: z.string().optional(),
-  consultancyConsent: z.boolean().optional(),
-});
-
-const webinarSchema = baseSchema.extend({
-  hearAbout: z.enum(["social", "word-of-mouth", "website", "other"]).optional(),
-  motivation: z.enum(["healing", "relationships", "stress-wellness"]).optional(),
-  areaOfInterest: z.enum(["personal-growth", "relationships", "stress-balance"]).optional(),
-  expectations: z.array(z.string()).optional(),
-  attendedBefore: z.boolean().optional(),
-  receiveUpdates: z.boolean().optional(),
-  webinarConsent: z.boolean().optional(),
-});
-
-const courseSchema = baseSchema.extend({
-  challenges: z.string().optional(),
-  courseMotivation: z.string().optional(),
-  balanceStruggles: z.string().optional(),
-  courseExpectations: z.string().optional(),
-  learningFormat: z.enum(["online", "in-person", "hybrid"]).optional(),
-  coachingInterest: z.string().optional(),
-  happinessBlocks: z.string().optional(),
-  desiredResults: z.string().optional(),
-  problemSolvingStyle: z.string().optional(),
-  sciencesInterest: z.string().optional(),
-  courseConsent: z.boolean().optional(),
-});
-
-const unifiedSchema = z.union([consultancySchema, webinarSchema, courseSchema]);
-
-type UnifiedFormData = z.infer<typeof unifiedSchema>;
+import { getUnifiedSchema, UnifiedFormData } from "@/lib/validation-schemas";
+import { SubmitHandler } from "react-hook-form";
 
 export default function UnifiedRegistration() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { toast } = useToast();
   const [, setLocation] = useLocation();
   const [registrationType, setRegistrationType] = useState<"consultancy" | "webinar" | "course">("webinar");
   const [selectedWebinarId, setSelectedWebinarId] = useState<string | null>(null);
+
+  // Create dynamic validation schema that updates when language changes
+  const validationSchema = useMemo(() => {
+    return getUnifiedSchema(t, registrationType);
+  }, [t, registrationType, i18n.language]);
 
   // Fetch webinars to show selected webinar details
   const { data: webinars = [] } = useQuery({
@@ -101,14 +58,11 @@ export default function UnifiedRegistration() {
   }, []);
 
   const form = useForm<UnifiedFormData>({
-    resolver: zodResolver(unifiedSchema),
+    resolver: zodResolver(validationSchema),
     defaultValues: {
       registrationType: "webinar",
       gender: "prefer-not-to-say",
-      expectations: [],
-      attendedBefore: false,
-      receiveUpdates: true,
-    }
+    } as Partial<UnifiedFormData>
   });
 
   const submitMutation = useMutation({
