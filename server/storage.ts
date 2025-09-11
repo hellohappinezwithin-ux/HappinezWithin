@@ -872,7 +872,7 @@ class DatabaseStorage implements IStorage {
   }
 
   private async createSampleData() {
-    // Create sample webinars with images
+    // Create sample webinars
     const sampleWebinars = [
       {
         id: 'chakra-healing-workshop',
@@ -883,7 +883,6 @@ class DatabaseStorage implements IStorage {
         price: '₹4,999',
         maxAttendees: 50,
         zoomLink: 'https://zoom.us/j/chakra-healing',
-        imagePath: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
         isActive: true
       },
       {
@@ -895,7 +894,6 @@ class DatabaseStorage implements IStorage {
         price: '₹1,999',
         maxAttendees: 100,
         zoomLink: 'https://zoom.us/j/inner-balance',
-        imagePath: 'https://images.unsplash.com/photo-1588286840104-8957b019727f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
         isActive: true
       }
     ];
