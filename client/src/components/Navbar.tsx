@@ -73,7 +73,7 @@ export default function Navbar() {
               className="bg-gradient-to-r from-rose-500 to-pink-500 text-white px-6 py-2 rounded-2xl text-sm hover:from-rose-600 hover:to-pink-600 shadow-sm"
               data-testid="nav-register-webinar"
             >
-              <Link href="/events">Register for Webinar</Link>
+              <Link href="/events">{t('nav.register_webinar')}</Link>
             </Button>
             
             {isAuthenticated ? (
@@ -118,7 +118,7 @@ export default function Navbar() {
                     <DropdownMenuItem asChild>
                       <Link href="/dashboard" className="flex items-center" data-testid="nav-dashboard">
                         <User className="mr-2 h-4 w-4" />
-                        Dashboard
+                        {t('nav.dashboard')}
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
@@ -141,7 +141,7 @@ export default function Navbar() {
               >
                 <a href="/api/login" className="flex items-center gap-2">
                   <User className="h-4 w-4" />
-                  <span className="heading-secondary">Login</span>
+                  <span className="heading-secondary">{t('nav.login')}</span>
                 </a>
               </Button>
             )}
@@ -184,7 +184,7 @@ export default function Navbar() {
                   className="w-full bg-gradient-to-r from-rose-500 to-pink-500 text-white hover:from-rose-600 hover:to-pink-600 rounded-lg py-3 text-base font-medium shadow-sm mt-4"
                   data-testid="nav-mobile-register-webinar-always"
                 >
-                  <Link href="/events" onClick={() => setIsOpen(false)}>Register for Webinar</Link>
+                  <Link href="/events" onClick={() => setIsOpen(false)}>{t('nav.register_webinar')}</Link>
                 </Button>
                 
                 {isAuthenticated ? (
@@ -212,7 +212,7 @@ export default function Navbar() {
                       onClick={() => setIsOpen(false)}
                       data-testid="nav-mobile-dashboard"
                     >
-                      Dashboard
+                      {t('nav.dashboard')}
                     </Link>
                     
                     {user?.isAdmin && (
@@ -222,7 +222,7 @@ export default function Navbar() {
                         onClick={() => setIsOpen(false)}
                         data-testid="nav-mobile-admin"
                       >
-                        Admin Panel
+                        {t('nav.admin')}
                       </Link>
                     )}
                     
@@ -231,7 +231,7 @@ export default function Navbar() {
                       className="block px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-red-600 hover:bg-red-50 transition-all"
                       data-testid="nav-mobile-logout"
                     >
-                      Log out
+                      {t('nav.logout')}
                     </a>
                   </div>
                 ) : (
@@ -245,7 +245,7 @@ export default function Navbar() {
                       >
                         <a href="/api/login" className="flex items-center justify-center gap-2">
                           <User className="h-4 w-4" />
-                          Login
+                          {t('nav.login')}
                         </a>
                       </Button>
                     </div>
