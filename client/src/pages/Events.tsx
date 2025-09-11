@@ -105,11 +105,22 @@ export default function Events() {
                 <Card key={webinar.id} className="shadow-card overflow-hidden card-hover" data-testid={`event-${webinar.id}`}>
                   {/* Event Image Section */}
                   <div className="relative h-48 bg-gradient-to-br from-primary/10 to-secondary/10">
+                    {/* Debug: Show imagePath */}
+                    {process.env.NODE_ENV === 'development' && (
+                      <div className="absolute top-0 left-0 z-10 bg-black/80 text-white text-xs p-1 max-w-full truncate">
+                        IMG: {webinar.imagePath || 'NO_PATH'}
+                      </div>
+                    )}
                     {webinar.imagePath ? (
                       <img 
                         src={webinar.imagePath} 
                         alt={webinar.title}
                         className="w-full h-full object-cover"
+                        onError={(e) => {
+                          console.log('Image failed to load:', webinar.imagePath);
+                          e.currentTarget.style.display = 'none';
+                        }}
+                        onLoad={() => console.log('Image loaded successfully:', webinar.imagePath)}
                       />
                     ) : (
                       <div className="flex items-center justify-center h-full bg-gradient-to-br from-primary/20 to-secondary/20">
