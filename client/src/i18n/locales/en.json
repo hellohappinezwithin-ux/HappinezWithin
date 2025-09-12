@@ -190,42 +190,114 @@
     "cancel": "Cancel",
     "required": "Required",
     "unified_registration": {
-      "title": "Registration Form",
-      "subtitle": "Choose your registration type and fill in your details",
-      "registration_type": "Registration Type",
-      "personal_consultancy": "Personal Consultancy",
-      "webinar_registration": "Webinar Registration", 
-      "course_interest": "Course Interest",
-      "personal_info": "Personal Information",
-      "additional_info": "Additional Information",
-      "consultation_details": "Consultation Details",
-      "webinar_details": "Webinar Details",
-      "course_details": "Course Details",
-      "placeholders": {
-        "full_name": "Enter your full name",
-        "email": "your@email.com",
-        "phone": "Enter your phone number",
-        "whatsapp": "Enter your WhatsApp number",
-        "occupation": "Enter your occupation",
-        "select_age_group": "Select age group",
-        "select_gender": "Select gender",
-        "consultation_reason": "What would you like to discuss in the consultation?",
-        "expectations": "What are your expectations from this session?",
-        "course_interest": "Which courses are you interested in?"
+      "header": {
+        "title": "Registration Form",
+        "subtitle": "Choose your registration type and fill in your details"
       },
-      "options": {
-        "age_groups": {
-          "18_25": "18-25 years",
-          "26_35": "26-35 years", 
-          "36_45": "36-45 years",
-          "46_55": "46-55 years",
-          "56_plus": "56+ years"
+      "sections": {
+        "personal_info": {
+          "title": "Personal Information",
+          "subtitle": "Please provide your basic details"
         },
-        "genders": {
-          "male": "Male",
-          "female": "Female",
-          "other": "Other",
-          "prefer_not_to_say": "Prefer not to say"
+        "service_selection": {
+          "title": "Choose Your Service",
+          "subtitle": "Select the type of service you're interested in"
+        },
+        "consultancy": {
+          "title": "Consultation Details",
+          "subtitle": "Tell us more about what you'd like to discuss"
+        }
+      },
+      "service_types": {
+        "consultancy": {
+          "title": "Personal Consultancy",
+          "description": "One-on-one guidance for life challenges",
+          "price": "Starting from ₹1,500"
+        },
+        "webinar": {
+          "title": "Webinar Registration",
+          "description": "Join our transformative group sessions",
+          "price": "Free - ₹500"
+        },
+        "course": {
+          "title": "Course Interest",
+          "description": "Express interest in our upcoming courses",
+          "price": "₹2,000 - ₹5,000"
+        }
+      },
+      "fields": {
+        "full_name": {
+          "label": "Full Name",
+          "placeholder": "Enter your full name"
+        },
+        "date_of_birth": {
+          "label": "Date of Birth"
+        },
+        "time_of_birth": {
+          "label": "Time of Birth"
+        },
+        "place_of_birth": {
+          "label": "Place of Birth",
+          "placeholder": "Enter your birth place"
+        },
+        "gender": {
+          "label": "Gender",
+          "options": {
+            "male": "Male",
+            "female": "Female",
+            "prefer_not_to_say": "Prefer not to say"
+          }
+        },
+        "email": {
+          "label": "Email Address",
+          "placeholder": "your@email.com"
+        },
+        "phone": {
+          "label": "Phone Number",
+          "placeholder": "Enter your phone number"
+        },
+        "city": {
+          "label": "City",
+          "placeholder": "Enter your city"
+        },
+        "preferred_mode": {
+          "label": "Preferred Mode",
+          "placeholder": "Select consultation mode",
+          "options": {
+            "in_person": "In Person",
+            "online": "Online"
+          }
+        },
+        "preferred_day": {
+          "label": "Preferred Day",
+          "options": {
+            "weekdays": "Weekdays",
+            "weekends": "Weekends",
+            "flexible": "Flexible"
+          }
+        },
+        "preferred_time": {
+          "label": "Preferred Time",
+          "options": {
+            "morning": "Morning (9 AM - 12 PM)",
+            "afternoon": "Afternoon (12 PM - 6 PM)",
+            "evening": "Evening (6 PM - 9 PM)"
+          }
+        },
+        "concern_category": {
+          "label": "Main Concern Category",
+          "placeholder": "Select your primary concern",
+          "options": {
+            "relationship": "Relationship & Love",
+            "parenting": "Parenting & Family",
+            "mental_awareness": "Mental Health & Awareness",
+            "work_life_balance": "Work-Life Balance",
+            "self_growth": "Self Growth & Spirituality"
+          }
+        },
+        "concern_description": {
+          "label": "Describe Your Concern",
+          "placeholder": "Please describe what you'd like to discuss in detail..."
         }
       },
       "validation": {
