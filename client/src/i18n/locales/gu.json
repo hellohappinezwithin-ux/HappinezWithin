@@ -115,7 +115,146 @@
     "occupation": "વ્યવસાય",
     "submit": "સબમિટ કરો",
     "cancel": "રદ કરો",
-    "required": "આવશ્યક"
+    "required": "આવશ્યક",
+    "unified_registration": {
+      "header": {
+        "title": "નોંધણી ફોર્મ",
+        "subtitle": "તમારો નોંધણી પ્રકાર પસંદ કરો અને તમારી વિગતો ભરો"
+      },
+      "sections": {
+        "personal_info": {
+          "title": "વ્યક્તિગત માહિતી",
+          "subtitle": "કૃપા કરીને તમારી મૂળભૂત વિગતો આપો"
+        },
+        "service_selection": {
+          "title": "તમારી સેવા પસંદ કરો",
+          "subtitle": "તમને જે પ્રકારની સેવા પસંદ છે તે પસંદ કરો"
+        },
+        "consultancy": {
+          "title": "સલાહકારી વિગતો",
+          "subtitle": "વધુ જણાવો કે તમે શું ચર્ચા કરવા માંગો છો"
+        }
+      },
+      "service_types": {
+        "consultancy": {
+          "title": "વ્યક્તિગત સલાહકારી",
+          "description": "જીવનની પડકારો માટે વ્યક્તિગત માર્ગદર્શન",
+          "price": "₹1,500 થી શરૂ"
+        },
+        "webinar": {
+          "title": "વેબિનાર નોંધણી",
+          "description": "અમારા પરિવર્તનકારી ગ્રુપ સેશનમાં જોડાઓ",
+          "price": "મફત - ₹500"
+        },
+        "course": {
+          "title": "કોર્સમાં રસ",
+          "description": "અમારા આવનારા કોર્સમાં રસ વ્યક્ત કરો",
+          "price": "₹2,000 - ₹5,000"
+        }
+      },
+      "fields": {
+        "full_name": {
+          "label": "સંપૂર્ણ નામ",
+          "placeholder": "તમારું સંપૂર્ણ નામ દાખલ કરો"
+        },
+        "date_of_birth": {
+          "label": "જન્મ તારીખ"
+        },
+        "time_of_birth": {
+          "label": "જન્મ સમય"
+        },
+        "place_of_birth": {
+          "label": "જન્મ સ્થળ",
+          "placeholder": "તમારું જન્મ સ્થળ દાખલ કરો"
+        },
+        "gender": {
+          "label": "લિંગ",
+          "options": {
+            "male": "પુરુષ",
+            "female": "સ્ત્રી",
+            "prefer_not_to_say": "ન કહેવું પસંદ કરીશ"
+          }
+        },
+        "email": {
+          "label": "ઇમેઇલ સરનામું",
+          "placeholder": "your@email.com"
+        },
+        "phone": {
+          "label": "ફોન નંબર",
+          "placeholder": "તમારો ફોન નંબર દાખલ કરો"
+        },
+        "city": {
+          "label": "શહેર",
+          "placeholder": "તમારું શહેર દાખલ કરો"
+        },
+        "preferred_mode": {
+          "label": "પસંદીદા પદ્ધતિ",
+          "placeholder": "સલાહકારી પદ્ધતિ પસંદ કરો",
+          "options": {
+            "in_person": "રૂબરૂ",
+            "online": "ઑનલાઇન"
+          }
+        },
+        "preferred_day": {
+          "label": "પસંદીદા દિવસ",
+          "options": {
+            "weekdays": "અઠવાડિયાના દિવસો",
+            "weekends": "સપ્તાહાંત",
+            "flexible": "લવચીક"
+          }
+        },
+        "preferred_time": {
+          "label": "પસંદીદા સમય",
+          "options": {
+            "morning": "સવાર (9 વાગ્યે - 12 વાગ્યે)",
+            "afternoon": "બપોર (12 વાગ્યે - 6 વાગ્યે)",
+            "evening": "સાંજ (6 વાગ્યે - 9 વાગ્યે)"
+          }
+        },
+        "concern_category": {
+          "label": "મુખ્ય ચિંતા શ્રેણી",
+          "placeholder": "તમારી મુખ્ય ચિંતા પસંદ કરો",
+          "options": {
+            "relationship": "સંબંધો અને પ્રેમ",
+            "parenting": "વાલીપણા અને કુટુંબ",
+            "mental_awareness": "માનસિક આરોગ્ય અને જાગૃતિ",
+            "work_life_balance": "કાર્ય-જીવન સંતુલન",
+            "self_growth": "સ્વ-વિકાસ અને આધ્યાત્મ"
+          }
+        },
+        "concern_description": {
+          "label": "તમારી ચિંતાનું વર્ણન કરો",
+          "placeholder": "કૃપા કરીને વિગતથી જણાવો કે તમે શું ચર્ચા કરવા માંગો છો..."
+        }
+      },
+      "validation": {
+        "full_name_required": "સંપૂર્ણ નામ આવશ્યક છે",
+        "full_name_min": "સંપૂર્ણ નામ ઓછામાં ઓછું 2 અક્ષરનું હોવું જોઈએ",
+        "date_of_birth_required": "જન્મ તારીખ આવશ્યક છે",
+        "place_of_birth_required": "જન્મ સ્થળ આવશ્યક છે",
+        "city_required": "શહેર આવશ્યક છે",
+        "email_required": "ઇમેઇલ સરનામું આવશ્યક છે",
+        "email_invalid": "કૃપા કરીને માન્ય ઇમેઇલ સરનામું દાખલ કરો",
+        "phone_required": "ફોન નંબર આવશ્યક છે",
+        "phone_invalid": "કૃપા કરીને માન્ય ફોન નંબર દાખલ કરો",
+        "whatsapp_invalid": "કૃપા કરીને માન્ય વ્હોટ્સએપ નંબર દાખલ કરો",
+        "age_group_required": "કૃપા કરીને ઉંમર જૂથ પસંદ કરો",
+        "gender_required": "કૃપા કરીને લિંગ પસંદ કરો",
+        "occupation_required": "વ્યવસાય આવશ્યક છે",
+        "consultation_reason_required": "કૃપા કરીને જણાવો કે તમે શું ચર્ચા કરવા માંગો છો",
+        "expectations_required": "કૃપા કરીને તમારી અપેક્ષાઓ શેર કરો",
+        "course_interest_required": "કૃપા કરીને જણાવો કે તમને કયા કોર્સમાં રસ છે"
+      },
+      "buttons": {
+        "submit": "નોંધણી સબમિટ કરો",
+        "submitting": "સબમિટ કરી રહ્યાં છીએ...",
+        "select_webinar": "નોંધણી માટે એક વેબિનાર પસંદ કરો"
+      },
+      "success": {
+        "title": "નોંધણી સફળ!",
+        "message": "નોંધણી બદલ આભાર. તમને ટૂંક સમયમાં પુષ્ટિકરણ ઇમેઇલ મળશે."
+      }
+    }
   },
   "about": {
     "hero": {

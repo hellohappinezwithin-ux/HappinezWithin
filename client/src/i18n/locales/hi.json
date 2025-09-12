@@ -115,7 +115,146 @@
     "occupation": "व्यवसाय",
     "submit": "जमा करें",
     "cancel": "रद्द करें",
-    "required": "आवश्यक"
+    "required": "आवश्यक",
+    "unified_registration": {
+      "header": {
+        "title": "पंजीकरण फॉर्म",
+        "subtitle": "अपना पंजीकरण प्रकार चुनें और अपने विवरण भरें"
+      },
+      "sections": {
+        "personal_info": {
+          "title": "व्यक्तिगत जानकारी",
+          "subtitle": "कृपया अपने बुनियादी विवरण प्रदान करें"
+        },
+        "service_selection": {
+          "title": "अपनी सेवा चुनें",
+          "subtitle": "उस सेवा का प्रकार चुनें जिसमें आप रुचि रखते हैं"
+        },
+        "consultancy": {
+          "title": "परामर्श विवरण",
+          "subtitle": "बताएं कि आप क्या चर्चा करना चाहते हैं"
+        }
+      },
+      "service_types": {
+        "consultancy": {
+          "title": "व्यक्तिगत परामर्श",
+          "description": "जीवन की चुनौतियों के लिए व्यक्तिगत मार्गदर्शन",
+          "price": "₹1,500 से शुरू"
+        },
+        "webinar": {
+          "title": "वेबिनार पंजीकरण",
+          "description": "हमारे परिवर्तनकारी समूह सत्रों में शामिल हों",
+          "price": "मुफ्त - ₹500"
+        },
+        "course": {
+          "title": "कोर्स में रुचि",
+          "description": "हमारे आने वाले कोर्स में रुचि व्यक्त करें",
+          "price": "₹2,000 - ₹5,000"
+        }
+      },
+      "fields": {
+        "full_name": {
+          "label": "पूरा नाम",
+          "placeholder": "अपना पूरा नाम दर्ज करें"
+        },
+        "date_of_birth": {
+          "label": "जन्म तिथि"
+        },
+        "time_of_birth": {
+          "label": "जन्म समय"
+        },
+        "place_of_birth": {
+          "label": "जन्म स्थान",
+          "placeholder": "अपना जन्म स्थान दर्ज करें"
+        },
+        "gender": {
+          "label": "लिंग",
+          "options": {
+            "male": "पुरुष",
+            "female": "महिला",
+            "prefer_not_to_say": "न बताना पसंद करूंगा"
+          }
+        },
+        "email": {
+          "label": "ईमेल पता",
+          "placeholder": "your@email.com"
+        },
+        "phone": {
+          "label": "फोन नंबर",
+          "placeholder": "अपना फोन नंबर दर्ज करें"
+        },
+        "city": {
+          "label": "शहर",
+          "placeholder": "अपना शहर दर्ज करें"
+        },
+        "preferred_mode": {
+          "label": "पसंदीदा तरीका",
+          "placeholder": "परामर्श का तरीका चुनें",
+          "options": {
+            "in_person": "व्यक्तिगत रूप से",
+            "online": "ऑनलाइन"
+          }
+        },
+        "preferred_day": {
+          "label": "पसंदीदा दिन",
+          "options": {
+            "weekdays": "सप्ताह के दिन",
+            "weekends": "सप्ताहांत",
+            "flexible": "लचीला"
+          }
+        },
+        "preferred_time": {
+          "label": "पसंदीदा समय",
+          "options": {
+            "morning": "सुबह (9 बजे - 12 बजे)",
+            "afternoon": "दोपहर (12 बजे - 6 बजे)",
+            "evening": "शाम (6 बजे - 9 बजे)"
+          }
+        },
+        "concern_category": {
+          "label": "मुख्य चिंता श्रेणी",
+          "placeholder": "अपनी मुख्य चिंता चुनें",
+          "options": {
+            "relationship": "रिश्ते और प्रेम",
+            "parenting": "पालन-पोषण और परिवार",
+            "mental_awareness": "मानसिक स्वास्थ्य और जागरूकता",
+            "work_life_balance": "कार्य-जीवन संतुलन",
+            "self_growth": "आत्म-विकास और आध्यात्म"
+          }
+        },
+        "concern_description": {
+          "label": "अपनी चिंता का विवरण दें",
+          "placeholder": "कृपया विस्तार से बताएं कि आप क्या चर्चा करना चाहते हैं..."
+        }
+      },
+      "validation": {
+        "full_name_required": "पूरा नाम आवश्यक है",
+        "full_name_min": "पूरा नाम कम से कम 2 अक्षर का होना चाहिए",
+        "date_of_birth_required": "जन्म तिथि आवश्यक है",
+        "place_of_birth_required": "जन्म स्थान आवश्यक है",
+        "city_required": "शहर आवश्यक है",
+        "email_required": "ईमेल पता आवश्यक है",
+        "email_invalid": "कृपया एक वैध ईमेल पता दर्ज करें",
+        "phone_required": "फोन नंबर आवश्यक है",
+        "phone_invalid": "कृपया एक वैध फोन नंबर दर्ज करें",
+        "whatsapp_invalid": "कृपया एक वैध व्हाट्सऐप नंबर दर्ज करें",
+        "age_group_required": "कृपया एक आयु समूह चुनें",
+        "gender_required": "कृपया लिंग चुनें",
+        "occupation_required": "व्यवसाय आवश्यक है",
+        "consultation_reason_required": "कृपया बताएं कि आप क्या चर्चा करना चाहते हैं",
+        "expectations_required": "कृपया अपनी अपेक्षाएं साझा करें",
+        "course_interest_required": "कृपया बताएं कि आप किन कोर्स में रुचि रखते हैं"
+      },
+      "buttons": {
+        "submit": "पंजीकरण जमा करें",
+        "submitting": "जमा कर रहे हैं...",
+        "select_webinar": "पंजीकरण के लिए एक वेबिनार चुनें"
+      },
+      "success": {
+        "title": "पंजीकरण सफल!",
+        "message": "पंजीकरण के लिए धन्यवाद। आपको जल्द ही पुष्टि ईमेल मिलेगी।"
+      }
+    }
   },
   "about": {
     "hero": {
