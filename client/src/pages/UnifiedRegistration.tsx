@@ -622,21 +622,21 @@ export default function UnifiedRegistration() {
                       </div>
                       <div className="flex items-center space-x-2">
                         <RadioGroupItem value="stress-wellness" id="stress-wellness" />
-                        <Label htmlFor="stress-wellness">Stress & Wellness</Label>
+                        <Label htmlFor="stress-wellness">{t('forms.unified_registration.fields.webinar_experience.label')}</Label>
                       </div>
                     </RadioGroup>
                   </div>
 
                   <div>
-                    <Label>Current area of interest *</Label>
+                    <Label>{t('forms.unified_registration.fields.area_of_interest.label')}</Label>
                     <Select onValueChange={(value) => form.setValue("areaOfInterest", value as any)}>
                       <SelectTrigger>
-                        <SelectValue placeholder="Choose your focus area" />
+                        <SelectValue placeholder={t('forms.unified_registration.fields.area_of_interest.placeholder')} />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="personal-growth">Personal Growth</SelectItem>
-                        <SelectItem value="relationships">Relationships</SelectItem>
-                        <SelectItem value="stress-balance">Stress Balance</SelectItem>
+                        <SelectItem value="personal-growth">{t('forms.unified_registration.fields.area_of_interest.options.personal_growth')}</SelectItem>
+                        <SelectItem value="relationships">{t('forms.unified_registration.fields.area_of_interest.options.relationships')}</SelectItem>
+                        <SelectItem value="stress-balance">{t('forms.unified_registration.fields.area_of_interest.options.stress_balance')}</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -647,7 +647,7 @@ export default function UnifiedRegistration() {
                       checked={form.watch("attendedBefore")}
                       onCheckedChange={(checked) => form.setValue("attendedBefore", checked as boolean)}
                     />
-                    <Label htmlFor="attendedBefore">I have attended webinars before</Label>
+                    <Label htmlFor="attendedBefore">{t('forms.unified_registration.fields.attended_before.label')}</Label>
                   </div>
 
                   <div className="flex items-center space-x-2">
@@ -656,55 +656,55 @@ export default function UnifiedRegistration() {
                       checked={form.watch("receiveUpdates")}
                       onCheckedChange={(checked) => form.setValue("receiveUpdates", checked as boolean)}
                     />
-                    <Label htmlFor="receiveUpdates">I want to receive updates about future events</Label>
+                    <Label htmlFor="receiveUpdates">{t('forms.unified_registration.fields.receive_updates.label')}</Label>
                   </div>
                 </div>
               )}
 
               {registrationType === "course" && (
                 <div className="border-t pt-8 space-y-6">
-                  <h3 className="text-xl font-semibold">Course Interest Details</h3>
+                  <h3 className="text-xl font-semibold">{t('forms.unified_registration.sections.course.title')}</h3>
                   
                   <div>
-                    <Label htmlFor="challenges">What are your current challenges?</Label>
+                    <Label htmlFor="challenges">{t('forms.unified_registration.fields.challenges.label')}</Label>
                     <Textarea
                       id="challenges"
                       {...form.register("challenges")}
-                      placeholder="Describe the challenges you're facing..."
+                      placeholder={t('forms.unified_registration.fields.challenges.placeholder')}
                       className="min-h-[80px]"
                     />
                   </div>
 
                   <div>
-                    <Label htmlFor="courseMotivation">What motivates you to attend this course?</Label>
+                    <Label htmlFor="courseMotivation">{t('forms.unified_registration.fields.course_motivation.label')}</Label>
                     <Textarea
                       id="courseMotivation"
                       {...form.register("courseMotivation")}
-                      placeholder="Share your motivation..."
+                      placeholder={t('forms.unified_registration.fields.course_motivation.placeholder')}
                       className="min-h-[80px]"
                     />
                   </div>
 
                   <div>
-                    <Label>Preferred learning format *</Label>
+                    <Label>{t('forms.unified_registration.fields.learning_format.label')}</Label>
                     <Select onValueChange={(value) => form.setValue("learningFormat", value as any)}>
                       <SelectTrigger>
-                        <SelectValue placeholder="How would you like to learn?" />
+                        <SelectValue placeholder={t('forms.unified_registration.fields.learning_format.placeholder')} />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="online">Online</SelectItem>
-                        <SelectItem value="in-person">In-person</SelectItem>
-                        <SelectItem value="hybrid">Hybrid (Both)</SelectItem>
+                        <SelectItem value="online">{t('forms.unified_registration.fields.learning_format.options.online')}</SelectItem>
+                        <SelectItem value="in-person">{t('forms.unified_registration.fields.learning_format.options.in_person')}</SelectItem>
+                        <SelectItem value="hybrid">{t('forms.unified_registration.fields.learning_format.options.hybrid')}</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
 
                   <div>
-                    <Label htmlFor="desiredResults">What results do you desire from this course?</Label>
+                    <Label htmlFor="desiredResults">{t('forms.unified_registration.fields.desired_results.label')}</Label>
                     <Textarea
                       id="desiredResults"
                       {...form.register("desiredResults")}
-                      placeholder="Describe your expected outcomes..."
+                      placeholder={t('forms.unified_registration.fields.desired_results.placeholder')}
                       className="min-h-[80px]"
                     />
                   </div>
@@ -713,27 +713,27 @@ export default function UnifiedRegistration() {
 
               {/* Section D: Universal Consent (Always Shown) */}
               <div className="border-t pt-8 space-y-4">
-                <h3 className="text-xl font-semibold">Agreement & Consent</h3>
+                <h3 className="text-xl font-semibold">{t('forms.unified_registration.sections.agreement.title')}</h3>
                 
                 <div className="space-y-3">
                   <div className="flex items-start space-x-2">
                     <Checkbox id="confirmInfo" required />
                     <Label htmlFor="confirmInfo" className="text-sm leading-relaxed">
-                      I confirm that all information provided is true and accurate to the best of my knowledge.
+                      {t('forms.unified_registration.sections.agreement.info_accuracy')}
                     </Label>
                   </div>
                   
                   <div className="flex items-start space-x-2">
                     <Checkbox id="confidentiality" required />
                     <Label htmlFor="confidentiality" className="text-sm leading-relaxed">
-                      I understand that all details shared will remain strictly confidential and will only be used for providing the requested services.
+                      {t('forms.unified_registration.sections.agreement.confidentiality')}
                     </Label>
                   </div>
                   
                   <div className="flex items-start space-x-2">
                     <Checkbox id="guidelines" required />
                     <Label htmlFor="guidelines" className="text-sm leading-relaxed">
-                      I agree to follow professional guidelines and maintain respectful communication throughout the process.
+                      {t('forms.unified_registration.sections.agreement.guidelines')}
                     </Label>
                   </div>
                 </div>
@@ -751,11 +751,11 @@ export default function UnifiedRegistration() {
                   {submitMutation.isPending ? (
                     <>
                       <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
-                      Processing...
+                      {t('forms.unified_registration.buttons.submitting')}
                     </>
                   ) : (
                     <>
-                      Complete Registration
+                      {t('forms.unified_registration.buttons.submit')}
                       <ArrowRight className="ml-2 h-5 w-5" />
                     </>
                   )}

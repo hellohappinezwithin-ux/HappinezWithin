@@ -298,6 +298,56 @@
         "concern_description": {
           "label": "Describe Your Concern",
           "placeholder": "Please describe what you'd like to discuss in detail..."
+        },
+        "webinar_experience": {
+          "label": "Stress & Wellness"
+        },
+        "area_of_interest": {
+          "label": "Current area of interest *",
+          "placeholder": "Choose your focus area",
+          "options": {
+            "personal_growth": "Personal Growth",
+            "relationships": "Relationships", 
+            "stress_balance": "Stress Balance"
+          }
+        },
+        "attended_before": {
+          "label": "I have attended webinars before"
+        },
+        "receive_updates": {
+          "label": "I want to receive updates about future events"
+        },
+        "challenges": {
+          "label": "What are your current challenges?",
+          "placeholder": "Describe the challenges you're facing..."
+        },
+        "course_motivation": {
+          "label": "What motivates you to attend this course?",
+          "placeholder": "Share your motivation..."
+        },
+        "learning_format": {
+          "label": "Preferred learning format *",
+          "placeholder": "How would you like to learn?",
+          "options": {
+            "online": "Online",
+            "in_person": "In-person",
+            "hybrid": "Hybrid (Both)"
+          }
+        },
+        "desired_results": {
+          "label": "What results do you desire from this course?",
+          "placeholder": "Describe your expected outcomes..."
+        }
+      },
+      "sections": {
+        "course": {
+          "title": "Course Interest Details"
+        },
+        "agreement": {
+          "title": "Agreement & Consent",
+          "info_accuracy": "I confirm that all information provided is true and accurate to the best of my knowledge.",
+          "confidentiality": "I understand that all details shared will remain strictly confidential and will only be used for providing the requested services.",
+          "guidelines": "I agree to follow professional guidelines and maintain respectful communication throughout the process."
         }
       },
       "validation": {
@@ -319,8 +369,8 @@
         "course_interest_required": "Please tell us which courses interest you"
       },
       "buttons": {
-        "submit": "Submit Registration",
-        "submitting": "Submitting...",
+        "submit": "Complete Registration", 
+        "submitting": "Processing...",
         "select_webinar": "Select a webinar to register for"
       },
       "success": {
