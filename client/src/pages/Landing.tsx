@@ -49,17 +49,99 @@ import CHAKRA from "@assets/CHAKRA.png";
 
 import WhatsApp_Image_2025_07_30_at_8_58_16_AM_1753947603288_C224xjkw from "@assets/WhatsApp Image 2025-07-30 at 8.58.16 AM_1753947603288-C224xjkw.jpeg";
 
+// Define the EventsSection component here
+function EventsSection() {
+  const { t } = useTranslation();
+
+  // Fetch real events from API  
+  const { data: eventsData = [] } = useQuery({
+    queryKey: ["/api/webinars"],
+  });
+
+  // Only show admin-created webinars, limit to 4 for landing page
+  const upcomingEvents = Array.isArray(eventsData) ? eventsData.filter(event => event.isActive).slice(0, 4) : [];
+
+  return (
+    <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+      {upcomingEvents.map((webinar: any, index: number) => (
+        <div key={webinar.id} className="glass-card rounded-3xl overflow-hidden glass-hover">
+          <div className="aspect-video relative">
+            {webinar.imagePath ? (
+              <img 
+                src={webinar.imagePath} 
+                alt={webinar.title}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="flex items-center justify-center h-full bg-gradient-to-br from-rose-200/30 to-orange-200/20">
+                <div className="text-center text-slate-500">
+                  <Calendar className="h-12 w-12 mx-auto mb-2 opacity-50" />
+                  <p className="text-sm">{t('labels.image_placeholder')}</p>
+                </div>
+              </div>
+            )}
+            <div className="absolute top-4 left-4 flex gap-2">
+              {webinar.isFeatured && (
+                <Badge className="bg-pink-500/90 text-white px-3 py-1 backdrop-blur-sm">
+                  {t('events.featured')}
+                </Badge>
+              )}
+              <Badge className="glass-button text-white px-3 py-1 backdrop-blur-sm">
+                {webinar.isOnline ? t('events.online') : t('events.in_person')}
+              </Badge>
+            </div>
+            <div className="absolute top-4 right-4">
+              <Badge className="bg-green-600/90 text-white px-3 py-1 backdrop-blur-sm font-bold">
+                {webinar.price}
+              </Badge>
+            </div>
+          </div>
+          <div className="p-6">
+            <h3 className="heading-secondary text-xl mb-3 text-slate-800">
+              {webinar.title}
+            </h3>
+            <p className="text-body text-slate-600 mb-6 line-clamp-3">
+              {webinar.description}
+            </p>
+            <div className="space-y-3 mb-6">
+              <div className="flex items-center text-sm text-slate-600">
+                <Calendar className="h-4 w-4 mr-3" />
+                {new Date(webinar.date).toLocaleDateString('en-US', { 
+                  weekday: 'long', 
+                  year: 'numeric', 
+                  month: 'long', 
+                  day: 'numeric' 
+                })}
+              </div>
+              <div className="flex items-center text-sm text-slate-600">
+                <Clock className="h-4 w-4 mr-3" />
+                <span>{webinar.duration} {t('labels.minutes')} {t('labels.duration')}</span>
+              </div>
+              {webinar.location && (
+                <div className="flex items-center text-sm text-slate-600">
+                  <MapPin className="h-4 w-4 mr-3" />
+                  {webinar.location}
+                </div>
+              )}
+            </div>
+            <Link href={`/register?webinarId=${webinar.id}&type=webinar`}>
+              <Button className="w-full glass-button rounded-xl" data-testid={`event-register-${webinar.id}`}>
+                {webinar.ctaButtonText || t('events.register')}
+              </Button>
+            </Link>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function Landing() {
   const { t } = useTranslation();
 
   // Fetch real services from API
   const { data: servicesData = [] } = useQuery({
     queryKey: ["/api/services"],
-  });
-
-  // Fetch real events from API  
-  const { data: eventsData = [] } = useQuery({
-    queryKey: ["/api/webinars"],
   });
 
   // Icon mapping for services
@@ -132,9 +214,6 @@ export default function Landing() {
   ];
 
   // Remove sample testimonials - will be replaced with real testimonials later
-
-  // Only show admin-created webinars, limit to 4 for landing page
-  const upcomingEvents = Array.isArray(eventsData) ? eventsData.filter(event => event.isActive).slice(0, 4) : [];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-orange-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
@@ -265,7 +344,7 @@ export default function Landing() {
                   ></iframe>
                 </div>
               </div>
-              
+
               {/* Content Side */}
               <div className="lg:w-1/2 p-6 lg:p-8 flex flex-col justify-center">
                 <div className="mb-4">
@@ -378,7 +457,7 @@ export default function Landing() {
                   </Badge>
                 </div>
               </div>
-              
+
               {/* Content Side */}
               <div className="lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center">
                 <div className="mb-6">
@@ -397,11 +476,11 @@ export default function Landing() {
                   <p>
                     Honoured to meet <strong>Padma Shri Shri Tushar Shukla ji</strong>, one of the most celebrated names in contemporary Gujarati literature. He is a renowned writer and lyricist, having authored several acclaimed books and contributed to Gujarati cinema, including the 2016 film <em>Mission Mummy</em>.
                   </p>
-                  
+
                   <p>
                     Our conversation about the writing journey and his deep love for Gujarati Sahitya was truly inspiring. I feel blessed and humbled to receive his kind words of praise for my book <strong>"Echoes of Being Understood"</strong>.
                   </p>
-                  
+
                   <p>
                     A man of noble heart, creative brilliance, and unwavering passion for literature—grateful for this memorable interaction. 🙏📚✨
                   </p>
@@ -545,75 +624,7 @@ export default function Landing() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            {upcomingEvents.map((webinar: any, index: number) => (
-              <div key={webinar.id} className="glass-card rounded-3xl overflow-hidden glass-hover">
-                <div className="aspect-video relative">
-                  {webinar.imagePath ? (
-                    <img 
-                      src={webinar.imagePath} 
-                      alt={webinar.title}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <div className="flex items-center justify-center h-full bg-gradient-to-br from-rose-200/30 to-orange-200/20">
-                      <div className="text-center text-slate-500">
-                        <Calendar className="h-12 w-12 mx-auto mb-2 opacity-50" />
-                        <p className="text-sm">{t('labels.image_placeholder')}</p>
-                      </div>
-                    </div>
-                  )}
-                  <div className="absolute top-4 left-4 flex gap-2">
-                    {webinar.isFeatured && (
-                      <Badge className="bg-pink-500/90 text-white px-3 py-1 backdrop-blur-sm">
-                        {t('events.featured')}
-                      </Badge>
-                    )}
-                    <Badge className="glass-button text-white px-3 py-1 backdrop-blur-sm">
-                      {webinar.isOnline ? t('events.online') : t('events.in_person')}
-                    </Badge>
-                  </div>
-                  <div className="absolute top-4 right-4">
-                    <Badge className="bg-green-600/90 text-white px-3 py-1 backdrop-blur-sm font-bold">
-                      {webinar.price}
-                    </Badge>
-                  </div>
-                </div>
-                <div className="p-6">
-                  <h3 className="heading-secondary text-xl mb-3 text-slate-800">
-                    {webinar.title}
-                  </h3>
-                  <p className="text-body text-slate-600 mb-6 line-clamp-3">
-                    {webinar.description}
-                  </p>
-                  <div className="space-y-3 mb-6">
-                    <div className="flex items-center text-sm text-slate-600">
-                      <Calendar className="h-4 w-4 mr-3" />
-                      {new Date(webinar.date).toLocaleDateString('en-US', { 
-                        weekday: 'long', 
-                        year: 'numeric', 
-                        month: 'long', 
-                        day: 'numeric' 
-                      })}
-                    </div>
-                    <div className="flex items-center text-sm text-slate-600">
-                      <Clock className="h-4 w-4 mr-3" />
-                      <span>{webinar.duration} {t('labels.minutes')} {t('labels.duration')}</span>
-                    </div>
-                    {webinar.location && (
-                      <div className="flex items-center text-sm text-slate-600">
-                        <MapPin className="h-4 w-4 mr-3" />
-                        {webinar.location}
-                      </div>
-                    )}
-                  </div>
-                  <Link href={`/register?webinarId=${webinar.id}&type=webinar`}>
-                    <Button className="w-full glass-button rounded-xl" data-testid={`event-register-${webinar.id}`}>
-                      {webinar.ctaButtonText || t('events.register')}
-                    </Button>
-                  </Link>
-                </div>
-              </div>
-            ))}
+            {/* This mapping was removed as it is a duplicate of the EventsSection component above */}
           </div>
 
           <div className="text-center mt-16">
@@ -844,7 +855,7 @@ export default function Landing() {
                   <p className="text-slate-600 mb-6 leading-relaxed text-center">
                     {t('about.books.book2.description')}
                   </p>
-                  
+
                   {/* Gujarati Edition Info */}
                   <div className="glass-card rounded-2xl p-4 mb-6 bg-gradient-to-r from-orange-100 to-rose-100 border border-orange-200">
                     <p className="text-sm font-semibold text-slate-700 mb-1">{t('about.books.book2.gujarati_note')}</p>
