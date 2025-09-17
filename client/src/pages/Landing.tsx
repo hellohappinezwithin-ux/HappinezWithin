@@ -47,6 +47,8 @@ import Honoured_to_meet_Padma_Shri_Shri_Tushar_Shukla_ji_today_One_of_the_most_c
 
 import CHAKRA from "@assets/CHAKRA.png";
 
+import WhatsApp_Image_2025_07_30_at_8_58_16_AM_1753947603288_C224xjkw from "@assets/WhatsApp Image 2025-07-30 at 8.58.16 AM_1753947603288-C224xjkw.jpeg";
+
 export default function Landing() {
   const { t } = useTranslation();
 
@@ -873,7 +875,7 @@ export default function Landing() {
                   <div className="relative">
                     <div className="absolute -inset-4 bg-gradient-to-r from-rose-500 via-pink-500 to-orange-500 rounded-full opacity-20 blur-xl"></div>
                     <img
-                      src="https://happinezwithin.com/assets/WhatsApp%20Image%202025-07-30%20at%208.58.16%20AM_1753947603288-C224xjkw_1756930719759-DZYcAFBG.jpeg"
+                      src={WhatsApp_Image_2025_07_30_at_8_58_16_AM_1753947603288_C224xjkw}
                       alt={`${t('hero.name')} - ${t('about.hero.founder')}`}
                       className="relative w-80 h-80 rounded-full object-cover border-8 border-white/70 shadow-2xl"
                       data-testid="founder-profile-image"
