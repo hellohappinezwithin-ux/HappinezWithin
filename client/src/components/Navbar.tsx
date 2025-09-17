@@ -60,7 +60,7 @@ export default function Navbar() {
               </div>
             )}
           </Link>
-          
+
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-6">
             {navigation.map((item) => (
@@ -77,9 +77,9 @@ export default function Navbar() {
                 {item.name}
               </Link>
             ))}
-            
+
             <LanguageSwitcher />
-            
+
             <Button 
               asChild 
               className="bg-gradient-to-r from-rose-500 to-pink-500 text-white px-6 py-2 rounded-2xl text-sm hover:from-rose-600 hover:to-pink-600 shadow-sm"
@@ -87,10 +87,10 @@ export default function Navbar() {
             >
               <Link href="/events">{t('nav.register_webinar')}</Link>
             </Button>
-            
+
             {isAuthenticated ? (
               <div className="flex items-center gap-4">{/* Removed the button from here */}
-                
+
                 {user?.isAdmin && (
                   <Link href="/admin">
                     <Button variant="outline" size="sm" data-testid="nav-admin">
@@ -98,7 +98,7 @@ export default function Navbar() {
                     </Button>
                   </Link>
                 )}
-                
+
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button 
@@ -157,9 +157,9 @@ export default function Navbar() {
                 </a>
               </Button>
             )}
-            
+
           </div>
-          
+
           {/* Mobile Menu Button */}
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
@@ -190,7 +190,7 @@ export default function Navbar() {
                     {item.name}
                   </Link>
                 ))}
-                
+
                 <Button 
                   asChild 
                   className="w-full bg-gradient-to-r from-rose-500 to-pink-500 text-white hover:from-rose-600 hover:to-pink-600 rounded-lg py-3 text-base font-medium shadow-sm mt-4"
@@ -198,7 +198,7 @@ export default function Navbar() {
                 >
                   <Link href="/events" onClick={() => setIsOpen(false)}>{t('nav.register_webinar')}</Link>
                 </Button>
-                
+
                 {isAuthenticated ? (
                   <div className="pt-4 border-t border-slate-200 bg-slate-50 rounded-lg p-3 mt-4">
                     <div className="flex items-center gap-3 px-3 py-3 bg-white rounded-lg border border-slate-100">
@@ -217,7 +217,7 @@ export default function Navbar() {
                         </p>
                       </div>
                     </div>
-                    
+
                     <Link
                       href="/dashboard"
                       className="block px-4 py-3 mt-2 rounded-lg text-base font-medium text-slate-700 hover:text-rose-600 hover:bg-white transition-all"
@@ -226,7 +226,7 @@ export default function Navbar() {
                     >
                       {t('nav.dashboard')}
                     </Link>
-                    
+
                     {user?.isAdmin && (
                       <Link
                         href="/admin"
@@ -237,7 +237,7 @@ export default function Navbar() {
                         {t('nav.admin')}
                       </Link>
                     )}
-                    
+
                     <a
                       href="/api/logout"
                       className="block px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:text-red-600 hover:bg-red-50 transition-all"

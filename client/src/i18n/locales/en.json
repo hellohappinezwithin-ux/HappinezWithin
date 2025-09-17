@@ -1,7 +1,6 @@
 {
   "nav": {
     "home": "Home",
-    "about": "About",
     "services": "Services",
     "events": "Events",
     "contact": "Contact",
@@ -595,6 +594,42 @@
     "delete": "Delete",
     "back": "Back",
     "next": "Next",
-    "previous": "Previous"
+    "previous": "Previous",
+    "menu": "Menu",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "clear": "Clear",
+    "apply": "Apply",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "ok": "OK",
+    "skip": "Skip",
+    "continue": "Continue",
+    "finish": "Finish",
+    "start": "Start",
+    "stop": "Stop",
+    "pause": "Pause",
+    "resume": "Resume",
+    "refresh": "Refresh",
+    "reset": "Reset",
+    "clear_all": "Clear All",
+    "select_all": "Select All",
+    "deselect_all": "Deselect All",
+    "language": "Language",
+    "english": "English",
+    "hindi": "Hindi",
+    "gujarati": "Gujarati"
+  },
+  "footer": {
+    "quick_links": "Quick Links",
+    "legal": "Legal",
+    "privacy_policy": "Privacy Policy",
+    "refund_policy": "Refund Policy",
+    "follow_us": "Follow Us",
+    "contact_info": "Contact Information",
+    "rights_reserved": "All rights reserved. | Designed with ❤️ for transformation and healing."
   }
 }

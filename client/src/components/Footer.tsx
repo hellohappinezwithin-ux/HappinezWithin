@@ -2,8 +2,11 @@ import { Link } from "wouter";
 import { FaInstagram, FaFacebook, FaYoutube, FaLinkedin, FaEnvelope, FaPhone } from 'react-icons/fa';
 import { SiLinktree } from 'react-icons/si';
 import logoUrl from '@assets/FEVIKON_1758093170270.png';
+import { useTranslation } from 'react-i18next';
 
 export default function Footer() {
+  const { t } = useTranslation();
+
   return (
     <footer className="glass-footer py-20">
       <div className="max-w-7xl mx-auto px-10 lg:px-16">
@@ -18,8 +21,7 @@ export default function Footer() {
               />
             </div>
             <p className="text-body text-slate-300 mb-8 max-w-md leading-relaxed">
-              Transform your life with personalized coaching, healing sessions, and spiritual guidance. 
-              Discover inner peace, strengthen relationships, and unlock your true potential.
+              {t('hero.description')}
             </p>
             <div className="flex gap-6">
               <a 
@@ -69,35 +71,35 @@ export default function Footer() {
               </a>
             </div>
           </div>
-          
+
           <div>
-            <h4 className="heading-secondary text-white mb-6">Quick Links</h4>
+            <h4 className="heading-secondary text-white mb-6">{t('footer.quick_links')}</h4>
             <ul className="space-y-3">
               <li>
-                <Link href="/about" className="text-body text-slate-300 hover:text-white transition-colors" data-testid="footer-about">
-                  About Tushar
+                <Link href="/" className="text-body text-slate-300 hover:text-white transition-colors" data-testid="footer-about">
+                  {t('nav.home')}
                 </Link>
               </li>
               <li>
                 <Link href="/services" className="text-body text-slate-300 hover:text-white transition-colors" data-testid="footer-services">
-                  Services
+                  {t('nav.services')}
                 </Link>
               </li>
               <li>
                 <Link href="/events" className="text-body text-slate-300 hover:text-white transition-colors" data-testid="footer-events">
-                  Events
+                  {t('nav.events')}
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="text-body text-slate-300 hover:text-white transition-colors" data-testid="footer-contact">
-                  Contact
+                  {t('nav.contact')}
                 </Link>
               </li>
             </ul>
           </div>
-          
+
           <div>
-            <h4 className="heading-secondary text-white mb-6">Contact Info</h4>
+            <h4 className="heading-secondary text-white mb-6">{t('nav.contact')}</h4>
             <ul className="space-y-4">
               <li>
                 <a href="mailto:happinezwithin@gmail.com" className="text-body flex items-center text-slate-300 hover:text-white transition-colors" data-testid="footer-email">
@@ -120,15 +122,15 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        
+
         <div className="mt-12 text-center">
           <div className="flex flex-col sm:flex-row justify-center items-center gap-6 mb-6">
             <Link href="/privacy-policy" className="text-body text-slate-300 hover:text-white transition-colors" data-testid="footer-privacy">
-              Privacy Policy
+              {t('footer.privacy_policy')}
             </Link>
             <span className="hidden sm:inline text-slate-500">|</span>
             <Link href="/refund-policy" className="text-body text-slate-300 hover:text-white transition-colors" data-testid="footer-refund">
-              Refund Policy
+              {t('footer.refund_policy')}
             </Link>
           </div>
           <p className="text-body text-slate-400">&copy; 2025 Happinez Within. All rights reserved. | Designed with ❤️ for transformation and healing.</p>
