@@ -2,6 +2,9 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useQuery } from "@tanstack/react-query";
+import { webinarApi } from "@/lib/api";
+import type { Webinar } from "@shared/schema";
 import { 
   Mic, 
   Heart, 
@@ -58,41 +61,37 @@ export default function Homepage() {
     },
   ];
 
-  const events = [
-    {
-      id: 1,
-      title: "Healing Hearts Workshop",
-      description: "Transform your relationships and find inner peace through guided healing sessions.",
-      date: "August 14, 2025",
-      time: "10:00 AM • 3 hours",
-      location: "Mumbai Community Center",
-      image: "https://images.unsplash.com/photo-1544027993-37dbfe43562a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300",
-      featured: true,
-      spotsLeft: 7,
-    },
-    {
-      id: 2,
-      title: "Monthly Meditation Circle",
-      description: "Join our regular meditation practice for deeper spiritual connection and inner clarity.",
-      date: "August 21, 2025",
-      time: "6:00 PM • 1.5 hours",
-      location: "Online",
-      image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300",
-      featured: false,
-      spotsLeft: 18,
-    },
-    {
-      id: 3,
-      title: "Chakra Healing Intensive",
-      description: "Deep chakra healing and energy balancing workshop for complete mind-body wellness.",
-      date: "September 4, 2025",
-      time: "11:00 AM • 4 hours",
-      location: "Delhi Wellness Center",
-      image: "https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300",
-      featured: true,
-      spotsLeft: 12,
-    },
-  ];
+  // Fetch real events from database
+  const { data: webinars = [], isLoading: eventsLoading } = useQuery({
+    queryKey: ["/api/webinars"],
+    queryFn: () => webinarApi.getAll(),
+    refetchOnWindowFocus: true,
+    staleTime: 0, // Always refetch fresh data
+    gcTime: 0, // Don't cache results
+  });
+
+  // Transform webinar data to match homepage template expectations
+  const events = (webinars as any[]).slice(0, 3).map((webinar: any) => ({
+    id: webinar.id,
+    title: webinar.title,
+    description: webinar.shortDescription || webinar.description || "Join this transformative experience",
+    date: new Date(webinar.date).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    }),
+    time: `${new Date(webinar.date).toLocaleTimeString("en-US", {
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    })} • ${Math.floor(webinar.duration / 60)}h ${webinar.duration % 60}m`,
+    location: webinar.location || (webinar.zoomLink ? "Online" : "TBD"),
+    image: webinar.imagePath 
+      ? (webinar.imagePath.startsWith('/objects/') ? `/api/serve${webinar.imagePath}` : webinar.imagePath)
+      : "https://images.unsplash.com/photo-1544027993-37dbfe43562a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300",
+    featured: webinar.isFeatured || false,
+    spotsLeft: webinar.seatsAvailable ?? webinar.maxAttendees ?? 0,
+  }));
 
   const testimonials = [
     {
@@ -267,8 +266,27 @@ export default function Homepage() {
             <p className="text-xl text-muted-foreground">Join our transformative experiences</p>
           </div>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {events.map((event) => (
+          {eventsLoading ? (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {[1, 2, 3].map((i) => (
+                <Card key={i} className="shadow-card animate-pulse">
+                  <div className="w-full h-48 bg-muted"></div>
+                  <CardContent className="p-6">
+                    <div className="h-6 bg-muted rounded mb-2"></div>
+                    <div className="h-4 bg-muted rounded mb-4"></div>
+                    <div className="space-y-2 mb-4">
+                      <div className="h-4 bg-muted rounded"></div>
+                      <div className="h-4 bg-muted rounded"></div>
+                      <div className="h-4 bg-muted rounded"></div>
+                    </div>
+                    <div className="h-10 bg-muted rounded"></div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {events.map((event) => (
               <Card 
                 key={event.id} 
                 className="shadow-card hover:shadow-soft transition-shadow overflow-hidden card-hover"
@@ -279,6 +297,10 @@ export default function Homepage() {
                     src={event.image} 
                     alt={event.title}
                     className="w-full h-48 object-cover"
+                    onError={(e) => {
+                      console.log('Image failed to load:', event.image);
+                      e.currentTarget.src = "https://images.unsplash.com/photo-1544027993-37dbfe43562a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300";
+                    }}
                   />
                   <div className="absolute top-4 left-4 flex gap-2">
                     {event.featured && (
@@ -319,6 +341,7 @@ export default function Homepage() {
               </Card>
             ))}
           </div>
+          )}
         </div>
       </section>
 

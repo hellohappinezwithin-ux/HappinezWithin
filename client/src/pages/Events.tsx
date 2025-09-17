@@ -20,12 +20,12 @@ import type { Webinar } from "@shared/schema";
 
 export default function Events() {
   const { t } = useTranslation();
-  const { data: webinars = [], isLoading } = useQuery<Webinar[]>({
+  const { data: webinars = [], isLoading } = useQuery({
     queryKey: ["/api/webinars"],
     queryFn: () => webinarApi.getAll(),
     refetchOnWindowFocus: true,
     staleTime: 0, // Always refetch fresh data
-    cacheTime: 0, // Don't cache results
+    gcTime: 0, // Don't cache results
     refetchInterval: 30000, // Refetch every 30 seconds
   });
 
