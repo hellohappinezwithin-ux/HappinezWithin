@@ -316,7 +316,7 @@ export default function Services() {
                     <Button 
                       variant="outline" 
                       size="lg" 
-                      className="glass-card border-2 border-white/50 text-white hover:bg-white hover:text-slate-800 px-10 py-4 text-lg font-semibold hover:scale-105 transition-all duration-300"
+                      className="glass-card border-2 border-white/50 hover:bg-white hover:text-slate-800 px-10 py-4 text-lg font-semibold hover:scale-105 transition-all duration-300 text-[#0c0533]"
                       data-testid="services-cta-webinar"
                     >
                       {t('events.join_webinar')}
