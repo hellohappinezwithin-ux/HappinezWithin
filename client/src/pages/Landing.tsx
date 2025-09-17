@@ -313,6 +313,19 @@ export default function Landing() {
           </div>
         </div>
       </section>
+
+      {/* Chakra Chart Section */}
+      <section className="py-8">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8">
+          <div className="flex justify-center">
+            <img 
+              src="https://happinezwithin.com/assets/CHAKRA_1758105259669.png"
+              alt="Seven Chakras Chart - Root, Sacral, Solar Plexus, Heart, Throat, Third Eye, and Crown Chakras"
+              className="w-full max-w-4xl h-auto rounded-2xl shadow-lg"
+            />
+          </div>
+        </div>
+      </section>
       
       {/* Prestigious Meeting Section */}
       <section className="py-16 px-6 lg:px-8">
