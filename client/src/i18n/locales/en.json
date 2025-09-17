@@ -34,6 +34,8 @@
     "title": "Our Services",
     "description": "Comprehensive healing and transformation services designed to help you discover your true potential and create lasting positive change.",
     "view_all": "View All Services",
+    "hero_title": "Our Services",
+    "hero_description": "Comprehensive programs designed to transform your life through personalized coaching, healing sessions, and spiritual guidance",
     "categories": {
       "speaking": "Speaking",
       "coaching": "Coaching",
@@ -73,6 +75,27 @@
     "title": "Who Can Benefit",
     "description": "Our holistic approach helps individuals from all walks of life transform their challenges into opportunities for growth and healing.",
     "help_heading": "How We Help:",
+    "suitable_title": "Suitable For Everyone",
+    "areas_title": "Areas We Address",
+    "benefits": [
+      "Emotional & Mental Health Support",
+      "Relationship & Family Healing",
+      "Academic & Career Clarity",
+      "Spiritual & Personal Growth",
+      "Physical & Energy Balance",
+      "Social & Adjustment Skills",
+      "Life Transition Support",
+      "Holistic Wellness Approach"
+    ],
+    "suitable_for": [
+      "Students & Young Adults",
+      "Working Professionals", 
+      "Parents & Families",
+      "Couples in Relationships",
+      "Housewives & Homemakers",
+      "Elderly Individuals",
+      "Anyone Seeking Growth"
+    ],
     "groups": {
       "students": {
         "title": "Students & Young Adults",
@@ -184,11 +207,28 @@
     "seats_left": "seats left",
     "image_placeholder": "Event Image"
   },
+  "approach": {
+    "title": "Our Approach",
+    "description": "Compassionate, professional, and results-oriented healing methodology",
+    "compassionate_care": {
+      "title": "Compassionate Care",
+      "description": "Deep listening, non-judgmental support, and personalized attention for every client"
+    },
+    "holistic_integration": {
+      "title": "Holistic Integration", 
+      "description": "Combining ancient wisdom with modern techniques for complete transformation"
+    },
+    "proven_results": {
+      "title": "Proven Results",
+      "description": "Over 10,000 lives transformed through evidence-based practices"
+    }
+  },
   "cta": {
     "title": "Ready to Transform Your Life?",
     "description": "Take the first step towards inner peace, stronger relationships, and unlimited potential. Your journey to happiness and fulfillment starts now.",
     "book_session": "Book Your Session",
-    "contact_us": "Contact Us"
+    "contact_us": "Contact Us",
+    "services_description": "Choose the service that resonates with you and begin your journey toward healing, growth, and happiness."
   },
   "forms": {
     "full_name": "Full Name",
@@ -474,14 +514,112 @@
       "title_part1": "Start Your",
       "title_part2": "Transformation",
       "description": "Ready to begin your healing journey? We're here to guide and support you every step of the way with compassion, wisdom, and personalized care.",
-      "whatsapp_btn": "Quick WhatsApp Chat",
-      "call_btn": "Call Now",
-      "trust_indicators": {
-        "lives": "10,000+ Lives Transformed",
-        "response": "24hr Response Time",
-        "reach": "Global Reach"
+      "whatsapp_button": "Quick WhatsApp Chat",
+      "call_button": "Call Now",
+      "trust": {
+        "transformed_lives": "10,000+ Lives Transformed",
+        "response_time": "24hr Response Time",
+        "global_reach": "Global Reach"
       }
     },
+    "methods": {
+      "title": "Choose Your Connection",
+      "description": "Multiple ways to reach out and begin your transformation journey",
+      "whatsapp": {
+        "title": "WhatsApp Chat",
+        "description": "Quick consultations and immediate support. Get instant responses to your questions.",
+        "badge": "⚡ Instant Response",
+        "button": "Start Chat"
+      },
+      "phone": {
+        "title": "Direct Call",
+        "description": "Personal conversation with Tushar. Schedule consultations and get detailed guidance.",
+        "badge": "📞 +1 470 501 8240",
+        "button": "Call Now"
+      },
+      "email": {
+        "title": "Email Support",
+        "description": "Detailed inquiries and comprehensive information. Perfect for complex questions.",
+        "badge": "📧 24hr Response",
+        "button": "Send Email"
+      }
+    },
+    "availability": {
+      "title": "When We're Available",
+      "weekdays": {
+        "label": "Monday - Saturday",
+        "time": "9:00 AM - 8:00 PM IST"
+      },
+      "sunday": {
+        "label": "Sunday",
+        "time": "10:00 AM - 6:00 PM IST"
+      },
+      "global_reach": "🌍 Global Reach: We accommodate different time zones for international clients"
+    },
+    "social": {
+      "title": "Follow Our Journey",
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "youtube": "YouTube",
+      "linkedin": "LinkedIn"
+    },
+    "form": {
+      "title": "Send a Message",
+      "description": "Share your story with us. Every transformation begins with a conversation.",
+      "name": {
+        "label": "Full Name *",
+        "placeholder": "Enter your full name"
+      },
+      "email": {
+        "label": "Email Address *",
+        "placeholder": "your@email.com"
+      },
+      "message": {
+        "label": "Your Message *",
+        "placeholder": "Tell us about your challenges, questions, or how we can help you on your transformation journey..."
+      },
+      "submit": {
+        "send": "Send Message",
+        "sending": "Sending..."
+      },
+      "response_info": "We typically respond within 24 hours. For immediate assistance,",
+      "whatsapp_link": "WhatsApp us"
+    },
+    "faq": {
+      "title": "Common Questions",
+      "description": "Everything you need to know about starting your transformation journey",
+      "question1": {
+        "title": "How quickly can I schedule a consultation?",
+        "answer": "Most consultations can be scheduled within 2-3 days. For urgent matters, we offer same-day availability via WhatsApp consultation."
+      },
+      "question2": {
+        "title": "Are online sessions as effective as in-person?",
+        "answer": "Yes, our online sessions are equally powerful. Energy healing and coaching transcend physical boundaries, and many clients prefer the comfort of their own space."
+      },
+      "question3": {
+        "title": "What languages do you offer sessions in?",
+        "answer": "Sessions are available in English, Hindi, and Gujarati to ensure you're comfortable expressing yourself in your preferred language."
+      },
+      "question4": {
+        "title": "Is there support after sessions?",
+        "answer": "Yes, we provide follow-up support via WhatsApp for questions and guidance between sessions to ensure continuous progress."
+      }
+    },
+    "toast": {
+      "success": {
+        "title": "Message Sent!",
+        "description": "Thank you for reaching out. We'll get back to you within 24 hours."
+      },
+      "error": {
+        "title": "Error",
+        "description": "Failed to send message. Please try again or contact us directly."
+      },
+      "validation": {
+        "title": "Missing Information",
+        "description": "Please fill in all required fields."
+      }
+    }
+  },
     "connection_methods": {
       "title": "Choose Your Connection",
       "description": "Multiple ways to reach out and begin your transformation journey",
@@ -650,6 +788,8 @@
     "rights_reserved": "All rights reserved. | Designed with ❤️ for transformation and healing."
   },
   "founder": {
+    "name": "Tushar Mehta",
+    "title": "Life Coach and Healer", 
     "read_journey": "Read Full Journey",
     "book_consultation": "Book Consultation"
   },

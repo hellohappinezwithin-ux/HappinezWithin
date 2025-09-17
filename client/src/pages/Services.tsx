@@ -18,8 +18,11 @@ import {
   CheckCircle
 } from "lucide-react";
 import { servicesApi } from "@/lib/api";
+import { useTranslation } from "react-i18next";
 
 export default function Services() {
+  const { t } = useTranslation();
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
@@ -84,14 +87,14 @@ export default function Services() {
         <div className="absolute -bottom-32 left-1/3 w-72 h-72 bg-gradient-to-tr from-pink-200/30 to-orange-200/25 rounded-full blur-3xl animate-pulse delay-2000"></div>
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-rose-100/20 to-pink-200/15 rounded-full blur-3xl animate-pulse delay-3000"></div>
         <div className="absolute bottom-1/4 right-1/4 w-56 h-56 bg-gradient-to-tl from-orange-300/20 to-rose-200/25 rounded-full blur-3xl animate-pulse delay-4000"></div>
-        
+
         {/* Additional floating spheres - light transparency */}
         <div className="absolute top-10 left-1/4 w-32 h-32 bg-gradient-to-r from-rose-300/15 to-pink-200/10 rounded-full blur-2xl animate-pulse delay-500"></div>
         <div className="absolute top-1/3 right-1/3 w-40 h-40 bg-gradient-to-bl from-orange-300/12 to-rose-200/8 rounded-full blur-2xl animate-pulse delay-1500"></div>
         <div className="absolute bottom-1/3 left-1/5 w-24 h-24 bg-gradient-to-tr from-pink-400/18 to-orange-300/12 rounded-full blur-xl animate-pulse delay-2500"></div>
         <div className="absolute top-2/3 right-1/5 w-36 h-36 bg-gradient-to-r from-rose-200/14 to-pink-300/10 rounded-full blur-2xl animate-pulse delay-3500"></div>
         <div className="absolute bottom-1/5 center w-28 h-28 bg-gradient-to-tl from-orange-200/16 to-rose-300/12 rounded-full blur-xl animate-pulse delay-4500"></div>
-        
+
         {/* Small floating spheres for extra depth */}
         <div className="absolute top-1/5 left-2/3 w-16 h-16 bg-gradient-to-br from-rose-400/20 to-pink-300/15 rounded-full blur-lg animate-pulse delay-1200"></div>
         <div className="absolute top-3/4 left-1/2 w-20 h-20 bg-gradient-to-bl from-orange-400/18 to-rose-300/12 rounded-full blur-lg animate-pulse delay-2800"></div>
@@ -100,15 +103,14 @@ export default function Services() {
 
       <div className="relative z-10 py-6">
         <div className="container mx-auto px-4">
-          
+
           {/* Hero Section */}
           <section className="text-center mb-8">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 gradient-text font-railway" data-testid="services-hero-title">
-              Our Services
+              {t('services.title')}
             </h1>
             <p className="text-lg md:text-xl text-slate-600 dark:text-slate-300 mb-6 max-w-4xl mx-auto leading-relaxed">
-              Comprehensive programs designed to transform your life through personalized coaching, 
-              healing sessions, and spiritual guidance
+              {t('services.description')}
             </p>
             <div className="flex flex-wrap justify-center gap-3 mb-6">
               {["All", "Coaching", "Healing", "Analysis", "Workshops", "Corporate"].map((category) => (
@@ -121,7 +123,7 @@ export default function Services() {
                   }
                   data-testid={`filter-${category.toLowerCase()}`}
                 >
-                  {category}
+                  {t(`filters.${category.toLowerCase()}`)}
                 </Button>
               ))}
             </div>
@@ -132,7 +134,7 @@ export default function Services() {
             {isLoading ? (
               <div className="text-center py-12">
                 <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
-                <p className="mt-4 text-slate-600">Loading services...</p>
+                <p className="mt-4 text-slate-600">{t('common.loading')}</p>
               </div>
             ) : (
               <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -152,14 +154,14 @@ export default function Services() {
                         <div className="text-sm font-semibold text-slate-700 dark:text-slate-300">{service.duration}</div>
                       </div>
                     </div>
-                    
+
                     <h3 className="text-2xl font-bold mb-4 text-slate-800 dark:text-slate-100 font-railway">{service.title}</h3>
                     <p className="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
                       {service.description}
                     </p>
-                    
+
                     <div className="mb-6">
-                      <h4 className="font-semibold mb-4 text-slate-700 dark:text-slate-300">What's Included:</h4>
+                      <h4 className="font-semibold mb-4 text-slate-700 dark:text-slate-300">{t('services.includedTitle')}</h4>
                       <ul className="space-y-3">
                         {service.features.slice(0, 3).map((feature: string, idx: number) => (
                           <li key={idx} className="flex items-center gap-3 text-slate-600 dark:text-slate-300">
@@ -169,14 +171,14 @@ export default function Services() {
                         ))}
                       </ul>
                     </div>
-                    
+
                     <div className="flex items-center justify-between pt-4 border-t border-white/10">
                       <div>
                         <div className="text-xl font-bold gradient-text">{service.price}</div>
                       </div>
                       <Link href="/personal-consultancy">
                         <Button className="glass-card gradient-bg text-white px-6 py-3 hover:scale-105 transition-all duration-300 font-semibold">
-                          Book Now
+                          {t('common.bookNow')}
                         </Button>
                       </Link>
                     </div>
@@ -190,18 +192,18 @@ export default function Services() {
           {/* Who Can Benefit Section */}
           <section className="mb-12">
             <div className="text-center mb-16">
-              <h2 className="text-5xl md:text-6xl font-bold mb-6 gradient-text font-railway" data-testid="benefits-title">
-                Who Can Benefit?
-              </h2>
-              <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
-                Transformative guidance for every stage of life
-              </p>
-            </div>
-            
+                <h2 className="text-5xl md:text-6xl font-bold mb-6 gradient-text font-railway" data-testid="benefits-title">
+                  {t('beneficiaries.title')}
+                </h2>
+                <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
+                  {t('beneficiaries.description')}
+                </p>
+              </div>
+
             <div className="grid md:grid-cols-2 gap-12">
               <Card className="glass-card border-white/20 backdrop-blur-xl hover:scale-[1.02] transition-all duration-500">
                 <CardContent className="p-10">
-                  <h3 className="text-3xl font-bold mb-8 gradient-text font-railway">Areas We Address</h3>
+                  <h3 className="text-3xl font-bold mb-8 gradient-text font-railway">{t('beneficiaries.areasTitle')}</h3>
                   <div className="grid grid-cols-1 gap-4">
                     {benefits.map((benefit, index) => (
                       <div 
@@ -219,7 +221,7 @@ export default function Services() {
 
               <Card className="glass-card border-white/20 backdrop-blur-xl hover:scale-[1.02] transition-all duration-500">
                 <CardContent className="p-10">
-                  <h3 className="text-3xl font-bold mb-8 gradient-text font-railway">Suitable For Everyone</h3>
+                  <h3 className="text-3xl font-bold mb-8 gradient-text font-railway">{t('beneficiaries.suitableTitle')}</h3>
                   <div className="space-y-4">
                     {suitableFor.map((person, index) => (
                       <div 
@@ -242,40 +244,40 @@ export default function Services() {
             <Card className="glass-card border-white/20 backdrop-blur-xl">
               <CardContent className="p-12">
                 <div className="text-center mb-16">
-                  <h2 className="text-5xl md:text-6xl font-bold mb-8 gradient-text font-railway">Our Approach</h2>
+                  <h2 className="text-5xl md:text-6xl font-bold mb-8 gradient-text font-railway">{t('services.approachTitle')}</h2>
                   <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto leading-relaxed">
-                    Compassionate, professional, and results-oriented healing methodology
+                    {t('services.approachDescription')}
                   </p>
                 </div>
-                
+
                 <div className="grid md:grid-cols-3 gap-12">
                   <div className="text-center group">
                     <div className="w-20 h-20 glass-card gradient-bg rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                       <Heart className="h-10 w-10 text-white" />
                     </div>
-                    <h3 className="text-2xl font-bold mb-4 text-slate-800 dark:text-slate-100 font-railway">Compassionate Care</h3>
+                    <h3 className="text-2xl font-bold mb-4 text-slate-800 dark:text-slate-100 font-railway">{t('services.compassionateCareTitle')}</h3>
                     <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Deep listening, non-judgmental support, and personalized attention for every client
+                      {t('services.compassionateCareDescription')}
                     </p>
                   </div>
-                  
+
                   <div className="text-center group">
                     <div className="w-20 h-20 glass-card gradient-bg rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                       <Star className="h-10 w-10 text-white" />
                     </div>
-                    <h3 className="text-2xl font-bold mb-4 text-slate-800 dark:text-slate-100 font-railway">Holistic Integration</h3>
+                    <h3 className="text-2xl font-bold mb-4 text-slate-800 dark:text-slate-100 font-railway">{t('services.holisticIntegrationTitle')}</h3>
                     <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Combining ancient wisdom with modern techniques for complete transformation
+                      {t('services.holisticIntegrationDescription')}
                     </p>
                   </div>
-                  
+
                   <div className="text-center group">
                     <div className="w-20 h-20 glass-card gradient-bg rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                       <CheckCircle className="h-10 w-10 text-white" />
                     </div>
-                    <h3 className="text-2xl font-bold mb-4 text-slate-800 dark:text-slate-100 font-railway">Proven Results</h3>
+                    <h3 className="text-2xl font-bold mb-4 text-slate-800 dark:text-slate-100 font-railway">{t('services.provenResultsTitle')}</h3>
                     <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Over 10,000 lives transformed through evidence-based practices
+                      {t('services.provenResultsDescription')}
                     </p>
                   </div>
                 </div>
@@ -287,10 +289,9 @@ export default function Services() {
           <section className="text-center">
             <Card className="glass-card gradient-bg text-white border-white/20 backdrop-blur-xl">
               <CardContent className="p-12">
-                <h2 className="text-4xl md:text-5xl font-bold mb-8 font-railway">Ready to Transform Your Life?</h2>
+                <h2 className="text-4xl md:text-5xl font-bold mb-8 font-railway">{t('common.ctaTitle')}</h2>
                 <p className="text-xl md:text-2xl mb-12 max-w-3xl mx-auto opacity-90 leading-relaxed">
-                  Choose the service that resonates with you and begin your journey toward 
-                  healing, growth, and happiness.
+                  {t('common.ctaDescription')}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-6 justify-center">
                   <Link href="/personal-consultancy">
@@ -299,7 +300,7 @@ export default function Services() {
                       className="glass-card bg-white text-slate-800 hover:bg-slate-50 px-10 py-4 text-lg font-semibold hover:scale-105 transition-all duration-300"
                       data-testid="services-cta-consultation"
                     >
-                      Book a Consultation
+                      {t('common.bookConsultationButton')}
                     </Button>
                   </Link>
                   <Link href="/webinar-registration">
@@ -309,7 +310,7 @@ export default function Services() {
                       className="glass-card border-2 border-white/50 text-white hover:bg-white hover:text-slate-800 px-10 py-4 text-lg font-semibold hover:scale-105 transition-all duration-300"
                       data-testid="services-cta-webinar"
                     >
-                      Join Free Webinar
+                      {t('common.joinWebinarButton')}
                     </Button>
                   </Link>
                 </div>
