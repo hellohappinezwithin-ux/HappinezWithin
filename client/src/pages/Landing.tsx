@@ -41,7 +41,7 @@ import photo from "@assets/photo.png";
 
 export default function Landing() {
   const { t } = useTranslation();
-  
+
   // Fetch real services from API
   const { data: servicesData = [] } = useQuery({
     queryKey: ["/api/services"],
@@ -136,14 +136,14 @@ export default function Landing() {
         <div className="absolute -bottom-32 left-1/3 w-72 h-72 bg-gradient-to-tr from-pink-200/30 to-orange-200/25 rounded-full blur-3xl animate-pulse delay-2000"></div>
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-rose-100/20 to-pink-200/15 rounded-full blur-3xl animate-pulse delay-3000"></div>
         <div className="absolute bottom-1/4 right-1/4 w-56 h-56 bg-gradient-to-tl from-orange-300/20 to-rose-200/25 rounded-full blur-3xl animate-pulse delay-4000"></div>
-        
+
         {/* Additional hero section floating spheres - light transparency */}
         <div className="absolute top-10 left-1/4 w-32 h-32 bg-gradient-to-r from-rose-300/15 to-pink-200/10 rounded-full blur-2xl animate-pulse delay-500"></div>
         <div className="absolute top-1/3 right-1/3 w-40 h-40 bg-gradient-to-bl from-orange-300/12 to-rose-200/8 rounded-full blur-2xl animate-pulse delay-1500"></div>
         <div className="absolute bottom-1/3 left-1/5 w-24 h-24 bg-gradient-to-tr from-pink-400/18 to-orange-300/12 rounded-full blur-xl animate-pulse delay-2500"></div>
         <div className="absolute top-2/3 right-1/5 w-36 h-36 bg-gradient-to-r from-rose-200/14 to-pink-300/10 rounded-full blur-2xl animate-pulse delay-3500"></div>
         <div className="absolute bottom-1/5 center w-28 h-28 bg-gradient-to-tl from-orange-200/16 to-rose-300/12 rounded-full blur-xl animate-pulse delay-4500"></div>
-        
+
         {/* Small floating spheres for extra depth */}
         <div className="absolute top-1/5 left-2/3 w-16 h-16 bg-gradient-to-br from-rose-400/20 to-pink-300/15 rounded-full blur-lg animate-pulse delay-1200"></div>
         <div className="absolute top-3/4 left-1/2 w-20 h-20 bg-gradient-to-bl from-orange-400/18 to-rose-300/12 rounded-full blur-lg animate-pulse delay-2800"></div>
@@ -152,14 +152,14 @@ export default function Landing() {
       {/* Modern Responsive Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden py-20">
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
-          
+
           {/* Main Hero Content */}
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-rose-100 to-orange-100 rounded-full mb-8">
               <div className="w-2 h-2 bg-gradient-to-r from-rose-500 to-orange-500 rounded-full animate-pulse"></div>
               <span className="text-sm font-medium text-slate-700 tracking-wide">{t('hero.badge')}</span>
             </div>
-            
+
             <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold mb-8 leading-tight">
               <span className="bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent block mb-4">
                 {t('hero.title')}
@@ -168,11 +168,11 @@ export default function Landing() {
                 {t('hero.subtitle')}
               </span>
             </h1>
-            
+
             <p className="text-xl md:text-2xl text-slate-600 max-w-4xl mx-auto leading-relaxed mb-12">
               {t('hero.description')}
             </p>
-            
+
             <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-20">
               <Link href="/services">
                 <Button className="glass-button px-10 py-6 text-lg rounded-2xl font-semibold group hover:scale-105 transition-all duration-300">
@@ -202,7 +202,7 @@ export default function Landing() {
                   />
                 </div>
               </div>
-              
+
               <h3 className="text-5xl font-bold mb-4 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent">
                 {t('hero.name')}
               </h3>
@@ -213,7 +213,7 @@ export default function Landing() {
                   {t('hero.intro')}
                 </p>
               </div>
-              
+
               {/* Credentials */}
               <div className="flex flex-wrap justify-center gap-3">
                 {(t('hero.credentials', { returnObjects: true }) as string[]).map((credential: string, index: number) => (
@@ -251,7 +251,7 @@ export default function Landing() {
               </p>
             </div>
           </div>
-          
+
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {services.map((service, index) => {
               const Icon = service.icon;
@@ -275,7 +275,7 @@ export default function Landing() {
               );
             })}
           </div>
-          
+
           <div className="text-center mt-16">
             <Link href="/services">
               <Button className="glass-button px-8 py-4 rounded-2xl" data-testid="services-view-all">
@@ -298,7 +298,7 @@ export default function Landing() {
               </p>
             </div>
           </div>
-          
+
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {beneficiaryGroups.map((beneficiary, index) => {
               const Icon = beneficiary.icon;
@@ -347,7 +347,7 @@ export default function Landing() {
               </p>
             </div>
           </div>
-          
+
           <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
             {upcomingEvents.map((webinar: any, index: number) => (
               <div key={webinar.id} className="glass-card rounded-3xl overflow-hidden glass-hover">
@@ -401,7 +401,7 @@ export default function Landing() {
                     </div>
                     <div className="flex items-center text-sm text-slate-600">
                       <Clock className="h-4 w-4 mr-3" />
-                      {webinar.duration} {t('time.minutes')} {t('time.duration')}
+                      <span>{webinar.duration} {t('labels.minutes')} {t('labels.duration')}</span>
                     </div>
                     {webinar.location && (
                       <div className="flex items-center text-sm text-slate-600">
@@ -419,7 +419,7 @@ export default function Landing() {
               </div>
             ))}
           </div>
-          
+
           <div className="text-center mt-16">
             <Link href="/events">
               <Button className="glass-button px-8 py-4 rounded-2xl" data-testid="events-view-all">

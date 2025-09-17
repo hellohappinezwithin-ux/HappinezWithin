@@ -517,13 +517,13 @@
       "description": "Ready to begin your healing journey? We're here to guide and support you every step of the way with compassion, wisdom, and personalized care.",
       "whatsapp_button": "Quick WhatsApp Chat",
       "call_button": "Call Now",
-      "trust": {
-        "transformed_lives": "10,000+ Lives Transformed",
-        "response_time": "24hr Response Time",
-        "global_reach": "Global Reach"
+      "trust_indicators": {
+        "lives": "10,000+ Lives Transformed",
+        "response": "24hr Response Time",
+        "reach": "Global Reach"
       }
     },
-    "methods": {
+    "connection_methods": {
       "title": "Choose Your Connection",
       "description": "Multiple ways to reach out and begin your transformation journey",
       "whatsapp": {
@@ -547,63 +547,53 @@
     },
     "availability": {
       "title": "When We're Available",
-      "weekdays": {
-        "label": "Monday - Saturday",
-        "time": "9:00 AM - 8:00 PM IST"
-      },
-      "sunday": {
-        "label": "Sunday",
-        "time": "10:00 AM - 6:00 PM IST"
-      },
-      "global_reach": "🌍 Global Reach: We accommodate different time zones for international clients"
+      "weekdays": "Monday - Saturday",
+      "weekdays_time": "9:00 AM - 8:00 PM IST",
+      "sunday": "Sunday", 
+      "sunday_time": "10:00 AM - 6:00 PM IST",
+      "global_note": "🌍 Global Reach: We accommodate different time zones for international clients"
     },
     "social": {
       "title": "Follow Our Journey",
-      "facebook": "Facebook",
-      "instagram": "Instagram",
-      "youtube": "YouTube",
-      "linkedin": "LinkedIn"
+      "platforms": {
+        "facebook": "Facebook",
+        "instagram": "Instagram",
+        "youtube": "YouTube",
+        "linkedin": "LinkedIn"
+      }
     },
     "form": {
       "title": "Send a Message",
       "description": "Share your story with us. Every transformation begins with a conversation.",
-      "name": {
-        "label": "Full Name *",
-        "placeholder": "Enter your full name"
-      },
-      "email": {
-        "label": "Email Address *",
-        "placeholder": "your@email.com"
-      },
-      "message": {
-        "label": "Your Message *",
-        "placeholder": "Tell us about your challenges, questions, or how we can help you on your transformation journey..."
-      },
-      "submit": {
-        "send": "Send Message",
-        "sending": "Sending..."
-      },
-      "response_info": "We typically respond within 24 hours. For immediate assistance,",
+      "full_name": "Full Name *",
+      "email": "Email Address *",
+      "message": "Your Message *",
+      "message_placeholder": "Tell us about your challenges, questions, or how we can help you on your transformation journey...",
+      "send_button": "Send Message",
+      "sending": "Sending...",
+      "response_note": "We typically respond within 24 hours. For immediate assistance,",
       "whatsapp_link": "WhatsApp us"
     },
     "faq": {
       "title": "Common Questions",
       "description": "Everything you need to know about starting your transformation journey",
-      "question1": {
-        "title": "How quickly can I schedule a consultation?",
-        "answer": "Most consultations can be scheduled within 2-3 days. For urgent matters, we offer same-day availability via WhatsApp consultation."
-      },
-      "question2": {
-        "title": "Are online sessions as effective as in-person?",
-        "answer": "Yes, our online sessions are equally powerful. Energy healing and coaching transcend physical boundaries, and many clients prefer the comfort of their own space."
-      },
-      "question3": {
-        "title": "What languages do you offer sessions in?",
-        "answer": "Sessions are available in English, Hindi, and Gujarati to ensure you're comfortable expressing yourself in your preferred language."
-      },
-      "question4": {
-        "title": "Is there support after sessions?",
-        "answer": "Yes, we provide follow-up support via WhatsApp for questions and guidance between sessions to ensure continuous progress."
+      "questions": {
+        "q1": {
+          "question": "How quickly can I schedule a consultation?",
+          "answer": "Most consultations can be scheduled within 2-3 days. For urgent matters, we offer same-day availability via WhatsApp consultation."
+        },
+        "q2": {
+          "question": "Are online sessions as effective as in-person?",
+          "answer": "Yes, our online sessions are equally powerful. Energy healing and coaching transcend physical boundaries, and many clients prefer the comfort of their own space."
+        },
+        "q3": {
+          "question": "What languages do you offer sessions in?",
+          "answer": "Sessions are available in English, Hindi, and Gujarati to ensure you're comfortable expressing yourself in your preferred language."
+        },
+        "q4": {
+          "question": "Is there support after sessions?",
+          "answer": "Yes, we provide follow-up support via WhatsApp for questions and guidance between sessions to ensure continuous progress."
+        }
       }
     },
     "toast": {

@@ -153,12 +153,12 @@ export default function Events() {
                       </div>
                       <div className="flex items-center gap-2 text-sm">
                         <Clock className="h-4 w-4 text-primary" />
-                        <span>{webinar.duration} {t('time.minutes')} {t('time.duration')}</span>
+                        <span>{webinar.duration} {t('labels.minutes')} {t('labels.duration')}</span>
                       </div>
                       {webinar.maxAttendees && (
                         <div className="flex items-center gap-2 text-sm">
                           <Users className="h-4 w-4 text-primary" />
-                          <span>{t('common.max')} {webinar.maxAttendees} {t('common.attendees')}</span>
+                          <span>{t('common.max')} {webinar.maxAttendees} {t('labels.attendees')}</span>
                         </div>
                       )}
                       {webinar.location && (

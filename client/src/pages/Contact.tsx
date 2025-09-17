@@ -92,11 +92,11 @@ export default function Contact() {
 
             <h1 className="text-6xl lg:text-7xl font-bold mb-8 leading-tight" data-testid="contact-hero-title">
               <span className="bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">
-                {t('contact.hero.title.part1')}
+                {t('contact.hero.title_part1')}
               </span>
               <br />
               <span className="bg-gradient-to-r from-orange-600 via-rose-600 to-pink-600 bg-clip-text text-transparent">
-                {t('contact.hero.title.part2')}
+                {t('contact.hero.title_part2')}
               </span>
             </h1>
 
@@ -124,15 +124,15 @@ export default function Contact() {
             <div className="flex flex-wrap justify-center items-center gap-8 text-slate-600">
               <div className="flex items-center gap-2">
                 <Users className="h-5 w-5 text-rose-500" />
-                <span>{t('contact.hero.trust.transformed_lives')}</span>
+                <span>{t('contact.hero.trust_indicators.lives')}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Clock className="h-5 w-5 text-orange-500" />
-                <span>{t('contact.hero.trust.response_time')}</span>
+                <span>{t('contact.hero.trust_indicators.response')}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Globe className="h-5 w-5 text-pink-500" />
-                <span>{t('contact.hero.trust.global_reach')}</span>
+                <span>{t('contact.hero.trust_indicators.reach')}</span>
               </div>
             </div>
           </div>
@@ -142,10 +142,10 @@ export default function Contact() {
         <section className="py-20 mb-20">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">
-              {t('contact.methods.title')}
+              {t('contact.connection_methods.title')}
             </h2>
             <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-              {t('contact.methods.description')}
+              {t('contact.connection_methods.description')}
             </p>
           </div>
 
@@ -159,18 +159,18 @@ export default function Contact() {
                 </div>
               </div>
 
-              <h3 className="text-2xl font-bold mb-4 text-slate-800">{t('contact.methods.whatsapp.title')}</h3>
+              <h3 className="text-2xl font-bold mb-4 text-slate-800">{t('contact.connection_methods.whatsapp.title')}</h3>
               <p className="text-slate-600 mb-6 leading-relaxed">
-                {t('contact.methods.whatsapp.description')}
+                {t('contact.connection_methods.whatsapp.description')}
               </p>
 
               <Badge className="mb-6 px-4 py-2 bg-green-100 text-green-700 border border-green-200">
-                {t('contact.methods.whatsapp.badge')}
+                {t('contact.connection_methods.whatsapp.badge')}
               </Badge>
 
               <a href="https://wa.me/14705018240" data-testid="contact-whatsapp">
                 <Button className="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300">
-                  {t('contact.methods.whatsapp.button')}
+                  {t('contact.connection_methods.whatsapp.button')}
                   <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
               </a>
@@ -185,18 +185,18 @@ export default function Contact() {
                 </div>
               </div>
 
-              <h3 className="text-2xl font-bold mb-4 text-slate-800">{t('contact.methods.phone.title')}</h3>
+              <h3 className="text-2xl font-bold mb-4 text-slate-800">{t('contact.connection_methods.phone.title')}</h3>
               <p className="text-slate-600 mb-6 leading-relaxed">
-                {t('contact.methods.phone.description')}
+                {t('contact.connection_methods.phone.description')}
               </p>
 
               <Badge className="mb-6 px-4 py-2 bg-blue-100 text-blue-700 border border-blue-200">
-                {t('contact.methods.phone.badge')}
+                {t('contact.connection_methods.phone.badge')}
               </Badge>
 
               <a href="tel:+14705018240" data-testid="contact-phone">
                 <Button className="bg-gradient-to-r from-blue-500 to-indigo-500 text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300">
-                  {t('contact.methods.phone.button')}
+                  {t('contact.connection_methods.phone.button')}
                   <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
               </a>
@@ -211,18 +211,18 @@ export default function Contact() {
                 </div>
               </div>
 
-              <h3 className="text-2xl font-bold mb-4 text-slate-800">{t('contact.methods.email.title')}</h3>
+              <h3 className="text-2xl font-bold mb-4 text-slate-800">{t('contact.connection_methods.email.title')}</h3>
               <p className="text-slate-600 mb-6 leading-relaxed">
-                {t('contact.methods.email.description')}
+                {t('contact.connection_methods.email.description')}
               </p>
 
               <Badge className="mb-6 px-4 py-2 bg-purple-100 text-purple-700 border border-purple-200">
-                {t('contact.methods.email.badge')}
+                {t('contact.connection_methods.email.badge')}
               </Badge>
 
               <a href="mailto:info@happinezwithin.com" data-testid="contact-email">
                 <Button className="bg-gradient-to-r from-purple-500 to-violet-500 text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300">
-                  {t('contact.methods.email.button')}
+                  {t('contact.connection_methods.email.button')}
                   <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
               </a>
@@ -242,17 +242,17 @@ export default function Contact() {
 
               <div className="space-y-4 text-slate-600">
                 <div className="flex justify-between items-center py-3 px-4 bg-white/50 rounded-xl border border-rose-100">
-                  <span className="font-semibold">{t('contact.availability.weekdays.label')}</span>
-                  <span>{t('contact.availability.weekdays.time')}</span>
+                  <span className="font-semibold">{t('contact.availability.weekdays')}</span>
+                  <span>{t('contact.availability.weekdays_time')}</span>
                 </div>
                 <div className="flex justify-between items-center py-3 px-4 bg-white/50 rounded-xl border border-rose-100">
-                  <span className="font-semibold">{t('contact.availability.sunday.label')}</span>
-                  <span>{t('contact.availability.sunday.time')}</span>
+                  <span className="font-semibold">{t('contact.availability.sunday')}</span>
+                  <span>{t('contact.availability.sunday_time')}</span>
                 </div>
 
                 <div className="mt-6 p-4 bg-gradient-to-r from-rose-100 to-orange-100 rounded-2xl border border-rose-200 text-center">
                   <p className="text-sm font-medium text-slate-700">
-                    {t('contact.availability.global_reach')}
+                    {t('contact.availability.global_note')}
                   </p>
                 </div>
               </div>
@@ -276,7 +276,7 @@ export default function Contact() {
                   <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                     <Facebook className="h-5 w-5 text-white" />
                   </div>
-                  <span className="font-medium text-slate-700">{t('contact.social.facebook')}</span>
+                  <span className="font-medium text-slate-700">{t('contact.social.platforms.facebook')}</span>
                 </a>
 
                 <a 
@@ -287,7 +287,7 @@ export default function Contact() {
                   <div className="w-10 h-10 bg-gradient-to-r from-pink-500 to-rose-500 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                     <Instagram className="h-5 w-5 text-white" />
                   </div>
-                  <span className="font-medium text-slate-700">{t('contact.social.instagram')}</span>
+                  <span className="font-medium text-slate-700">{t('contact.social.platforms.instagram')}</span>
                 </a>
 
                 <a 
@@ -298,7 +298,7 @@ export default function Contact() {
                   <div className="w-10 h-10 bg-gradient-to-r from-red-500 to-red-600 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                     <Youtube className="h-5 w-5 text-white" />
                   </div>
-                  <span className="font-medium text-slate-700">{t('contact.social.youtube')}</span>
+                  <span className="font-medium text-slate-700">{t('contact.social.platforms.youtube')}</span>
                 </a>
 
                 <a 
@@ -309,7 +309,7 @@ export default function Contact() {
                   <div className="w-10 h-10 bg-gradient-to-r from-blue-600 to-blue-700 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                     <Linkedin className="h-5 w-5 text-white" />
                   </div>
-                  <span className="font-medium text-slate-700">{t('contact.social.linkedin')}</span>
+                  <span className="font-medium text-slate-700">{t('contact.social.platforms.linkedin')}</span>
                 </a>
               </div>
             </div>
@@ -333,14 +333,14 @@ export default function Contact() {
                 <div className="grid md:grid-cols-2 gap-8">
                   <div className="space-y-3">
                     <Label htmlFor="name" className="text-lg font-semibold text-slate-700">
-                      {t('contact.form.name.label')} *
+                      {t('contact.form.full_name')} *
                     </Label>
                     <Input
                       id="name"
                       type="text"
                       value={formData.name}
                       onChange={(e) => handleInputChange("name", e.target.value)}
-                      placeholder={t('contact.form.name.placeholder')}
+                      placeholder={t('contact.form.full_name')}
                       className="h-14 text-lg bg-white/80 border-2 border-rose-200 rounded-xl focus:border-rose-400 focus:ring-rose-200"
                       required
                       data-testid="contact-form-name"
@@ -349,14 +349,14 @@ export default function Contact() {
 
                   <div className="space-y-3">
                     <Label htmlFor="email" className="text-lg font-semibold text-slate-700">
-                      {t('contact.form.email.label')} *
+                      {t('contact.form.email')} *
                     </Label>
                     <Input
                       id="email"
                       type="email"
                       value={formData.email}
                       onChange={(e) => handleInputChange("email", e.target.value)}
-                      placeholder={t('contact.form.email.placeholder')}
+                      placeholder="your@email.com"
                       className="h-14 text-lg bg-white/80 border-2 border-rose-200 rounded-xl focus:border-rose-400 focus:ring-rose-200"
                       required
                       data-testid="contact-form-email"
@@ -366,13 +366,13 @@ export default function Contact() {
 
                 <div className="space-y-3">
                   <Label htmlFor="message" className="text-lg font-semibold text-slate-700">
-                    {t('contact.form.message.label')} *
+                    {t('contact.form.message')} *
                   </Label>
                   <Textarea
                     id="message"
                     value={formData.message}
                     onChange={(e) => handleInputChange("message", e.target.value)}
-                    placeholder={t('contact.form.message.placeholder')}
+                    placeholder={t('contact.form.message_placeholder')}
                     rows={8}
                     className="text-lg bg-white/80 border-2 border-rose-200 rounded-xl focus:border-rose-400 focus:ring-rose-200 resize-none"
                     required
@@ -395,13 +395,13 @@ export default function Contact() {
                     ) : (
                       <>
                         <Send className="h-5 w-5 mr-2" />
-                        {t('contact.form.submit.send')}
+                        {t('contact.form.send_button')}
                       </>
                     )}
                   </Button>
 
                   <p className="mt-6 text-slate-600">
-                    {t('contact.form.response_info')}
+                    {t('contact.form.response_note')}
                     <a href="https://wa.me/14705018240" className="text-rose-600 hover:text-rose-700 font-medium ml-1">
                       {t('contact.form.whatsapp_link')}
                     </a>
@@ -428,9 +428,9 @@ export default function Contact() {
               <div className="w-12 h-12 bg-gradient-to-r from-rose-500 to-pink-500 rounded-xl flex items-center justify-center mb-6">
                 <Clock className="h-6 w-6 text-white" />
               </div>
-              <h3 className="text-xl font-bold mb-4 text-slate-800">{t('contact.faq.question1.title')}</h3>
+              <h3 className="text-xl font-bold mb-4 text-slate-800">{t('contact.faq.questions.q1.question')}</h3>
               <p className="text-slate-600 leading-relaxed">
-                {t('contact.faq.question1.answer')}
+                {t('contact.faq.questions.q1.answer')}
               </p>
             </div>
 
@@ -438,9 +438,9 @@ export default function Contact() {
               <div className="w-12 h-12 bg-gradient-to-r from-pink-500 to-orange-500 rounded-xl flex items-center justify-center mb-6">
                 <Globe className="h-6 w-6 text-white" />
               </div>
-              <h3 className="text-xl font-bold mb-4 text-slate-800">{t('contact.faq.question2.title')}</h3>
+              <h3 className="text-xl font-bold mb-4 text-slate-800">{t('contact.faq.questions.q2.question')}</h3>
               <p className="text-slate-600 leading-relaxed">
-                {t('contact.faq.question2.answer')}
+                {t('contact.faq.questions.q2.answer')}
               </p>
             </div>
 
@@ -448,9 +448,9 @@ export default function Contact() {
               <div className="w-12 h-12 bg-gradient-to-r from-orange-500 to-rose-500 rounded-xl flex items-center justify-center mb-6">
                 <MessageSquare className="h-6 w-6 text-white" />
               </div>
-              <h3 className="text-xl font-bold mb-4 text-slate-800">{t('contact.faq.question3.title')}</h3>
+              <h3 className="text-xl font-bold mb-4 text-slate-800">{t('contact.faq.questions.q3.question')}</h3>
               <p className="text-slate-600 leading-relaxed">
-                {t('contact.faq.question3.answer')}
+                {t('contact.faq.questions.q3.answer')}
               </p>
             </div>
 
@@ -458,9 +458,9 @@ export default function Contact() {
               <div className="w-12 h-12 bg-gradient-to-r from-rose-500 to-orange-500 rounded-xl flex items-center justify-center mb-6">
                 <Heart className="h-6 w-6 text-white" />
               </div>
-              <h3 className="text-xl font-bold mb-4 text-slate-800">{t('contact.faq.question4.title')}</h3>
+              <h3 className="text-xl font-bold mb-4 text-slate-800">{t('contact.faq.questions.q4.question')}</h3>
               <p className="text-slate-600 leading-relaxed">
-                {t('contact.faq.question4.answer')}
+                {t('contact.faq.questions.q4.answer')}
               </p>
             </div>
           </div>

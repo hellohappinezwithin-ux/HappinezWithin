@@ -212,7 +212,7 @@ export default function Services() {
             <div className="grid md:grid-cols-2 gap-12">
               <Card className="glass-card border-white/20 backdrop-blur-xl hover:scale-[1.02] transition-all duration-500">
                 <CardContent className="p-10">
-                  <h3 className="text-3xl font-bold mb-8 gradient-text font-railway">{t('beneficiaries.areasTitle')}</h3>
+                  <h3 className="text-3xl font-bold mb-8 gradient-text font-railway">{t('beneficiaries.areas_title')}</h3>
                   <div className="grid grid-cols-1 gap-4">
                     {benefits.map((benefit, index) => (
                       <div 
@@ -230,7 +230,7 @@ export default function Services() {
 
               <Card className="glass-card border-white/20 backdrop-blur-xl hover:scale-[1.02] transition-all duration-500">
                 <CardContent className="p-10">
-                  <h3 className="text-3xl font-bold mb-8 gradient-text font-railway">{t('beneficiaries.suitableTitle')}</h3>
+                  <h3 className="text-3xl font-bold mb-8 gradient-text font-railway">{t('beneficiaries.suitable_title')}</h3>
                   <div className="space-y-4">
                     {suitableFor.map((person, index) => (
                       <div 
