@@ -43,8 +43,7 @@ function Router() {
       <Navbar />
       <main className="flex-1">
         <Switch>
-          <Route path="/" component={Homepage} />
-          <Route path="/landing" component={Landing} />
+          <Route path="/" component={Landing} />
           <Route path="/about" component={About} />
           <Route path="/services" component={Services} />
           <Route path="/events" component={Events} />
