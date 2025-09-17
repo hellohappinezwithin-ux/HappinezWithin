@@ -163,14 +163,14 @@ export default function Services() {
                     </div>
 
                     <h3 className="text-2xl font-bold mb-4 text-slate-800 dark:text-slate-100 font-railway">
-                      {t(`services.items.${service.key}.title`) || service.title}
+                      {service.title}
                     </h3>
                     <p className="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
-                      {t(`services.items.${service.key}.description`) || service.description}
+                      {service.description}
                     </p>
 
                     <div className="mb-6">
-                      <h4 className="font-semibold mb-4 text-slate-700 dark:text-slate-300">{t('common.features') || 'Features'}</h4>
+                      <h4 className="font-semibold mb-4 text-slate-700 dark:text-slate-300">{t('services.features', 'Features')}:</h4>
                       <ul className="space-y-3">
                         {service.features.slice(0, 3).map((feature: string, idx: number) => (
                           <li key={idx} className="flex items-center gap-3 text-slate-600 dark:text-slate-300">
