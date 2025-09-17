@@ -446,11 +446,11 @@
       },
       "book2": {
         "title": "Somebody Understands Me",
-        "subtitle": "કોઈ તો સમજો મને (Koi To Samjo Mane)",
+        "subtitle": "Finding Connection & Healing",
         "description": "A collection of short stories exploring human connection, empathy, and the universal longing to be truly seen. The book reflects the same ethos he brings to his sessions: an insistence on kindness, self-verification, and conscious communication.",
         "available": "📖 Available Now",
-        "gujarati_note": "Also Available:",
-        "gujarati_desc": "Gujarati edition bringing the message of understanding and empathy to the Gujarati-speaking community."
+        "gujarati_note": "Also Available in Gujarati:",
+        "gujarati_desc": "કોઈ મને સમજે છે - Connect with your roots through healing wisdom"
       }
     }
   },
@@ -631,5 +631,9 @@
     "follow_us": "Follow Us",
     "contact_info": "Contact Information",
     "rights_reserved": "All rights reserved. | Designed with ❤️ for transformation and healing."
+  },
+  "founder": {
+    "read_journey": "Read Full Journey",
+    "book_consultation": "Book Consultation"
   }
 }

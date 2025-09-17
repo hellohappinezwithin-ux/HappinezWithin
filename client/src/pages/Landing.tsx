@@ -579,9 +579,9 @@ export default function Landing() {
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4 gradient-text" data-testid="books-title">Published Works & Wisdom</h2>
+            <h2 className="text-4xl font-bold mb-4 gradient-text" data-testid="books-title">{t('about.books.title')}</h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Transformative books that guide you on your journey of self-discovery and healing
+              {t('about.books.description')}
             </p>
           </div>
 
@@ -598,21 +598,21 @@ export default function Landing() {
                 </div>
                 <CardContent className="md:w-2/3 p-6">
                   <h3 className="text-2xl font-bold mb-2 gradient-text">
-                    Echoes of Being Understood
+                    {t('about.books.book1.title')}
                   </h3>
-                  <p className="text-lg font-semibold text-muted-foreground mb-3">A Journey of Self-Discovery</p>
+                  <p className="text-lg font-semibold text-muted-foreground mb-3">{t('about.books.book1.subtitle')}</p>
                   <Badge className="px-3 py-1 bg-green-100 text-green-700 text-sm mb-4">
-                    Available Now
+                    {t('about.books.book1.available')}
                   </Badge>
                   <p className="text-muted-foreground mb-6 leading-relaxed">
-                    A profound exploration of the human need to be truly understood and the transformative power of authentic connection.
+                    {t('about.books.book1.description')}
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3">
                     <Button className="gradient-bg text-white">
-                      📚 Buy on Amazon
+                      {t('about.books.book1.buy_amazon')}
                     </Button>
                     <Button variant="outline">
-                      🛒 Buy on Flipkart
+                      {t('about.books.book1.buy_flipkart')}
                     </Button>
                   </div>
                 </CardContent>
@@ -631,28 +631,28 @@ export default function Landing() {
                 </div>
                 <CardContent className="md:w-2/3 p-6">
                   <h3 className="text-2xl font-bold mb-2 gradient-text">
-                    Somebody Understands Me
+                    {t('about.books.book2.title')}
                   </h3>
-                  <p className="text-lg font-semibold text-muted-foreground mb-3">Finding Connection & Healing</p>
+                  <p className="text-lg font-semibold text-muted-foreground mb-3">{t('about.books.book2.subtitle')}</p>
                   <Badge className="px-3 py-1 bg-green-100 text-green-700 text-sm mb-4">
-                    Available Now
+                    {t('about.books.book2.available')}
                   </Badge>
                   <p className="text-muted-foreground mb-6 leading-relaxed">
-                    A compassionate guide to overcoming isolation and building meaningful relationships that heal and transform.
+                    {t('about.books.book2.description')}
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3">
                     <a href="https://www.amazon.com/dp/1965413935" target="_blank" rel="noopener noreferrer">
                       <Button className="gradient-bg text-white w-full sm:w-auto">
-                        📚 Get on Amazon
+                        {t('about.books.book1.buy_amazon')}
                       </Button>
                     </a>
                   </div>
 
                   {/* Gujarati Edition Info */}
                   <div className="mt-4 p-3 bg-muted rounded-lg">
-                    <p className="text-sm font-semibold text-muted-foreground mb-1">Also Available in Gujarati</p>
+                    <p className="text-sm font-semibold text-muted-foreground mb-1">{t('about.books.book2.gujarati_note')}</p>
                     <p className="text-sm text-muted-foreground">
-                      <span className="font-medium">કોઈ મને સમજે છે</span> - Connect with your roots through healing wisdom
+                      {t('about.books.book2.gujarati_desc')}
                     </p>
                   </div>
                 </CardContent>
@@ -666,9 +666,9 @@ export default function Landing() {
       <section className="py-20 bg-muted/30">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4 gradient-text" data-testid="founder-title">Founder of Happinez Within</h2>
+            <h2 className="text-4xl font-bold mb-4 gradient-text" data-testid="founder-title">{t('about.hero.founder')}</h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Meet the visionary behind the transformative healing journey
+              {t('about.hero.intro')}
             </p>
           </div>
 
@@ -689,58 +689,47 @@ export default function Landing() {
 
                 <CardContent className="lg:w-3/5 p-12">
                   <Badge className="px-4 py-2 bg-gradient-to-r from-rose-100 to-orange-100 text-slate-700 border border-rose-200 mb-6">
-                    Spiritual Guide & Life Coach
+                    {t('about.hero.roles')}
                   </Badge>
 
                   <h3 className="text-4xl font-bold mb-4 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent">
-                    Tushar Mehta
+                    {t('hero.name')}
                   </h3>
 
                   <p className="text-xl font-semibold text-muted-foreground mb-6">
-                    Life & Relationship Coach | Healer | Author | Motivational Speaker
+                    {t('about.hero.roles')}
                   </p>
 
                   <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                    Tushar Mehta is a Life & Relationship Coach and the founder of Happinez Within,
-                    a heart-centered platform dedicated to healing, growth, and conscious relationships.
-                    Blending spiritual insight with practical tools, Tushar guides individuals, couples,
-                    families, students, and professionals to dissolve inner blocks, strengthen relationships,
-                    and live with clarity and purpose.
+                    {t('about.journey.content1')}
                   </p>
 
                   {/* Quote */}
                   <div className="bg-gradient-to-r from-rose-50 to-orange-50 rounded-2xl p-6 mb-8 border border-rose-200">
                     <Quote className="h-8 w-8 text-rose-500 mx-auto mb-4" />
                     <p className="text-lg italic font-medium text-slate-700 text-center">
-                      "The path to healing begins with understanding, and understanding begins with love."
+                      "{t('about.hero.quote')}"
                     </p>
                   </div>
 
                   {/* Credentials */}
                   <div className="flex flex-wrap gap-3 mb-8">
-                    <span className="px-3 py-1 bg-gradient-to-r from-rose-100 to-orange-100 text-sm font-medium text-slate-700 rounded-full border border-rose-200">
-                      15+ Years Experience
-                    </span>
-                    <span className="px-3 py-1 bg-gradient-to-r from-rose-100 to-orange-100 text-sm font-medium text-slate-700 rounded-full border border-rose-200">
-                      Published Author
-                    </span>
-                    <span className="px-3 py-1 bg-gradient-to-r from-rose-100 to-orange-100 text-sm font-medium text-slate-700 rounded-full border border-rose-200">
-                      Certified Healer
-                    </span>
-                    <span className="px-3 py-1 bg-gradient-to-r from-rose-100 to-orange-100 text-sm font-medium text-slate-700 rounded-full border border-rose-200">
-                      Motivational Speaker
-                    </span>
+                    {(t('about.hero.credentials', { returnObjects: true }) as string[]).map((credential: string, index: number) => (
+                      <span key={index} className="px-3 py-1 bg-gradient-to-r from-rose-100 to-orange-100 text-sm font-medium text-slate-700 rounded-full border border-rose-200">
+                        {credential}
+                      </span>
+                    ))}
                   </div>
 
                   <div className="flex flex-col sm:flex-row gap-4">
                     <Link href="/about">
                       <Button className="gradient-bg text-white px-6 py-3" data-testid="founder-about-cta">
-                        Read Full Journey
+                        {t('founder.read_journey')}
                       </Button>
                     </Link>
                     <Link href="/personal-consultancy">
                       <Button variant="outline" className="border-2 border-rose-300 text-slate-700 px-6 py-3" data-testid="founder-consult-cta">
-                        Book Consultation
+                        {t('founder.book_consultation')}
                       </Button>
                     </Link>
                   </div>

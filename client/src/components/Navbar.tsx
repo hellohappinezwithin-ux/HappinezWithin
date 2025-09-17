@@ -55,9 +55,7 @@ export default function Navbar() {
                 onLoad={() => console.log('Logo loaded successfully from:', logoUrl)}
               />
             ) : (
-              <div className="h-14 flex items-center px-4 py-2 bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold text-lg rounded-lg">
-                Happinez Within
-              </div>
+              <span className="text-lg font-bold text-slate-800">{t('hero.title')} {t('hero.subtitle')}</span>
             )}
           </Link>
 
