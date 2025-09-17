@@ -22,6 +22,7 @@ import logoUrl from '@/assets/logo.png';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [logoLoaded, setLogoLoaded] = useState(true);
   const [location] = useLocation();
   const { isAuthenticated, user } = useAuthContext();
   const { t } = useTranslation();
@@ -42,11 +43,23 @@ export default function Navbar() {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-3" data-testid="nav-logo">
-            <img 
-              src={logoUrl} 
-              alt="Happinez Within Logo" 
-              className="h-12 w-auto object-contain brightness-100 contrast-110"
-            />
+            {logoLoaded ? (
+              <img 
+                src={logoUrl} 
+                alt="Happinez Within Logo" 
+                className="h-12 w-auto object-contain brightness-110 contrast-125 drop-shadow-sm"
+                style={{ maxWidth: '200px', minHeight: '48px' }}
+                onError={(e) => {
+                  console.error('Logo failed to load:', logoUrl);
+                  setLogoLoaded(false);
+                }}
+                onLoad={() => console.log('Logo loaded successfully from:', logoUrl)}
+              />
+            ) : (
+              <div className="h-12 flex items-center px-4 py-2 bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold text-lg rounded-lg">
+                Happinez Within
+              </div>
+            )}
           </Link>
           
           {/* Desktop Navigation */}

@@ -601,6 +601,21 @@ body {
   animation: float 9s ease-in-out infinite;
 }
 
+/* Logo specific styles */
+[data-testid="nav-logo"] img {
+  filter: brightness(1.1) contrast(1.2) saturate(1.1);
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+[data-testid="nav-logo"]:hover img {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
 /* Modern Glass Buttons */
 .gradient-bg {
   background: var(--gradient-cta);
