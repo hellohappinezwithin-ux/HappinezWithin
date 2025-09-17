@@ -21,6 +21,7 @@ import PaymentPage from "@/pages/PaymentPage";
 import RegistrationSuccess from "@/pages/RegistrationSuccess";
 import UserDashboard from "@/pages/UserDashboard";
 import AdminDashboard from "@/pages/AdminDashboard";
+import AdminSetup from "@/pages/AdminSetup";
 import FormBuilder from "@/pages/FormBuilder";
 import EventRegistration from "@/pages/EventRegistration";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
@@ -76,6 +77,7 @@ function Router() {
           <Route path="/registration-success" component={RegistrationSuccess} />
           <Route path="/privacy-policy" component={PrivacyPolicy} />
           <Route path="/refund-policy" component={RefundPolicy} />
+          <Route path="/admin-setup" component={AdminSetup} />
           {isAuthenticated && (
             <>
               <Route path="/dashboard" component={UserDashboard} />
