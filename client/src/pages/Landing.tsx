@@ -252,9 +252,9 @@ export default function Landing() {
       <section className="py-16 px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <div className="glass-card rounded-3xl overflow-hidden glass-hover bg-gradient-to-br from-rose-50 to-orange-50 border border-rose-200">
-            <div className="flex flex-col lg:flex-row">
+            <div className="flex flex-col lg:flex-row items-center">
               {/* Video Embed */}
-              <div className="lg:w-3/5 relative">
+              <div className="lg:w-1/2 relative">
                 <div className="aspect-video">
                   <iframe
                     src="https://www.youtube.com/embed/Fjo7FHPfUzs"
@@ -267,20 +267,20 @@ export default function Landing() {
               </div>
               
               {/* Content Side */}
-              <div className="lg:w-2/5 p-8 lg:p-12 flex flex-col justify-center">
-                <div className="mb-6">
-                  <Badge className="px-4 py-2 bg-gradient-to-r from-rose-100 to-orange-100 text-slate-700 border border-rose-200 mb-4">
+              <div className="lg:w-1/2 p-6 lg:p-8 flex flex-col justify-center">
+                <div className="mb-4">
+                  <Badge className="px-4 py-2 bg-gradient-to-r from-rose-100 to-orange-100 text-slate-700 border border-rose-200 mb-3">
                     Featured Video
                   </Badge>
-                  <h3 className="text-3xl font-bold mb-4 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent">
+                  <h3 className="text-2xl lg:text-3xl font-bold mb-3 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent">
                     Discover Your Inner Transformation
                   </h3>
-                  <p className="text-lg text-slate-600 mb-6 leading-relaxed">
+                  <p className="text-base lg:text-lg text-slate-600 mb-4 leading-relaxed">
                     Watch this inspiring video to understand how Happinez Within can guide you on your journey to healing, growth, and discovering your authentic self.
                   </p>
                 </div>
 
-                <div className="space-y-4 mb-8">
+                <div className="space-y-3 mb-6">
                   <div className="flex items-center gap-3">
                     <div className="w-2 h-2 rounded-full bg-gradient-to-r from-rose-500 to-orange-500"></div>
                     <span className="text-slate-600">Personal transformation insights</span>
@@ -295,7 +295,7 @@ export default function Landing() {
                   </div>
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-4">
+                <div className="flex flex-col sm:flex-row gap-3">
                   <a 
                     href="https://www.youtube.com/watch?v=Fjo7FHPfUzs" 
                     target="_blank" 
