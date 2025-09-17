@@ -592,7 +592,7 @@ export default function Landing() {
                 <div className="md:w-1/3 p-6 flex justify-center">
                   <img
                     src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2011_05_43%20AM_1753940507199-CWi7jr0s.png"
-                    alt="Echoes of Being Understood"
+                    alt={t('about.books.book1.title')}
                     className="w-32 h-40 rounded-lg shadow-lg object-cover"
                   />
                 </div>
@@ -625,7 +625,7 @@ export default function Landing() {
                 <div className="md:w-1/3 p-6 flex justify-center">
                   <img
                     src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=400"
-                    alt="Somebody Understands Me"
+                    alt={t('about.books.book2.title')}
                     className="w-32 h-40 rounded-lg shadow-lg object-cover"
                   />
                 </div>
@@ -680,7 +680,7 @@ export default function Landing() {
                     <div className="absolute -inset-4 bg-gradient-to-r from-rose-500 via-pink-500 to-orange-500 rounded-full opacity-20 blur-xl"></div>
                     <img
                       src="https://happinezwithin.com/assets/WhatsApp%20Image%202025-07-30%20at%208.58.16%20AM_1753947603288-C224xjkw_1756930719759-DZYcAFBG.jpeg"
-                      alt="Tushar Mehta - Founder of Happinez Within"
+                      alt={`${t('hero.name')} - ${t('about.hero.founder')}`}
                       className="relative w-80 h-80 rounded-full object-cover border-8 border-white/70 shadow-2xl"
                       data-testid="founder-profile-image"
                     />

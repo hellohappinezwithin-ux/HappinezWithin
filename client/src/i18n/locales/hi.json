@@ -233,7 +233,7 @@
           "placeholder": "अपना फोकस एरिया चुनें",
           "options": {
             "personal_growth": "व्यक्तिगत विकास",
-            "relationships": "रिश्ते", 
+            "relationships": "रिश्ते",
             "stress_balance": "तनाव संतुलन"
           }
         },
@@ -295,7 +295,7 @@
         "course_interest_required": "कृपया बताएं कि आप किन कोर्स में रुचि रखते हैं"
       },
       "buttons": {
-        "submit": "पंजीकरण पूरा करें", 
+        "submit": "पंजीकरण पूरा करें",
         "submitting": "प्रक्रिया हो रही है...",
         "select_webinar": "पंजीकरण के लिए एक वेबिनार चुनें"
       },
@@ -562,5 +562,9 @@
   "founder": {
     "read_journey": "पूरी यात्रा पढ़ें",
     "book_consultation": "परामर्श बुक करें"
+  },
+  "trust": {
+    "title": "भरोसेमंद",
+    "partners": ["मुंबई वेलनेस सेंटर", "दिल्ली हीलिंग हब", "बैंगलोर माइंडफुलनेस"]
   }
 }
