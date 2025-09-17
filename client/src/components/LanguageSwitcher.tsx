@@ -34,16 +34,24 @@ export default function LanguageSwitcher() {
 
   const handleLanguageChange = async (languageCode: string) => {
     try {
+      console.log('🔄 Changing language to:', languageCode);
+      
+      // Change language in i18n
       await i18n.changeLanguage(languageCode);
-      localStorage.setItem('i18nextLng', languageCode);
+      
+      // Update local state
       setCurrentLang(languageCode);
       
-      // Force page reload to ensure all components re-render
+      // Store in localStorage
+      localStorage.setItem('i18nextLng', languageCode);
+      
+      // Force a full page reload to ensure all components update
       setTimeout(() => {
         window.location.reload();
-      }, 100);
+      }, 200);
+      
     } catch (error) {
-      console.error('Failed to change language:', error);
+      console.error('❌ Failed to change language:', error);
     }
   };
 

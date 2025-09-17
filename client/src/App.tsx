@@ -30,22 +30,27 @@ import "./i18n";
 
 function Router() {
   const { isAuthenticated, isLoading, user } = useAuthContext();
-  const { i18n } = useTranslation();
-  const [key, setKey] = useState(0);
+  const { i18n, ready } = useTranslation();
+  const [forceUpdate, setForceUpdate] = useState(0);
 
   useEffect(() => {
-    const handleLanguageChange = () => {
-      setKey(prev => prev + 1);
+    const handleLanguageChange = (event: CustomEvent) => {
+      console.log('🔄 Router detected language change:', event.detail);
+      // Force re-render with a slight delay to ensure i18n is ready
+      setTimeout(() => {
+        setForceUpdate(prev => prev + 1);
+      }, 50);
     };
 
-    window.addEventListener('languageChanged', handleLanguageChange);
+    window.addEventListener('languageChanged', handleLanguageChange as EventListener);
     
     return () => {
-      window.removeEventListener('languageChanged', handleLanguageChange);
+      window.removeEventListener('languageChanged', handleLanguageChange as EventListener);
     };
   }, []);
 
-  if (isLoading) {
+  // Show loading while i18n is not ready
+  if (isLoading || !ready) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-primary"></div>
@@ -54,7 +59,7 @@ function Router() {
   }
 
   return (
-    <div key={key} className="min-h-screen flex flex-col">
+    <div key={`${i18n.language}-${forceUpdate}`} className="min-h-screen flex flex-col">
       <Navbar />
       <main className="flex-1">
         <Switch>

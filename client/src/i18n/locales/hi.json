@@ -305,6 +305,20 @@
       }
     }
   },
+  "footer": {
+    "quick_links": "त्वरित लिंक",
+    "privacy_policy": "गोपनीयता नीति",
+    "refund_policy": "रिफंड नीति"
+  },
+  "common": {
+    "back": "वापस",
+    "select": "चुनें",
+    "loading": "लोड हो रहा है...",
+    "save": "सेव करें",
+    "cancel": "रद्द करें",
+    "edit": "संपादित करें",
+    "delete": "हटाएं"
+  },
   "about": {
     "hero": {
       "badge": "✨ परिवर्तन की यात्रा",

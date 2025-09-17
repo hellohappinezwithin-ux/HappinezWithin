@@ -312,6 +312,20 @@
       }
     }
   },
+  "footer": {
+    "quick_links": "ઝડપી લિંક્સ",
+    "privacy_policy": "ગોપનીયતા નીતિ",
+    "refund_policy": "રિફંડ નીતિ"
+  },
+  "common": {
+    "back": "પાછા",
+    "select": "પસંદ કરો",
+    "loading": "લોડ થઈ રહ્યું છે...",
+    "save": "સેવ કરો",
+    "cancel": "રદ કરો",
+    "edit": "સંપાદિત કરો",
+    "delete": "ડિલીટ કરો"
+  },
   "about": {
     "hero": {
       "badge": "✨ પરિવર્તનની યાત્રા",

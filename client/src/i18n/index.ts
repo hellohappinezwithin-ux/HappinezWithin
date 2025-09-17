@@ -13,36 +13,61 @@ const resources = {
   gu: { translation: gu },
 };
 
-i18n
-  .use(LanguageDetector)
-  .use(initReactI18next)
-  .init({
-    resources,
-    fallbackLng: 'en',
-    debug: false,
-    lng: 'en',
-    interpolation: {
-      escapeValue: false,
-    },
-    detection: {
-      order: ['localStorage', 'navigator', 'htmlTag'],
-      caches: ['localStorage'],
-    },
-    react: {
-      useSuspense: false,
-      bindI18n: 'languageChanged',
-      bindI18nStore: '',
-      transEmptyNodeValue: '',
-      transSupportBasicHtmlNodes: true,
-      transKeepBasicHtmlNodesFor: ['br', 'strong', 'i'],
-    },
-  });
+// Initialize i18n
+const initializeI18n = async () => {
+  await i18n
+    .use(LanguageDetector)
+    .use(initReactI18next)
+    .init({
+      resources,
+      fallbackLng: 'en',
+      debug: false,
+      lng: localStorage.getItem('i18nextLng') || 'en',
+      interpolation: {
+        escapeValue: false,
+      },
+      detection: {
+        order: ['localStorage', 'navigator', 'htmlTag'],
+        caches: ['localStorage'],
+      },
+      react: {
+        useSuspense: false,
+        bindI18n: 'languageChanged loaded',
+        bindI18nStore: 'added removed',
+        transEmptyNodeValue: '',
+        transSupportBasicHtmlNodes: true,
+        transKeepBasicHtmlNodesFor: ['br', 'strong', 'i'],
+      },
+    });
 
-// Force re-render on language change
+  console.log('🌐 i18n initialized with language:', i18n.language);
+};
+
+// Initialize immediately
+initializeI18n();
+
+// Enhanced language change handler
 i18n.on('languageChanged', (lng) => {
   console.log('🌐 Language changed to:', lng);
-  // Force update of all React components
-  window.dispatchEvent(new CustomEvent('languageChanged', { detail: lng }));
+  
+  // Update localStorage
+  localStorage.setItem('i18nextLng', lng);
+  
+  // Update document language
+  document.documentElement.lang = lng;
+  
+  // Dispatch custom event for components that need to re-render
+  window.dispatchEvent(new CustomEvent('languageChanged', { 
+    detail: { 
+      language: lng,
+      timestamp: Date.now()
+    } 
+  }));
+  
+  // Force React to re-render all components
+  setTimeout(() => {
+    window.dispatchEvent(new Event('resize'));
+  }, 100);
 });
 
 export default i18n;

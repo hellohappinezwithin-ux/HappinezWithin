@@ -158,6 +158,20 @@
     "title": "Trusted By",
     "partners": ["Mumbai Wellness Center", "Delhi Healing Hub", "Bangalore Mindfulness"]
   },
+  "footer": {
+    "quick_links": "Quick Links",
+    "privacy_policy": "Privacy Policy",
+    "refund_policy": "Refund Policy"
+  },
+  "common": {
+    "back": "Back",
+    "select": "Select",
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
   "testimonials": {
     "title": "Success Stories",
     "description": "Hear from those whose lives have been transformed through our holistic healing and life coaching approach."

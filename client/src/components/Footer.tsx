@@ -73,7 +73,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="heading-secondary text-white mb-6">{t('footer.quick_links')}</h4>
+            <h4 className="heading-secondary text-white mb-6">Quick Links</h4>
             <ul className="space-y-3">
               <li>
                 <Link href="/" className="text-body text-slate-300 hover:text-white transition-colors" data-testid="footer-about">
@@ -126,11 +126,11 @@ export default function Footer() {
         <div className="mt-12 text-center">
           <div className="flex flex-col sm:flex-row justify-center items-center gap-6 mb-6">
             <Link href="/privacy-policy" className="text-body text-slate-300 hover:text-white transition-colors" data-testid="footer-privacy">
-              {t('footer.privacy_policy')}
+              Privacy Policy
             </Link>
             <span className="hidden sm:inline text-slate-500">|</span>
             <Link href="/refund-policy" className="text-body text-slate-300 hover:text-white transition-colors" data-testid="footer-refund">
-              {t('footer.refund_policy')}
+              Refund Policy
             </Link>
           </div>
           <p className="text-body text-slate-400">&copy; 2025 Happinez Within. All rights reserved. | Designed with ❤️ for transformation and healing.</p>
