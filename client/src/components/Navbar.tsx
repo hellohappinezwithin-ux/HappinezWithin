@@ -29,7 +29,6 @@ export default function Navbar() {
 
   const navigation = [
     { name: t('nav.home'), href: "/" },
-    { name: t('nav.about'), href: "/about" },
     { name: t('nav.services'), href: "/services" },
     { name: t('nav.events'), href: "/events" },
     { name: t('nav.contact'), href: "/contact" },
