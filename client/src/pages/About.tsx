@@ -57,70 +57,22 @@ export default function About() {
 
       <div className="container mx-auto px-4 relative z-10">
         
-        {/* Creative Hero Section - Like Landing Page */}
-        <section className="min-h-screen flex items-center justify-center py-20 mb-16">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
-            
-            {/* Hero Header */}
-            <div className="text-center mb-16">
-              <div className="inline-block mb-6">
-                <Badge className="px-6 py-2 bg-gradient-to-r from-rose-100 to-orange-100 text-slate-700 border border-rose-200 text-lg font-semibold">
-                  {t('about.hero.badge')}
-                </Badge>
-              </div>
-              <h1 className="text-6xl lg:text-7xl font-bold mb-8 leading-tight">
-                <span className="bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">
-                  {t('about.hero.title')}
-                </span>
-              </h1>
-              <p className="text-2xl text-slate-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-                {t('about.hero.description')}
-              </p>
+        {/* Hero Header */}
+        <section className="py-20 mb-16">
+          <div className="text-center">
+            <div className="inline-block mb-6">
+              <Badge className="px-6 py-2 bg-gradient-to-r from-rose-100 to-orange-100 text-slate-700 border border-rose-200 text-lg font-semibold">
+                {t('about.hero.badge')}
+              </Badge>
             </div>
-
-            {/* Large Profile Section - Like Landing Page */}
-            <div className="flex justify-center mb-16">
-              <div className="glass-card rounded-3xl p-12 text-center group hover:scale-105 transition-all duration-500 max-w-4xl">
-                <div className="relative mb-8">
-                  <div className="absolute -inset-8 bg-gradient-to-r from-rose-500 via-pink-500 to-orange-500 rounded-full opacity-20 group-hover:opacity-30 transition-opacity duration-500 blur-2xl"></div>
-                  <div className="relative">
-                    <img 
-                      src={whatsappImage} 
-                      alt="Tushar Mehta - Life Coach and Healer" 
-                      className="w-80 h-80 mx-auto rounded-full object-cover border-8 border-white/50 shadow-2xl"
-                      data-testid="about-profile-image"
-                    />
-                  </div>
-                </div>
-                
-                <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent">
-                  {t('about.hero.founder')}
-                </h2>
-                <div className="space-y-4 mb-8">
-                  <p className="text-xl font-semibold text-slate-700">{t('about.hero.roles')}</p>
-                  <p className="text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
-                    {t('about.hero.intro')}
-                  </p>
-                </div>
-                
-                {/* Signature Quote */}
-                <div className="glass-card rounded-2xl p-8 mb-8 bg-gradient-to-r from-rose-50 to-orange-50 border border-rose-200">
-                  <Quote className="h-12 w-12 text-rose-500 mx-auto mb-4" />
-                  <p className="text-2xl italic font-medium bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent">
-                    "{t('about.hero.quote')}"
-                  </p>
-                </div>
-                
-                {/* Credentials */}
-                <div className="flex flex-wrap justify-center gap-3">
-                  {t('about.hero.credentials', { returnObjects: true }).map((credential, index) => (
-                    <span key={index} className="px-4 py-2 bg-gradient-to-r from-rose-100 to-orange-100 text-sm font-medium text-slate-700 rounded-full border border-rose-200">
-                      {credential}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
+            <h1 className="text-6xl lg:text-7xl font-bold mb-8 leading-tight">
+              <span className="bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">
+                {t('about.hero.title')}
+              </span>
+            </h1>
+            <p className="text-2xl text-slate-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+              {t('about.hero.description')}
+            </p>
           </div>
         </section>
 

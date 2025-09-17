@@ -15,7 +15,8 @@ import {
   Video,
   Users,
   Award,
-  ArrowRight
+  ArrowRight,
+  Quote
 } from "lucide-react";
 
 export default function Homepage() {
@@ -222,6 +223,95 @@ export default function Homepage() {
                 </CardContent>
               </Card>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Founder Section */}
+      <section className="py-20 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4 gradient-text" data-testid="founder-title">Founder of Happinez Within</h2>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+              Meet the visionary behind the transformative healing journey
+            </p>
+          </div>
+
+          <div className="max-w-5xl mx-auto">
+            <Card className="shadow-soft hover:shadow-lg transition-shadow overflow-hidden">
+              <div className="flex flex-col lg:flex-row">
+                <div className="lg:w-2/5 p-8 flex justify-center items-center bg-gradient-to-br from-rose-50 to-orange-50">
+                  <div className="relative">
+                    <div className="absolute -inset-4 bg-gradient-to-r from-rose-500 via-pink-500 to-orange-500 rounded-full opacity-20 blur-xl"></div>
+                    <img 
+                      src="https://happinezwithin.com/assets/WhatsApp%20Image%202025-07-30%20at%208.58.16%20AM_1753947603288-C224xjkw_1756930719759-DZYcAFBG.jpeg"
+                      alt="Tushar Mehta - Founder of Happinez Within" 
+                      className="relative w-80 h-80 rounded-full object-cover border-8 border-white/70 shadow-2xl"
+                      data-testid="founder-profile-image"
+                    />
+                  </div>
+                </div>
+                
+                <CardContent className="lg:w-3/5 p-12">
+                  <Badge className="px-4 py-2 bg-gradient-to-r from-rose-100 to-orange-100 text-slate-700 border border-rose-200 mb-6">
+                    Spiritual Guide & Life Coach
+                  </Badge>
+                  
+                  <h3 className="text-4xl font-bold mb-4 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent">
+                    Tushar Mehta
+                  </h3>
+                  
+                  <p className="text-xl font-semibold text-muted-foreground mb-6">
+                    Life & Relationship Coach | Healer | Author | Motivational Speaker
+                  </p>
+                  
+                  <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
+                    Tushar Mehta is a Life & Relationship Coach and the founder of Happinez Within, 
+                    a heart-centered platform dedicated to healing, growth, and conscious relationships. 
+                    Blending spiritual insight with practical tools, Tushar guides individuals, couples, 
+                    families, students, and professionals to dissolve inner blocks, strengthen relationships, 
+                    and live with clarity and purpose.
+                  </p>
+                  
+                  {/* Quote */}
+                  <div className="bg-gradient-to-r from-rose-50 to-orange-50 rounded-2xl p-6 mb-8 border border-rose-200">
+                    <Quote className="h-8 w-8 text-rose-500 mx-auto mb-4" />
+                    <p className="text-lg italic font-medium text-slate-700 text-center">
+                      "The path to healing begins with understanding, and understanding begins with love."
+                    </p>
+                  </div>
+                  
+                  {/* Credentials */}
+                  <div className="flex flex-wrap gap-3 mb-8">
+                    <span className="px-3 py-1 bg-gradient-to-r from-rose-100 to-orange-100 text-sm font-medium text-slate-700 rounded-full border border-rose-200">
+                      15+ Years Experience
+                    </span>
+                    <span className="px-3 py-1 bg-gradient-to-r from-rose-100 to-orange-100 text-sm font-medium text-slate-700 rounded-full border border-rose-200">
+                      Published Author
+                    </span>
+                    <span className="px-3 py-1 bg-gradient-to-r from-rose-100 to-orange-100 text-sm font-medium text-slate-700 rounded-full border border-rose-200">
+                      Certified Healer
+                    </span>
+                    <span className="px-3 py-1 bg-gradient-to-r from-rose-100 to-orange-100 text-sm font-medium text-slate-700 rounded-full border border-rose-200">
+                      Motivational Speaker
+                    </span>
+                  </div>
+                  
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <Link href="/about">
+                      <Button className="gradient-bg text-white px-6 py-3" data-testid="founder-about-cta">
+                        Read Full Journey
+                      </Button>
+                    </Link>
+                    <Link href="/personal-consultancy">
+                      <Button variant="outline" className="border-2 border-rose-300 text-slate-700 px-6 py-3" data-testid="founder-consult-cta">
+                        Book Consultation
+                      </Button>
+                    </Link>
+                  </div>
+                </CardContent>
+              </div>
+            </Card>
           </div>
         </div>
       </section>
