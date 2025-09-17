@@ -1,3 +1,4 @@
+
 import { Route, Switch } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -23,9 +24,6 @@ import AdminDashboard from "@/pages/AdminDashboard";
 import AdminSetup from "@/pages/AdminSetup";
 import FormBuilder from "@/pages/FormBuilder";
 import NotFound from "@/pages/not-found";
-
-// Translation components
-import TranslationDebugger from "@/components/TranslationDebugger";
 
 // Import i18n configuration
 import "@/i18n";
@@ -66,7 +64,6 @@ function App() {
           </Switch>
         </Layout>
         <Toaster />
-        <TranslationDebugger />
       </AuthProvider>
     </QueryClientProvider>
   );
