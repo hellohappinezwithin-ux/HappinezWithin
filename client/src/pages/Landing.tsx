@@ -150,7 +150,7 @@ export default function Landing() {
         <div className="absolute bottom-2/3 right-2/3 w-18 h-18 bg-gradient-to-tr from-pink-300/16 to-orange-200/14 rounded-full blur-lg animate-pulse delay-3800"></div>
       </div>
       {/* Modern Responsive Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden py-20">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden py-10">
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
 
           {/* Main Hero Content */}
@@ -239,7 +239,7 @@ export default function Landing() {
         </div>
       </section>
       {/* Enhanced Glassmorphism Services Section */}
-      <section className="py-16 px-8 lg:px-12">
+      <section className="py-8 px-8 lg:px-12">
         <div className="max-w-7xl mx-auto px-4 lg:px-6">
           <div className="glass-card rounded-3xl p-6 mb-8">
             <div className="text-center">
@@ -286,7 +286,7 @@ export default function Landing() {
         </div>
       </section>
       {/* Glassmorphism Beneficiaries Section */}
-      <section className="py-6">
+      <section className="py-3">
         <div className="max-w-7xl mx-auto px-4 lg:px-6">
           <div className="glass-card rounded-3xl p-6 mb-8">
             <div className="text-center">
@@ -335,7 +335,7 @@ export default function Landing() {
       </section>
       {/* Testimonials section removed - will be added later with real data */}
       {/* Glassmorphism Events Section */}
-      <section className="py-6">
+      <section className="py-3">
         <div className="max-w-7xl mx-auto px-4 lg:px-6">
           <div className="glass-card rounded-3xl p-6 mb-8">
             <div className="text-center">
@@ -430,7 +430,7 @@ export default function Landing() {
         </div>
       </section>
       {/* Journey & Philosophy Section */}
-      <section className="py-20 mb-16">
+      <section className="py-10 mb-8">
         <div className="text-center mb-16">
           <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">
             {t('about.journey.title')}

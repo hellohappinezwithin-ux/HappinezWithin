@@ -105,7 +105,7 @@ export default function Services() {
         <div className="container mx-auto px-4">
 
           {/* Hero Section */}
-          <section className="text-center mb-8">
+          <section className="text-center mb-4">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 gradient-text font-railway" data-testid="services-hero-title">
               {t('services.title')}
             </h1>
@@ -137,7 +137,7 @@ export default function Services() {
           </section>
 
           {/* Services Grid */}
-          <section className="mb-12">
+          <section className="mb-6">
             {isLoading ? (
               <div className="text-center py-12">
                 <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
@@ -199,7 +199,7 @@ export default function Services() {
           </section>
 
           {/* Who Can Benefit Section */}
-          <section className="mb-12">
+          <section className="mb-6">
             <div className="text-center mb-16">
                 <h2 className="text-5xl md:text-6xl font-bold mb-6 gradient-text font-railway" data-testid="benefits-title">
                   {t('beneficiaries.title')}

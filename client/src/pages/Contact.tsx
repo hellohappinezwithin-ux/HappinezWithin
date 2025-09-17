@@ -82,7 +82,7 @@ export default function Contact() {
       <div className="container mx-auto px-4 relative z-10">
 
         {/* Creative Hero Section */}
-        <section className="min-h-[60vh] flex items-center justify-center py-20 mb-20">
+        <section className="min-h-[60vh] flex items-center justify-center py-10 mb-10">
           <div className="text-center max-w-6xl mx-auto">
             <div className="inline-block mb-8">
               <Badge className="px-6 py-3 bg-gradient-to-r from-rose-100 to-orange-100 text-slate-700 border border-rose-200 text-lg font-semibold">
@@ -139,7 +139,7 @@ export default function Contact() {
         </section>
 
         {/* Contact Methods - Creative Grid */}
-        <section className="py-20 mb-20">
+        <section className="py-10 mb-10">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">
               {t('contact.connection_methods.title')}

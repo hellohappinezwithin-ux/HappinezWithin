@@ -58,7 +58,7 @@ export default function About() {
       <div className="container mx-auto px-4 relative z-10">
 
         {/* Hero Header */}
-        <section className="py-20 mb-16">
+        <section className="py-10 mb-8">
           <div className="text-center">
             <div className="inline-block mb-6">
               <Badge className="px-6 py-2 bg-gradient-to-r from-rose-100 to-orange-100 text-slate-700 border border-rose-200 text-lg font-semibold">
@@ -77,7 +77,7 @@ export default function About() {
         </section>
 
         {/* Journey & Philosophy Section */}
-        <section className="py-20 mb-16">
+        <section className="py-10 mb-8">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">
               {t('about.journey.title')}
@@ -150,7 +150,7 @@ export default function About() {
         </section>
 
         {/* Professional Expertise Section */}
-        <section className="py-20 mb-16">
+        <section className="py-10 mb-8">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">
               {t('about.expertise.title')}
@@ -226,7 +226,7 @@ export default function About() {
 
 
         {/* Who Benefits - Creative Layout Like Landing Page */}
-        <section className="py-20 mb-16">
+        <section className="py-10 mb-8">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">
               Who Benefits from This Journey?
@@ -363,7 +363,7 @@ export default function About() {
         </section>
 
         {/* Published Works Section */}
-        <section className="py-20 bg-background">
+        <section className="py-10 bg-background">
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
               <h2 className="text-4xl font-bold mb-4 gradient-text" data-testid="books-title">Published Works & Wisdom</h2>
