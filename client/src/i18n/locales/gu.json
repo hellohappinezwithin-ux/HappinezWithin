@@ -652,7 +652,9 @@
     "gujarati": "ગુજરાતી",
     "select": "પસંદ કરો",
     "max": "મહત્તમ",
-    "attendees": "હાજર"
+    "attendees": "હાજર",
+    "features": "લક્ષણો",
+    "all_events": "બધી સેવાઓ"
   },
   "footer": {
     "quick_links": "ત્વરિત લિંક્સ",

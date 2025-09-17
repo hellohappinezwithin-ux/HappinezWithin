@@ -57,24 +57,24 @@ export default function Services() {
   }));
 
   const benefits = [
-    "Emotional & Mental Health Support",
-    "Relationship & Family Healing",
-    "Academic & Career Clarity",
-    "Spiritual & Personal Growth",
-    "Physical & Energy Balance",
-    "Social & Adjustment Skills",
-    "Life Transition Support",
-    "Holistic Wellness Approach"
+    t('beneficiaries.benefits.0'),
+    t('beneficiaries.benefits.1'),
+    t('beneficiaries.benefits.2'),
+    t('beneficiaries.benefits.3'),
+    t('beneficiaries.benefits.4'),
+    t('beneficiaries.benefits.5'),
+    t('beneficiaries.benefits.6'),
+    t('beneficiaries.benefits.7')
   ];
 
   const suitableFor = [
-    "Students & Young Adults",
-    "Working Professionals", 
-    "Parents & Families",
-    "Couples in Relationships",
-    "Housewives & Homemakers",
-    "Elderly Individuals",
-    "Anyone Seeking Growth"
+    t('beneficiaries.suitable_for.0'),
+    t('beneficiaries.suitable_for.1'),
+    t('beneficiaries.suitable_for.2'),
+    t('beneficiaries.suitable_for.3'),
+    t('beneficiaries.suitable_for.4'),
+    t('beneficiaries.suitable_for.5'),
+    t('beneficiaries.suitable_for.6')
   ];
 
   return (
@@ -113,17 +113,24 @@ export default function Services() {
               {t('services.description')}
             </p>
             <div className="flex flex-wrap justify-center gap-3 mb-6">
-              {["All", "Coaching", "Healing", "Analysis", "Workshops", "Corporate"].map((category) => (
+              {[
+                { key: "all", label: t('common.all_events') },
+                { key: "coaching", label: t('services.categories.coaching') },
+                { key: "healing", label: t('services.categories.healing') },
+                { key: "analysis", label: t('services.categories.analysis') },
+                { key: "speaking", label: t('services.categories.speaking') },
+                { key: "meditation", label: t('services.categories.meditation') }
+              ].map((category) => (
                 <Button
-                  key={category}
-                  variant={category === "All" ? "default" : "outline"}
-                  className={category === "All" 
+                  key={category.key}
+                  variant={category.key === "all" ? "default" : "outline"}
+                  className={category.key === "all" 
                     ? "glass-card gradient-bg text-white border-0 px-8 py-3 text-lg font-semibold hover:scale-105 transition-all duration-300" 
                     : "glass-card border-white/20 hover:border-white/40 px-8 py-3 text-lg font-semibold hover:scale-105 transition-all duration-300"
                   }
-                  data-testid={`filter-${category.toLowerCase()}`}
+                  data-testid={`filter-${category.key}`}
                 >
-                  {t(`filters.${category.toLowerCase()}`)}
+                  {category.label}
                 </Button>
               ))}
             </div>
@@ -155,13 +162,15 @@ export default function Services() {
                       </div>
                     </div>
 
-                    <h3 className="text-2xl font-bold mb-4 text-slate-800 dark:text-slate-100 font-railway">{service.title}</h3>
+                    <h3 className="text-2xl font-bold mb-4 text-slate-800 dark:text-slate-100 font-railway">
+                      {t(`services.items.${service.key}.title`) || service.title}
+                    </h3>
                     <p className="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
-                      {service.description}
+                      {t(`services.items.${service.key}.description`) || service.description}
                     </p>
 
                     <div className="mb-6">
-                      <h4 className="font-semibold mb-4 text-slate-700 dark:text-slate-300">{t('services.includedTitle')}</h4>
+                      <h4 className="font-semibold mb-4 text-slate-700 dark:text-slate-300">{t('common.features') || 'Features'}</h4>
                       <ul className="space-y-3">
                         {service.features.slice(0, 3).map((feature: string, idx: number) => (
                           <li key={idx} className="flex items-center gap-3 text-slate-600 dark:text-slate-300">
@@ -178,7 +187,7 @@ export default function Services() {
                       </div>
                       <Link href="/personal-consultancy">
                         <Button className="glass-card gradient-bg text-white px-6 py-3 hover:scale-105 transition-all duration-300 font-semibold">
-                          {t('common.bookNow')}
+                          {t('buttons.book_now')}
                         </Button>
                       </Link>
                     </div>
@@ -244,9 +253,9 @@ export default function Services() {
             <Card className="glass-card border-white/20 backdrop-blur-xl">
               <CardContent className="p-12">
                 <div className="text-center mb-16">
-                  <h2 className="text-5xl md:text-6xl font-bold mb-8 gradient-text font-railway">{t('services.approachTitle')}</h2>
+                  <h2 className="text-5xl md:text-6xl font-bold mb-8 gradient-text font-railway">{t('approach.title')}</h2>
                   <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto leading-relaxed">
-                    {t('services.approachDescription')}
+                    {t('approach.description')}
                   </p>
                 </div>
 
@@ -255,9 +264,9 @@ export default function Services() {
                     <div className="w-20 h-20 glass-card gradient-bg rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                       <Heart className="h-10 w-10 text-white" />
                     </div>
-                    <h3 className="text-2xl font-bold mb-4 text-slate-800 dark:text-slate-100 font-railway">{t('services.compassionateCareTitle')}</h3>
+                    <h3 className="text-2xl font-bold mb-4 text-slate-800 dark:text-slate-100 font-railway">{t('approach.compassionate_care.title')}</h3>
                     <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                      {t('services.compassionateCareDescription')}
+                      {t('approach.compassionate_care.description')}
                     </p>
                   </div>
 
@@ -265,9 +274,9 @@ export default function Services() {
                     <div className="w-20 h-20 glass-card gradient-bg rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                       <Star className="h-10 w-10 text-white" />
                     </div>
-                    <h3 className="text-2xl font-bold mb-4 text-slate-800 dark:text-slate-100 font-railway">{t('services.holisticIntegrationTitle')}</h3>
+                    <h3 className="text-2xl font-bold mb-4 text-slate-800 dark:text-slate-100 font-railway">{t('approach.holistic_integration.title')}</h3>
                     <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                      {t('services.holisticIntegrationDescription')}
+                      {t('approach.holistic_integration.description')}
                     </p>
                   </div>
 
@@ -275,9 +284,9 @@ export default function Services() {
                     <div className="w-20 h-20 glass-card gradient-bg rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                       <CheckCircle className="h-10 w-10 text-white" />
                     </div>
-                    <h3 className="text-2xl font-bold mb-4 text-slate-800 dark:text-slate-100 font-railway">{t('services.provenResultsTitle')}</h3>
+                    <h3 className="text-2xl font-bold mb-4 text-slate-800 dark:text-slate-100 font-railway">{t('approach.proven_results.title')}</h3>
                     <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                      {t('services.provenResultsDescription')}
+                      {t('approach.proven_results.description')}
                     </p>
                   </div>
                 </div>
@@ -289,9 +298,9 @@ export default function Services() {
           <section className="text-center">
             <Card className="glass-card gradient-bg text-white border-white/20 backdrop-blur-xl">
               <CardContent className="p-12">
-                <h2 className="text-4xl md:text-5xl font-bold mb-8 font-railway">{t('common.ctaTitle')}</h2>
+                <h2 className="text-4xl md:text-5xl font-bold mb-8 font-railway">{t('cta.title')}</h2>
                 <p className="text-xl md:text-2xl mb-12 max-w-3xl mx-auto opacity-90 leading-relaxed">
-                  {t('common.ctaDescription')}
+                  {t('cta.description')}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-6 justify-center">
                   <Link href="/personal-consultancy">
@@ -300,7 +309,7 @@ export default function Services() {
                       className="glass-card bg-white text-slate-800 hover:bg-slate-50 px-10 py-4 text-lg font-semibold hover:scale-105 transition-all duration-300"
                       data-testid="services-cta-consultation"
                     >
-                      {t('common.bookConsultationButton')}
+                      {t('cta.book_session')}
                     </Button>
                   </Link>
                   <Link href="/webinar-registration">
@@ -310,7 +319,7 @@ export default function Services() {
                       className="glass-card border-2 border-white/50 text-white hover:bg-white hover:text-slate-800 px-10 py-4 text-lg font-semibold hover:scale-105 transition-all duration-300"
                       data-testid="services-cta-webinar"
                     >
-                      {t('common.joinWebinarButton')}
+                      {t('events.join_webinar')}
                     </Button>
                   </Link>
                 </div>

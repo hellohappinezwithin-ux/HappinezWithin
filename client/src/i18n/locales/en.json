@@ -775,7 +775,9 @@
     "gujarati": "Gujarati",
     "select": "Select",
     "max": "Max",
-    "attendees": "attendees"
+    "attendees": "attendees",
+    "features": "Features",
+    "all_events": "All Services"
   },
   "footer": {
     "quick_links": "Quick Links",

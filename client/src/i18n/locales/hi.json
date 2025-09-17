@@ -645,7 +645,9 @@
     "gujarati": "गुजराती",
     "select": "चुनें",
     "max": "अधिकतम",
-    "attendees": "उपस्थित"
+    "attendees": "उपस्थित",
+    "features": "विशेषताएं",
+    "all_events": "सभी सेवाएं"
   },
   "footer": {
     "quick_links": "त्वरित लिंक",
