@@ -317,6 +317,32 @@ export default function Landing() {
           </div>
         </div>
       </section>
+
+      {/* Transformative Events & Experiences Section */}
+      <section className="py-16 px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl lg:text-5xl font-bold mb-6 bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">
+              {t('events.title')}
+            </h2>
+            <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+              {t('events.description')}
+            </p>
+          </div>
+
+          {/* Events Grid */}
+          <EventsSection />
+
+          {/* View All Events CTA */}
+          <div className="text-center mt-12">
+            <Link href="/events">
+              <Button className="glass-button px-8 py-4 text-lg rounded-2xl" data-testid="view-all-events">
+                {t('events.view_all')}
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
       {/* Chakra Chart Section */}
       <section className="py-16 px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
