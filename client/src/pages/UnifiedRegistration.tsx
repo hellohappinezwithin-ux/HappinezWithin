@@ -161,16 +161,16 @@ export default function UnifiedRegistration() {
             data-testid="back-button"
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
-            <span className="hidden sm:inline">Back to Home</span>
-            <span className="sm:hidden">Back</span>
+            <span className="hidden sm:inline">{t('common.back')} to {t('nav.home')}</span>
+            <span className="sm:hidden">{t('common.back')}</span>
           </Button>
           
           <div className="space-y-4">
             <h1 className="text-3xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Registration Form
+              {t('forms.unified_registration.header.title')}
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Complete your registration to begin your transformation journey with personalized healing and guidance
+              {t('forms.unified_registration.header.subtitle')}
             </p>
           </div>
         </div>

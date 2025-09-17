@@ -548,7 +548,10 @@
     "language": "भाषा",
     "english": "अंग्रेजी",
     "hindi": "हिंदी",
-    "gujarati": "गुजराती"
+    "gujarati": "गुजराती",
+    "select": "चुनें",
+    "max": "अधिकतम",
+    "attendees": "उपस्थित"
   },
   "footer": {
     "quick_links": "त्वरित लिंक",

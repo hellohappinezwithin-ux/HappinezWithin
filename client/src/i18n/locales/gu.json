@@ -555,7 +555,10 @@
     "language": "ભાષા",
     "english": "અંગ્રેજી",
     "hindi": "હિન્દી",
-    "gujarati": "ગુજરાતી"
+    "gujarati": "ગુજરાતી",
+    "select": "પસંદ કરો",
+    "max": "મહત્તમ",
+    "attendees": "હાજર"
   },
   "footer": {
     "quick_links": "ત્વરિત લિંક્સ",

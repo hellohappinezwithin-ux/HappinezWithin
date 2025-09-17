@@ -9,8 +9,10 @@ import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { Phone, Mail, MessageSquare, MapPin, Clock, Facebook, Instagram, Youtube, Linkedin, Send, Heart, Sparkles, Globe, Users, Star, ArrowRight } from "lucide-react";
 import { contactApi } from "@/lib/api";
+import { useTranslation } from 'react-i18next';
 
 export default function Contact() {
+  const { t } = useTranslation();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -22,15 +24,15 @@ export default function Contact() {
     mutationFn: (data: any) => contactApi.submit(data),
     onSuccess: () => {
       toast({
-        title: "Message sent successfully!",
-        description: "Thank you for reaching out. We'll get back to you soon.",
+        title: t("contact.toast.success.title"),
+        description: t("contact.toast.success.description"),
       });
       setFormData({ name: "", email: "", message: "" });
     },
     onError: (error) => {
       toast({
-        title: "Failed to send message",
-        description: "Please try again later or contact us directly.",
+        title: t("contact.toast.error.title"),
+        description: t("contact.toast.error.description"),
         variant: "destructive",
       });
     },
@@ -40,8 +42,8 @@ export default function Contact() {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) {
       toast({
-        title: "Please fill in all fields",
-        description: "All fields are required to send your message.",
+        title: t("contact.toast.validation.title"),
+        description: t("contact.toast.validation.description"),
         variant: "destructive",
       });
       return;
@@ -63,14 +65,14 @@ export default function Contact() {
         <div className="absolute -bottom-32 left-1/3 w-72 h-72 bg-gradient-to-tr from-pink-200/30 to-orange-200/25 rounded-full blur-3xl animate-pulse delay-2000"></div>
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-rose-100/20 to-pink-200/15 rounded-full blur-3xl animate-pulse delay-3000"></div>
         <div className="absolute bottom-1/4 right-1/4 w-56 h-56 bg-gradient-to-tl from-orange-300/20 to-rose-200/25 rounded-full blur-3xl animate-pulse delay-4000"></div>
-        
+
         {/* Additional floating spheres - light transparency */}
         <div className="absolute top-10 left-1/4 w-32 h-32 bg-gradient-to-r from-rose-300/15 to-pink-200/10 rounded-full blur-2xl animate-pulse delay-500"></div>
         <div className="absolute top-1/3 right-1/3 w-40 h-40 bg-gradient-to-bl from-orange-300/12 to-rose-200/8 rounded-full blur-2xl animate-pulse delay-1500"></div>
         <div className="absolute bottom-1/3 left-1/5 w-24 h-24 bg-gradient-to-tr from-pink-400/18 to-orange-300/12 rounded-full blur-xl animate-pulse delay-2500"></div>
         <div className="absolute top-2/3 right-1/5 w-36 h-36 bg-gradient-to-r from-rose-200/14 to-pink-300/10 rounded-full blur-2xl animate-pulse delay-3500"></div>
         <div className="absolute bottom-1/5 center w-28 h-28 bg-gradient-to-tl from-orange-200/16 to-rose-300/12 rounded-full blur-xl animate-pulse delay-4500"></div>
-        
+
         {/* Small floating spheres for extra depth */}
         <div className="absolute top-1/5 left-2/3 w-16 h-16 bg-gradient-to-br from-rose-400/20 to-pink-300/15 rounded-full blur-lg animate-pulse delay-1200"></div>
         <div className="absolute top-3/4 left-1/2 w-20 h-20 bg-gradient-to-bl from-orange-400/18 to-rose-300/12 rounded-full blur-lg animate-pulse delay-2800"></div>
@@ -78,28 +80,28 @@ export default function Contact() {
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
-        
+
         {/* Creative Hero Section */}
         <section className="min-h-[60vh] flex items-center justify-center py-20 mb-20">
           <div className="text-center max-w-6xl mx-auto">
             <div className="inline-block mb-8">
               <Badge className="px-6 py-3 bg-gradient-to-r from-rose-100 to-orange-100 text-slate-700 border border-rose-200 text-lg font-semibold">
-                ✨ Let's Connect
+                {t('contact.hero.badge')}
               </Badge>
             </div>
-            
+
             <h1 className="text-6xl lg:text-7xl font-bold mb-8 leading-tight" data-testid="contact-hero-title">
               <span className="bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">
-                Start Your
+                {t('contact.hero.title.part1')}
               </span>
               <br />
               <span className="bg-gradient-to-r from-orange-600 via-rose-600 to-pink-600 bg-clip-text text-transparent">
-                Transformation
+                {t('contact.hero.title.part2')}
               </span>
             </h1>
-            
+
             <p className="text-2xl text-slate-600 mb-12 max-w-4xl mx-auto leading-relaxed">
-              Ready to begin your healing journey? We're here to guide and support you every step of the way with compassion, wisdom, and personalized care.
+              {t('contact.hero.description')}
             </p>
 
             {/* Quick Action Buttons */}
@@ -107,13 +109,13 @@ export default function Contact() {
               <a href="https://wa.me/14705018240">
                 <Button className="bg-gradient-to-r from-green-500 to-green-600 text-white px-8 py-4 text-lg font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300">
                   <MessageSquare className="h-6 w-6 mr-2" />
-                  Quick WhatsApp Chat
+                  {t('contact.hero.whatsapp_button')}
                 </Button>
               </a>
               <a href="tel:+14705018240">
                 <Button variant="outline" className="border-2 border-rose-300 text-slate-700 px-8 py-4 text-lg font-semibold rounded-full hover:bg-rose-50 transition-all duration-300">
                   <Phone className="h-6 w-6 mr-2" />
-                  Call Now
+                  {t('contact.hero.call_button')}
                 </Button>
               </a>
             </div>
@@ -122,15 +124,15 @@ export default function Contact() {
             <div className="flex flex-wrap justify-center items-center gap-8 text-slate-600">
               <div className="flex items-center gap-2">
                 <Users className="h-5 w-5 text-rose-500" />
-                <span>10,000+ Lives Transformed</span>
+                <span>{t('contact.hero.trust.transformed_lives')}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Clock className="h-5 w-5 text-orange-500" />
-                <span>24hr Response Time</span>
+                <span>{t('contact.hero.trust.response_time')}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Globe className="h-5 w-5 text-pink-500" />
-                <span>Global Reach</span>
+                <span>{t('contact.hero.trust.global_reach')}</span>
               </div>
             </div>
           </div>
@@ -140,10 +142,10 @@ export default function Contact() {
         <section className="py-20 mb-20">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">
-              Choose Your Connection
+              {t('contact.methods.title')}
             </h2>
             <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-              Multiple ways to reach out and begin your transformation journey
+              {t('contact.methods.description')}
             </p>
           </div>
 
@@ -156,19 +158,19 @@ export default function Contact() {
                   <MessageSquare className="h-10 w-10 text-white" />
                 </div>
               </div>
-              
-              <h3 className="text-2xl font-bold mb-4 text-slate-800">WhatsApp Chat</h3>
+
+              <h3 className="text-2xl font-bold mb-4 text-slate-800">{t('contact.methods.whatsapp.title')}</h3>
               <p className="text-slate-600 mb-6 leading-relaxed">
-                Quick consultations and immediate support. Get instant responses to your questions.
+                {t('contact.methods.whatsapp.description')}
               </p>
-              
+
               <Badge className="mb-6 px-4 py-2 bg-green-100 text-green-700 border border-green-200">
-                ⚡ Instant Response
+                {t('contact.methods.whatsapp.badge')}
               </Badge>
-              
+
               <a href="https://wa.me/14705018240" data-testid="contact-whatsapp">
                 <Button className="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300">
-                  Start Chat
+                  {t('contact.methods.whatsapp.button')}
                   <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
               </a>
@@ -182,19 +184,19 @@ export default function Contact() {
                   <Phone className="h-10 w-10 text-white" />
                 </div>
               </div>
-              
-              <h3 className="text-2xl font-bold mb-4 text-slate-800">Direct Call</h3>
+
+              <h3 className="text-2xl font-bold mb-4 text-slate-800">{t('contact.methods.phone.title')}</h3>
               <p className="text-slate-600 mb-6 leading-relaxed">
-                Personal conversation with Tushar. Schedule consultations and get detailed guidance.
+                {t('contact.methods.phone.description')}
               </p>
-              
+
               <Badge className="mb-6 px-4 py-2 bg-blue-100 text-blue-700 border border-blue-200">
-                📞 +1 470 501 8240
+                {t('contact.methods.phone.badge')}
               </Badge>
-              
+
               <a href="tel:+14705018240" data-testid="contact-phone">
                 <Button className="bg-gradient-to-r from-blue-500 to-indigo-500 text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300">
-                  Call Now
+                  {t('contact.methods.phone.button')}
                   <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
               </a>
@@ -208,19 +210,19 @@ export default function Contact() {
                   <Mail className="h-10 w-10 text-white" />
                 </div>
               </div>
-              
-              <h3 className="text-2xl font-bold mb-4 text-slate-800">Email Support</h3>
+
+              <h3 className="text-2xl font-bold mb-4 text-slate-800">{t('contact.methods.email.title')}</h3>
               <p className="text-slate-600 mb-6 leading-relaxed">
-                Detailed inquiries and comprehensive information. Perfect for complex questions.
+                {t('contact.methods.email.description')}
               </p>
-              
+
               <Badge className="mb-6 px-4 py-2 bg-purple-100 text-purple-700 border border-purple-200">
-                📧 24hr Response
+                {t('contact.methods.email.badge')}
               </Badge>
-              
+
               <a href="mailto:info@happinezwithin.com" data-testid="contact-email">
                 <Button className="bg-gradient-to-r from-purple-500 to-violet-500 text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300">
-                  Send Email
+                  {t('contact.methods.email.button')}
                   <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
               </a>
@@ -234,23 +236,23 @@ export default function Contact() {
               <div className="text-center mb-8">
                 <Clock className="h-16 w-16 text-rose-500 mx-auto mb-4" />
                 <h3 className="text-3xl font-bold mb-4 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent">
-                  When We're Available
+                  {t('contact.availability.title')}
                 </h3>
               </div>
-              
+
               <div className="space-y-4 text-slate-600">
                 <div className="flex justify-between items-center py-3 px-4 bg-white/50 rounded-xl border border-rose-100">
-                  <span className="font-semibold">Monday - Saturday</span>
-                  <span>9:00 AM - 8:00 PM IST</span>
+                  <span className="font-semibold">{t('contact.availability.weekdays.label')}</span>
+                  <span>{t('contact.availability.weekdays.time')}</span>
                 </div>
                 <div className="flex justify-between items-center py-3 px-4 bg-white/50 rounded-xl border border-rose-100">
-                  <span className="font-semibold">Sunday</span>
-                  <span>10:00 AM - 6:00 PM IST</span>
+                  <span className="font-semibold">{t('contact.availability.sunday.label')}</span>
+                  <span>{t('contact.availability.sunday.time')}</span>
                 </div>
-                
+
                 <div className="mt-6 p-4 bg-gradient-to-r from-rose-100 to-orange-100 rounded-2xl border border-rose-200 text-center">
                   <p className="text-sm font-medium text-slate-700">
-                    🌍 <strong>Global Reach:</strong> We accommodate different time zones for international clients
+                    {t('contact.availability.global_reach')}
                   </p>
                 </div>
               </div>
@@ -261,10 +263,10 @@ export default function Contact() {
               <div className="text-center mb-8">
                 <Heart className="h-16 w-16 text-pink-500 mx-auto mb-4" />
                 <h3 className="text-3xl font-bold mb-4 bg-gradient-to-r from-pink-600 to-orange-600 bg-clip-text text-transparent">
-                  Follow Our Journey
+                  {t('contact.social.title')}
                 </h3>
               </div>
-              
+
               <div className="grid grid-cols-2 gap-4">
                 <a 
                   href="https://facebook.com/happinezwithin" 
@@ -274,7 +276,7 @@ export default function Contact() {
                   <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                     <Facebook className="h-5 w-5 text-white" />
                   </div>
-                  <span className="font-medium text-slate-700">Facebook</span>
+                  <span className="font-medium text-slate-700">{t('contact.social.facebook')}</span>
                 </a>
 
                 <a 
@@ -285,7 +287,7 @@ export default function Contact() {
                   <div className="w-10 h-10 bg-gradient-to-r from-pink-500 to-rose-500 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                     <Instagram className="h-5 w-5 text-white" />
                   </div>
-                  <span className="font-medium text-slate-700">Instagram</span>
+                  <span className="font-medium text-slate-700">{t('contact.social.instagram')}</span>
                 </a>
 
                 <a 
@@ -296,7 +298,7 @@ export default function Contact() {
                   <div className="w-10 h-10 bg-gradient-to-r from-red-500 to-red-600 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                     <Youtube className="h-5 w-5 text-white" />
                   </div>
-                  <span className="font-medium text-slate-700">YouTube</span>
+                  <span className="font-medium text-slate-700">{t('contact.social.youtube')}</span>
                 </a>
 
                 <a 
@@ -307,7 +309,7 @@ export default function Contact() {
                   <div className="w-10 h-10 bg-gradient-to-r from-blue-600 to-blue-700 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                     <Linkedin className="h-5 w-5 text-white" />
                   </div>
-                  <span className="font-medium text-slate-700">LinkedIn</span>
+                  <span className="font-medium text-slate-700">{t('contact.social.linkedin')}</span>
                 </a>
               </div>
             </div>
@@ -319,10 +321,10 @@ export default function Contact() {
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-16">
               <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">
-                Send a Message
+                {t('contact.form.title')}
               </h2>
               <p className="text-xl text-slate-600 leading-relaxed">
-                Share your story with us. Every transformation begins with a conversation.
+                {t('contact.form.description')}
               </p>
             </div>
 
@@ -331,53 +333,53 @@ export default function Contact() {
                 <div className="grid md:grid-cols-2 gap-8">
                   <div className="space-y-3">
                     <Label htmlFor="name" className="text-lg font-semibold text-slate-700">
-                      Full Name *
+                      {t('contact.form.name.label')} *
                     </Label>
                     <Input
                       id="name"
                       type="text"
                       value={formData.name}
                       onChange={(e) => handleInputChange("name", e.target.value)}
-                      placeholder="Your full name"
+                      placeholder={t('contact.form.name.placeholder')}
                       className="h-14 text-lg bg-white/80 border-2 border-rose-200 rounded-xl focus:border-rose-400 focus:ring-rose-200"
                       required
                       data-testid="contact-form-name"
                     />
                   </div>
-                  
+
                   <div className="space-y-3">
                     <Label htmlFor="email" className="text-lg font-semibold text-slate-700">
-                      Email Address *
+                      {t('contact.form.email.label')} *
                     </Label>
                     <Input
                       id="email"
                       type="email"
                       value={formData.email}
                       onChange={(e) => handleInputChange("email", e.target.value)}
-                      placeholder="your@email.com"
+                      placeholder={t('contact.form.email.placeholder')}
                       className="h-14 text-lg bg-white/80 border-2 border-rose-200 rounded-xl focus:border-rose-400 focus:ring-rose-200"
                       required
                       data-testid="contact-form-email"
                     />
                   </div>
                 </div>
-                
+
                 <div className="space-y-3">
                   <Label htmlFor="message" className="text-lg font-semibold text-slate-700">
-                    Your Message *
+                    {t('contact.form.message.label')} *
                   </Label>
                   <Textarea
                     id="message"
                     value={formData.message}
                     onChange={(e) => handleInputChange("message", e.target.value)}
-                    placeholder="Tell us about your challenges, questions, or how we can help you on your transformation journey..."
+                    placeholder={t('contact.form.message.placeholder')}
                     rows={8}
                     className="text-lg bg-white/80 border-2 border-rose-200 rounded-xl focus:border-rose-400 focus:ring-rose-200 resize-none"
                     required
                     data-testid="contact-form-message"
                   />
                 </div>
-                
+
                 <div className="text-center">
                   <Button 
                     type="submit" 
@@ -388,20 +390,20 @@ export default function Contact() {
                     {submitContactMutation.isPending ? (
                       <>
                         <div className="animate-spin h-5 w-5 mr-2 border-2 border-white border-t-transparent rounded-full"></div>
-                        Sending...
+                        {t('contact.form.submit.sending')}
                       </>
                     ) : (
                       <>
                         <Send className="h-5 w-5 mr-2" />
-                        Send Message
+                        {t('contact.form.submit.send')}
                       </>
                     )}
                   </Button>
-                  
+
                   <p className="mt-6 text-slate-600">
-                    We typically respond within 24 hours. For immediate assistance, 
+                    {t('contact.form.response_info')}
                     <a href="https://wa.me/14705018240" className="text-rose-600 hover:text-rose-700 font-medium ml-1">
-                      WhatsApp us
+                      {t('contact.form.whatsapp_link')}
                     </a>
                   </p>
                 </div>
@@ -414,55 +416,51 @@ export default function Contact() {
         <section className="py-20 mb-20">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">
-              Common Questions
+              {t('contact.faq.title')}
             </h2>
             <p className="text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto">
-              Everything you need to know about starting your transformation journey
+              {t('contact.faq.description')}
             </p>
           </div>
-          
+
           <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
             <div className="glass-card rounded-3xl p-8 bg-gradient-to-br from-rose-50 to-pink-50 border border-rose-200 group hover:scale-105 transition-all duration-300">
               <div className="w-12 h-12 bg-gradient-to-r from-rose-500 to-pink-500 rounded-xl flex items-center justify-center mb-6">
                 <Clock className="h-6 w-6 text-white" />
               </div>
-              <h3 className="text-xl font-bold mb-4 text-slate-800">How quickly can I schedule a consultation?</h3>
+              <h3 className="text-xl font-bold mb-4 text-slate-800">{t('contact.faq.question1.title')}</h3>
               <p className="text-slate-600 leading-relaxed">
-                Most consultations can be scheduled within 2-3 days. For urgent matters, 
-                we offer same-day availability via WhatsApp consultation.
+                {t('contact.faq.question1.answer')}
               </p>
             </div>
-            
+
             <div className="glass-card rounded-3xl p-8 bg-gradient-to-br from-pink-50 to-orange-50 border border-pink-200 group hover:scale-105 transition-all duration-300">
               <div className="w-12 h-12 bg-gradient-to-r from-pink-500 to-orange-500 rounded-xl flex items-center justify-center mb-6">
                 <Globe className="h-6 w-6 text-white" />
               </div>
-              <h3 className="text-xl font-bold mb-4 text-slate-800">Are online sessions as effective as in-person?</h3>
+              <h3 className="text-xl font-bold mb-4 text-slate-800">{t('contact.faq.question2.title')}</h3>
               <p className="text-slate-600 leading-relaxed">
-                Yes, our online sessions are equally powerful. Energy healing and coaching 
-                transcend physical boundaries, and many clients prefer the comfort of their own space.
+                {t('contact.faq.question2.answer')}
               </p>
             </div>
-            
+
             <div className="glass-card rounded-3xl p-8 bg-gradient-to-br from-orange-50 to-rose-50 border border-orange-200 group hover:scale-105 transition-all duration-300">
               <div className="w-12 h-12 bg-gradient-to-r from-orange-500 to-rose-500 rounded-xl flex items-center justify-center mb-6">
                 <MessageSquare className="h-6 w-6 text-white" />
               </div>
-              <h3 className="text-xl font-bold mb-4 text-slate-800">What languages do you offer sessions in?</h3>
+              <h3 className="text-xl font-bold mb-4 text-slate-800">{t('contact.faq.question3.title')}</h3>
               <p className="text-slate-600 leading-relaxed">
-                Sessions are available in English, Hindi, and Gujarati to ensure you're 
-                comfortable expressing yourself in your preferred language.
+                {t('contact.faq.question3.answer')}
               </p>
             </div>
-            
+
             <div className="glass-card rounded-3xl p-8 bg-gradient-to-br from-rose-50 to-orange-50 border border-rose-200 group hover:scale-105 transition-all duration-300">
               <div className="w-12 h-12 bg-gradient-to-r from-rose-500 to-orange-500 rounded-xl flex items-center justify-center mb-6">
                 <Heart className="h-6 w-6 text-white" />
               </div>
-              <h3 className="text-xl font-bold mb-4 text-slate-800">Is there support after sessions?</h3>
+              <h3 className="text-xl font-bold mb-4 text-slate-800">{t('contact.faq.question4.title')}</h3>
               <p className="text-slate-600 leading-relaxed">
-                Yes, we provide follow-up support via WhatsApp for questions and guidance 
-                between sessions to ensure continuous progress.
+                {t('contact.faq.question4.answer')}
               </p>
             </div>
           </div>

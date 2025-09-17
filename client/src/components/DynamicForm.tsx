@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { useTranslation } from 'react-i18next';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -19,6 +20,7 @@ interface DynamicFormProps {
 }
 
 export default function DynamicForm({ form, onSubmit, isSubmitting = false }: DynamicFormProps) {
+  const { t } = useTranslation();
   const [formData, setFormData] = useState<Record<string, any>>({});
 
   // Create dynamic validation schema based on form fields
@@ -159,7 +161,7 @@ export default function DynamicForm({ form, onSubmit, isSubmitting = false }: Dy
             </Label>
             <Select onValueChange={(value) => setValue(field.id, value)}>
               <SelectTrigger className="form-field" data-testid={`form-field-${field.id}`}>
-                <SelectValue placeholder={`Select ${field.label.toLowerCase()}`} />
+                <SelectValue placeholder={`${t('common.select')} ${field.label.toLowerCase()}`} />
               </SelectTrigger>
               <SelectContent>
                 {field.options?.map((option: any) => (
@@ -313,7 +315,7 @@ export default function DynamicForm({ form, onSubmit, isSubmitting = false }: Dy
             disabled={isSubmitting}
             data-testid="form-submit-button"
           >
-            {isSubmitting ? "Submitting..." : "Submit Form"}
+            {isSubmitting ? t('forms.unified_registration.buttons.submitting') : t('forms.submit')}
           </Button>
         </form>
       </CardContent>

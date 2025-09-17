@@ -621,7 +621,10 @@
     "language": "Language",
     "english": "English",
     "hindi": "Hindi",
-    "gujarati": "Gujarati"
+    "gujarati": "Gujarati",
+    "select": "Select",
+    "max": "Max",
+    "attendees": "attendees"
   },
   "footer": {
     "quick_links": "Quick Links",
