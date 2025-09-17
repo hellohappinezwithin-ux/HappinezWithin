@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useTranslation } from 'react-i18next';
+import { useForceTranslation } from "@/hooks/useForceTranslation";
 import { Button } from "@/components/ui/button";
 import { 
   Sheet,
@@ -25,7 +26,7 @@ export default function Navbar() {
   const [logoLoaded, setLogoLoaded] = useState(true);
   const [location] = useLocation();
   const { isAuthenticated, user } = useAuthContext();
-  const { t } = useTranslation();
+  const { t } = useForceTranslation();
 
   const navigation = [
     { name: t('nav.home'), href: "/" },

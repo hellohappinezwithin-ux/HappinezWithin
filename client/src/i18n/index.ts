@@ -18,18 +18,31 @@ i18n
   .init({
     resources,
     fallbackLng: 'en',
-    debug: false,
-    lng: 'en', // Set default language
+    debug: process.env.NODE_ENV === 'development',
+    lng: localStorage.getItem('i18nextLng') || 'en',
     interpolation: {
       escapeValue: false,
     },
     detection: {
-      order: ['localStorage', 'navigator', 'htmlTag'],
+      order: ['localStorage', 'querystring', 'navigator'],
       caches: ['localStorage'],
+      lookupQuerystring: 'lng',
+      lookupLocalStorage: 'i18nextLng',
     },
     react: {
       useSuspense: false,
     },
+    returnEmptyString: false,
+    returnNull: false,
+    returnObjects: true,
+    keySeparator: '.',
+    nsSeparator: false,
   });
+
+// Force re-render when language changes
+i18n.on('languageChanged', (lng) => {
+  localStorage.setItem('i18nextLng', lng);
+  document.documentElement.lang = lng;
+});
 
 export default i18n;
