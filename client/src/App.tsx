@@ -6,7 +6,6 @@ import { AuthProvider, useAuthContext } from "@/contexts/AuthContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Landing from "@/pages/Landing";
-import Home from "@/pages/Home";
 import Homepage from "@/pages/Homepage";
 import About from "@/pages/About";
 import Services from "@/pages/Services";
