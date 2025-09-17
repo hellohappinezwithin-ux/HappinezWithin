@@ -45,6 +45,8 @@ import WhatsApp_Image_2025_09_17_at_12_39_41_643b49da from "@assets/WhatsApp Ima
 
 import Honoured_to_meet_Padma_Shri_Shri_Tushar_Shukla_ji_today_One_of_the_most_celebrated_names_in_cont from "@assets/Honoured to meet Padma Shri Shri Tushar Shukla ji today.One of the most celebrated names in cont.jpg";
 
+import CHAKRA from "@assets/CHAKRA.png";
+
 export default function Landing() {
   const { t } = useTranslation();
 
@@ -313,20 +315,18 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* Chakra Chart Section */}
       <section className="py-8">
         <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <div className="flex justify-center">
             <img 
-              src="https://happinezwithin.com/assets/CHAKRA_1758105259669.png"
+              src={CHAKRA}
               alt="Seven Chakras Chart - Root, Sacral, Solar Plexus, Heart, Throat, Third Eye, and Crown Chakras"
               className="w-full max-w-4xl h-auto rounded-2xl shadow-lg"
             />
           </div>
         </div>
       </section>
-      
       {/* Prestigious Meeting Section */}
       <section className="py-16 px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
