@@ -25,10 +25,21 @@ export default function Events() {
     queryFn: () => webinarApi.getAll(),
     refetchOnWindowFocus: true,
     staleTime: 0, // Always refetch fresh data
+    cacheTime: 0, // Don't cache results
+    refetchInterval: 30000, // Refetch every 30 seconds
   });
 
 
 
+
+  // Debug logging for image paths
+  if (webinars.length > 0) {
+    console.log('Webinars with image paths:', webinars.map(w => ({ 
+      id: w.id, 
+      title: w.title, 
+      imagePath: w.imagePath 
+    })));
+  }
 
   if (isLoading) {
     return (
@@ -107,18 +118,29 @@ export default function Events() {
                   <div className="relative h-48 bg-gradient-to-br from-primary/10 to-secondary/10">
                     {webinar.imagePath ? (
                       <img 
-                        src={webinar.imagePath} 
+                        src={webinar.imagePath.startsWith('/objects/') 
+                          ? `/api/serve${webinar.imagePath}` 
+                          : webinar.imagePath
+                        } 
                         alt={webinar.title}
                         className="w-full h-full object-cover"
+                        onError={(e) => {
+                          console.log('Image failed to load:', webinar.imagePath);
+                          e.currentTarget.style.display = 'none';
+                          const placeholder = e.currentTarget.nextElementSibling;
+                          if (placeholder) placeholder.style.display = 'flex';
+                        }}
                       />
-                    ) : (
-                      <div className="flex items-center justify-center h-full bg-gradient-to-br from-primary/20 to-secondary/20">
-                        <div className="text-center text-muted-foreground">
-                          <Calendar className="h-12 w-12 mx-auto mb-2 opacity-50" />
-                          <p className="text-sm">Event Image</p>
-                        </div>
+                    ) : null}
+                    <div 
+                      className={`flex items-center justify-center h-full bg-gradient-to-br from-primary/20 to-secondary/20 ${webinar.imagePath ? 'hidden' : 'flex'}`}
+                      style={{ display: webinar.imagePath ? 'none' : 'flex' }}
+                    >
+                      <div className="text-center text-muted-foreground">
+                        <Calendar className="h-12 w-12 mx-auto mb-2 opacity-50" />
+                        <p className="text-sm">Event Image</p>
                       </div>
-                    )}
+                    </div>
                     {/* Overlay badges */}
                     <div className="absolute top-3 left-3 flex gap-2">
                       {webinar.isFeatured && (

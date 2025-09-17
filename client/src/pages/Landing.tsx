@@ -72,18 +72,29 @@ function EventsSection() {
           <div className="aspect-video relative">
             {webinar.imagePath ? (
               <img 
-                src={webinar.imagePath} 
+                src={webinar.imagePath.startsWith('/objects/') 
+                  ? `/api/serve${webinar.imagePath}` 
+                  : webinar.imagePath
+                } 
                 alt={webinar.title}
                 className="w-full h-full object-cover"
+                onError={(e) => {
+                  console.log('Landing image failed to load:', webinar.imagePath);
+                  e.currentTarget.style.display = 'none';
+                  const placeholder = e.currentTarget.nextElementSibling;
+                  if (placeholder) placeholder.style.display = 'flex';
+                }}
               />
-            ) : (
-              <div className="flex items-center justify-center h-full bg-gradient-to-br from-rose-200/30 to-orange-200/20">
-                <div className="text-center text-slate-500">
-                  <Calendar className="h-12 w-12 mx-auto mb-2 opacity-50" />
-                  <p className="text-sm">{t('labels.image_placeholder')}</p>
-                </div>
+            ) : null}
+            <div 
+              className={`flex items-center justify-center h-full bg-gradient-to-br from-rose-200/30 to-orange-200/20 ${webinar.imagePath ? 'hidden' : 'flex'}`}
+              style={{ display: webinar.imagePath ? 'none' : 'flex' }}
+            >
+              <div className="text-center text-slate-500">
+                <Calendar className="h-12 w-12 mx-auto mb-2 opacity-50" />
+                <p className="text-sm">{t('labels.image_placeholder')}</p>
               </div>
-            )}
+            </div>
             <div className="absolute top-4 left-4 flex gap-2">
               {webinar.isFeatured && (
                 <Badge className="bg-pink-500/90 text-white px-3 py-1 backdrop-blur-sm">

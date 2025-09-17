@@ -996,11 +996,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       // Reconstruct the path for the object storage service
       const objectPath = `/objects/${req.params.objectPath}`;
+      console.log('📂 Looking for object at path:', objectPath);
       const objectFile = await objectStorageService.getObjectEntityFile(objectPath);
       console.log('✅ Object file found, serving...');
       objectStorageService.downloadObject(objectFile, res);
     } catch (error) {
       console.error("❌ Error accessing object:", error);
+      console.error("❌ Object path was:", objectPath);
       if (error instanceof ObjectNotFoundError) {
         return res.sendStatus(404);
       }
