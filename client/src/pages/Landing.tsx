@@ -599,7 +599,7 @@ export default function Landing() {
                     <img
                       src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2011_05_43%20AM_1753940507199-CWi7jr0s.png"
                       alt={t('about.books.book1.title')}
-                      className="relative w-64 h-80 mx-auto rounded-2xl shadow-2xl object-cover border-4 border-white/70"
+                      className="relative w-[32rem] h-80 mx-auto rounded-2xl shadow-2xl object-cover border-4 border-white/70"
                     />
                   </div>
                   <Badge className="px-4 py-2 bg-green-500/20 text-green-700 border border-green-300 mb-4">
@@ -635,7 +635,7 @@ export default function Landing() {
                     <img
                       src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=400"
                       alt={t('about.books.book2.title')}
-                      className="relative w-64 h-80 mx-auto rounded-2xl shadow-2xl object-cover border-4 border-white/70"
+                      className="relative w-[32rem] h-80 mx-auto rounded-2xl shadow-2xl object-cover border-4 border-white/70"
                     />
                   </div>
                   <Badge className="px-4 py-2 bg-green-500/20 text-green-700 border border-green-300 mb-4">
