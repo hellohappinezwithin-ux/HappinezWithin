@@ -39,6 +39,8 @@ import {
 
 import photo from "@assets/photo.png";
 
+import book from "@assets/book.png";
+
 export default function Landing() {
   const { t } = useTranslation();
 
@@ -501,7 +503,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* Professional Expertise Section */}
       <section className="py-20 mb-16">
         <div className="text-center mb-16">
@@ -574,7 +575,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* Published Works Section - Enhanced with Larger Images */}
       <section className="py-20 bg-gradient-to-br from-rose-50 via-pink-50 to-orange-50">
         <div className="max-w-7xl mx-auto px-4 lg:px-6">
@@ -597,7 +597,7 @@ export default function Landing() {
                   <div className="relative mb-8">
                     <div className="absolute -inset-4 bg-gradient-to-r from-rose-500 via-pink-500 to-orange-500 rounded-2xl opacity-20 blur-xl"></div>
                     <img
-                      src="/attached_assets/echoes-of-being-understood-book-cover.jpg"
+                      src={book}
                       alt={t('about.books.book1.title')}
                       className="relative w-[32rem] h-80 mx-auto rounded-2xl shadow-2xl object-cover border-4 border-white/70"
                     />
@@ -690,7 +690,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* Founder Section */}
       <section className="py-20 bg-muted/30">
         <div className="container mx-auto px-4">
@@ -768,7 +767,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* Glassmorphism CTA Section */}
       <section className="py-6">
         <div className="max-w-6xl mx-auto px-8 lg:px-12">
