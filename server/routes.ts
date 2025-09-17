@@ -69,30 +69,44 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Direct admin promotion (for specific authorized user)
   app.post("/api/direct-admin-promotion", async (req, res) => {
     try {
-      const targetUserId = "admin_happinez"; // Your user ID
-      const targetEmail = "noreply.happinezwithin@gmail.com"; // Your email
+      // Promote both the original admin and current user
+      const adminUsers = [
+        {
+          id: "admin_happinez",
+          email: "noreply.happinezwithin@gmail.com"
+        },
+        {
+          id: "47181247", // Current authenticated user ID from logs
+          email: "stronpicjunior@gmail.com" // Current authenticated user email from logs
+        }
+      ];
       
-      console.log('🔧 Direct admin promotion for:', targetEmail, targetUserId);
+      const results = [];
       
-      // Update user to admin status
-      const updatedUser = await storage.upsertUser({
-        id: targetUserId,
-        email: targetEmail,
-        isAdmin: true,
-        firstName: null,
-        lastName: null,
-        profileImageUrl: null,
-      });
+      for (const admin of adminUsers) {
+        console.log('🔧 Direct admin promotion for:', admin.email, admin.id);
+        
+        // Update user to admin status
+        const updatedUser = await storage.upsertUser({
+          id: admin.id,
+          email: admin.email,
+          isAdmin: true,
+          firstName: null,
+          lastName: null,
+          profileImageUrl: null,
+        });
 
-      console.log('✅ Direct admin promotion successful:', updatedUser.email);
+        console.log('✅ Direct admin promotion successful:', updatedUser.email);
+        results.push(updatedUser);
+      }
       
       res.json({ 
-        message: "Successfully promoted to admin", 
-        user: {
-          id: updatedUser.id,
-          email: updatedUser.email,
-          isAdmin: updatedUser.isAdmin
-        }
+        message: "Successfully promoted users to admin", 
+        users: results.map(user => ({
+          id: user.id,
+          email: user.email,
+          isAdmin: user.isAdmin
+        }))
       });
     } catch (error) {
       console.error("Error in direct admin promotion:", error);

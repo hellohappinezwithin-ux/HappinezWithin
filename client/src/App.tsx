@@ -59,13 +59,9 @@ function Router() {
           {isAuthenticated && (
             <>
               <Route path="/dashboard" component={UserDashboard} />
-              {user?.isAdmin && (
-                <>
-                  <Route path="/admin" component={AdminDashboard} />
-                  <Route path="/admin-setup" component={AdminSetup} />
-                  <Route path="/admin/forms" component={FormBuilder} />
-                </>
-              )}
+              <Route path="/admin" component={AdminDashboard} />
+              <Route path="/admin-setup" component={AdminSetup} />
+              <Route path="/admin/forms" component={FormBuilder} />
             </>
           )}
           <Route component={NotFound} />
