@@ -49,6 +49,8 @@ import CHAKRA from "@assets/CHAKRA.png";
 
 import WhatsApp_Image_2025_07_30_at_8_58_16_AM_1753947603288_C224xjkw from "@assets/WhatsApp Image 2025-07-30 at 8.58.16 AM_1753947603288-C224xjkw.jpeg";
 
+import _12 from "@assets/12.png";
+
 // Define the EventsSection component here
 function EventsSection() {
   const { t } = useTranslation();
@@ -396,7 +398,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* Transformative Events & Experiences Section */}
       <section className="py-16 px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
@@ -802,7 +803,7 @@ export default function Landing() {
                   <div className="relative mb-8">
                     <div className="absolute -inset-4 bg-gradient-to-r from-rose-500 via-pink-500 to-orange-500 rounded-2xl opacity-20 blur-xl"></div>
                     <img
-                      src={book}
+                      src={_12}
                       alt={t('about.books.book1.title')}
                       className="relative w-[32rem] h-80 mx-auto rounded-2xl shadow-2xl object-cover border-4 border-white/70"
                     />
