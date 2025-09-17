@@ -69,8 +69,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Direct admin promotion (for specific authorized user)
   app.post("/api/direct-admin-promotion", async (req, res) => {
     try {
-      const targetUserId = "47181247"; // Your user ID
-      const targetEmail = "stronpicjunior@gmail.com"; // Your email
+      const targetUserId = "admin_happinez"; // Your user ID
+      const targetEmail = "noreply.happinezwithin@gmail.com"; // Your email
       
       console.log('🔧 Direct admin promotion for:', targetEmail, targetUserId);
       

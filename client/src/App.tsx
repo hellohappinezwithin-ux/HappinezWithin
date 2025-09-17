@@ -61,6 +61,7 @@ function Router() {
               {user?.isAdmin && (
                 <>
                   <Route path="/admin" component={AdminDashboard} />
+                  <Route path="/admin-setup" component={AdminSetup} />
                   <Route path="/admin/forms" component={FormBuilder} />
                 </>
               )}
