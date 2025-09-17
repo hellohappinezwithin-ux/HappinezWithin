@@ -51,6 +51,8 @@ import WhatsApp_Image_2025_07_30_at_8_58_16_AM_1753947603288_C224xjkw from "@ass
 
 import _12 from "@assets/12.png";
 
+import _11 from "@assets/11.png";
+
 // Define the EventsSection component here
 function EventsSection() {
   const { t } = useTranslation();
@@ -839,7 +841,7 @@ export default function Landing() {
                   <div className="relative mb-8">
                     <div className="absolute -inset-4 bg-gradient-to-r from-orange-500 via-rose-500 to-pink-500 rounded-2xl opacity-20 blur-xl"></div>
                     <img
-                      src={WhatsApp_Image_2025_09_17_at_12_39_41_643b49da}
+                      src={_11}
                       alt={t('about.books.book2.title')}
                       className="relative w-[32rem] h-80 mx-auto rounded-2xl shadow-2xl object-cover border-4 border-white/70"
                     />
