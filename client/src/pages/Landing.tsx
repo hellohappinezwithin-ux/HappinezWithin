@@ -32,7 +32,9 @@ import {
   Zap,
   Target,
   Lightbulb,
-  Shield
+  Shield,
+  BookOpen,
+  Quote
 } from "lucide-react";
 
 import photo from "@assets/photo.png";
@@ -427,6 +429,328 @@ export default function Landing() {
           </div>
         </div>
       </section>
+      {/* Journey & Philosophy Section */}
+      <section className="py-20 mb-16">
+        <div className="text-center mb-16">
+          <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">
+            {t('about.journey.title')}
+          </h2>
+          <p className="text-xl text-slate-600 max-w-4xl mx-auto leading-relaxed">
+            {t('about.journey.description')}
+          </p>
+        </div>
+
+        <div className="max-w-5xl mx-auto">
+          <div className="glass-card rounded-3xl p-12 bg-gradient-to-r from-rose-50 via-pink-50 to-orange-50 border border-rose-200 mb-12">
+            <div className="text-center mb-8">
+              <Heart className="h-16 w-16 text-rose-500 mx-auto mb-6" />
+              <h3 className="text-3xl font-bold mb-6 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent">
+                {t('about.journey.subtitle')}
+              </h3>
+            </div>
+
+            <div className="space-y-6 text-lg text-slate-600 leading-relaxed">
+              <p>
+                {t('about.journey.content1')}
+              </p>
+
+              <p>
+                {t('about.journey.content2')}
+              </p>
+
+              <p>
+                {t('about.journey.content3')}
+              </p>
+            </div>
+
+            {/* Core Principles */}
+            <div className="mt-12 grid md:grid-cols-2 gap-8">
+              {[
+                {
+                  icon: Sparkles,
+                  title: t('about.journey.principles.title1'),
+                  description: t('about.journey.principles.desc1')
+                },
+                {
+                  icon: Heart,
+                  title: t('about.journey.principles.title2'),
+                  description: t('about.journey.principles.desc2')
+                },
+                {
+                  icon: Target,
+                  title: t('about.journey.principles.title3'),
+                  description: t('about.journey.principles.desc3')
+                },
+                {
+                  icon: Brain,
+                  title: t('about.journey.principles.title4'),
+                  description: t('about.journey.principles.desc4')
+                }
+              ].map((principle, index) => (
+                <div key={index} className="flex items-start gap-4 p-6 bg-white/50 rounded-2xl border border-rose-100">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 flex items-center justify-center flex-shrink-0">
+                    <principle.icon className="h-6 w-6 text-white" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-slate-800 mb-2">{principle.title}</h4>
+                    <p className="text-sm text-slate-600">{principle.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Professional Expertise Section */}
+      <section className="py-20 mb-16">
+        <div className="text-center mb-16">
+          <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent">
+            {t('about.expertise.title')}
+          </h2>
+          <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+            {t('about.expertise.description')}
+          </p>
+        </div>
+
+        {/* Signature Offerings */}
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {[
+            {
+              icon: BookOpen,
+              title: t('about.expertise.services.life_report.title'),
+              subtitle: t('about.expertise.services.life_report.subtitle'),
+              description: t('about.expertise.services.life_report.description'),
+              color: "from-rose-500 to-pink-500",
+              bgColor: "from-rose-50 to-pink-50"
+            },
+            {
+              icon: Zap,
+              title: t('about.expertise.services.chakra_healing.title'),
+              subtitle: t('about.expertise.services.chakra_healing.subtitle'),
+              description: t('about.expertise.services.chakra_healing.description'),
+              color: "from-pink-500 to-orange-500",
+              bgColor: "from-pink-50 to-orange-50"
+            },
+            {
+              icon: Heart,
+              title: t('about.expertise.services.life_coaching.title'),
+              subtitle: t('about.expertise.services.life_coaching.subtitle'),
+              description: t('about.expertise.services.life_coaching.description'),
+              color: "from-orange-500 to-rose-500",
+              bgColor: "from-orange-50 to-rose-50"
+            }
+          ].map((service, index) => (
+            <div key={index} className={`glass-card rounded-3xl p-8 text-center group hover:scale-105 transition-all duration-500 bg-gradient-to-br ${service.bgColor} border border-white/30`}>
+              <div className={`w-20 h-20 rounded-2xl bg-gradient-to-r ${service.color} flex items-center justify-center mx-auto mb-6 shadow-lg`}>
+                <service.icon className="h-10 w-10 text-white" />
+              </div>
+              <h3 className="text-2xl font-bold mb-2 text-slate-800">
+                {service.title}
+              </h3>
+              <p className={`text-sm font-semibold bg-gradient-to-r ${service.color} bg-clip-text text-transparent mb-4`}>
+                {service.subtitle}
+              </p>
+              <p className="text-slate-600 leading-relaxed">
+                {service.description}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Happinez Within Philosophy */}
+        <div className="glass-card rounded-3xl p-12 text-center bg-gradient-to-r from-rose-50 via-pink-50 to-orange-50 border border-rose-200 max-w-4xl mx-auto mt-16">
+          <Sparkles className="h-16 w-16 text-rose-500 mx-auto mb-6" />
+          <h3 className="text-3xl font-bold mb-6 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent">
+            {t('about.expertise.philosophy.title')}
+          </h3>
+          <p className="text-lg text-slate-600 leading-relaxed mb-8">
+            {t('about.expertise.philosophy.description')}
+          </p>
+          <div className="glass-card rounded-2xl p-6 bg-gradient-to-r from-rose-100 to-orange-100 border border-rose-200">
+            <p className="text-lg italic font-medium text-slate-700">
+              "{t('about.expertise.philosophy.quote')}"
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Published Works Section */}
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4 gradient-text" data-testid="books-title">Published Works & Wisdom</h2>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+              Transformative books that guide you on your journey of self-discovery and healing
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+            {/* Book 1 */}
+            <Card className="shadow-card hover:shadow-soft transition-shadow overflow-hidden">
+              <div className="flex flex-col md:flex-row">
+                <div className="md:w-1/3 p-6 flex justify-center">
+                  <img
+                    src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2011_05_43%20AM_1753940507199-CWi7jr0s.png"
+                    alt="Echoes of Being Understood"
+                    className="w-32 h-40 rounded-lg shadow-lg object-cover"
+                  />
+                </div>
+                <CardContent className="md:w-2/3 p-6">
+                  <h3 className="text-2xl font-bold mb-2 gradient-text">
+                    Echoes of Being Understood
+                  </h3>
+                  <p className="text-lg font-semibold text-muted-foreground mb-3">A Journey of Self-Discovery</p>
+                  <Badge className="px-3 py-1 bg-green-100 text-green-700 text-sm mb-4">
+                    Available Now
+                  </Badge>
+                  <p className="text-muted-foreground mb-6 leading-relaxed">
+                    A profound exploration of the human need to be truly understood and the transformative power of authentic connection.
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <Button className="gradient-bg text-white">
+                      📚 Buy on Amazon
+                    </Button>
+                    <Button variant="outline">
+                      🛒 Buy on Flipkart
+                    </Button>
+                  </div>
+                </CardContent>
+              </div>
+            </Card>
+
+            {/* Book 2 */}
+            <Card className="shadow-card hover:shadow-soft transition-shadow overflow-hidden">
+              <div className="flex flex-col md:flex-row">
+                <div className="md:w-1/3 p-6 flex justify-center">
+                  <img
+                    src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=400"
+                    alt="Somebody Understands Me"
+                    className="w-32 h-40 rounded-lg shadow-lg object-cover"
+                  />
+                </div>
+                <CardContent className="md:w-2/3 p-6">
+                  <h3 className="text-2xl font-bold mb-2 gradient-text">
+                    Somebody Understands Me
+                  </h3>
+                  <p className="text-lg font-semibold text-muted-foreground mb-3">Finding Connection & Healing</p>
+                  <Badge className="px-3 py-1 bg-green-100 text-green-700 text-sm mb-4">
+                    Available Now
+                  </Badge>
+                  <p className="text-muted-foreground mb-6 leading-relaxed">
+                    A compassionate guide to overcoming isolation and building meaningful relationships that heal and transform.
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <a href="https://www.amazon.com/dp/1965413935" target="_blank" rel="noopener noreferrer">
+                      <Button className="gradient-bg text-white w-full sm:w-auto">
+                        📚 Get on Amazon
+                      </Button>
+                    </a>
+                  </div>
+
+                  {/* Gujarati Edition Info */}
+                  <div className="mt-4 p-3 bg-muted rounded-lg">
+                    <p className="text-sm font-semibold text-muted-foreground mb-1">Also Available in Gujarati</p>
+                    <p className="text-sm text-muted-foreground">
+                      <span className="font-medium">કોઈ મને સમજે છે</span> - Connect with your roots through healing wisdom
+                    </p>
+                  </div>
+                </CardContent>
+              </div>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Founder Section */}
+      <section className="py-20 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4 gradient-text" data-testid="founder-title">Founder of Happinez Within</h2>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+              Meet the visionary behind the transformative healing journey
+            </p>
+          </div>
+
+          <div className="max-w-5xl mx-auto">
+            <Card className="shadow-soft hover:shadow-lg transition-shadow overflow-hidden">
+              <div className="flex flex-col lg:flex-row">
+                <div className="lg:w-2/5 p-8 flex justify-center items-center bg-gradient-to-br from-rose-50 to-orange-50">
+                  <div className="relative">
+                    <div className="absolute -inset-4 bg-gradient-to-r from-rose-500 via-pink-500 to-orange-500 rounded-full opacity-20 blur-xl"></div>
+                    <img
+                      src="https://happinezwithin.com/assets/WhatsApp%20Image%202025-07-30%20at%208.58.16%20AM_1753947603288-C224xjkw_1756930719759-DZYcAFBG.jpeg"
+                      alt="Tushar Mehta - Founder of Happinez Within"
+                      className="relative w-80 h-80 rounded-full object-cover border-8 border-white/70 shadow-2xl"
+                      data-testid="founder-profile-image"
+                    />
+                  </div>
+                </div>
+
+                <CardContent className="lg:w-3/5 p-12">
+                  <Badge className="px-4 py-2 bg-gradient-to-r from-rose-100 to-orange-100 text-slate-700 border border-rose-200 mb-6">
+                    Spiritual Guide & Life Coach
+                  </Badge>
+
+                  <h3 className="text-4xl font-bold mb-4 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent">
+                    Tushar Mehta
+                  </h3>
+
+                  <p className="text-xl font-semibold text-muted-foreground mb-6">
+                    Life & Relationship Coach | Healer | Author | Motivational Speaker
+                  </p>
+
+                  <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
+                    Tushar Mehta is a Life & Relationship Coach and the founder of Happinez Within,
+                    a heart-centered platform dedicated to healing, growth, and conscious relationships.
+                    Blending spiritual insight with practical tools, Tushar guides individuals, couples,
+                    families, students, and professionals to dissolve inner blocks, strengthen relationships,
+                    and live with clarity and purpose.
+                  </p>
+
+                  {/* Quote */}
+                  <div className="bg-gradient-to-r from-rose-50 to-orange-50 rounded-2xl p-6 mb-8 border border-rose-200">
+                    <Quote className="h-8 w-8 text-rose-500 mx-auto mb-4" />
+                    <p className="text-lg italic font-medium text-slate-700 text-center">
+                      "The path to healing begins with understanding, and understanding begins with love."
+                    </p>
+                  </div>
+
+                  {/* Credentials */}
+                  <div className="flex flex-wrap gap-3 mb-8">
+                    <span className="px-3 py-1 bg-gradient-to-r from-rose-100 to-orange-100 text-sm font-medium text-slate-700 rounded-full border border-rose-200">
+                      15+ Years Experience
+                    </span>
+                    <span className="px-3 py-1 bg-gradient-to-r from-rose-100 to-orange-100 text-sm font-medium text-slate-700 rounded-full border border-rose-200">
+                      Published Author
+                    </span>
+                    <span className="px-3 py-1 bg-gradient-to-r from-rose-100 to-orange-100 text-sm font-medium text-slate-700 rounded-full border border-rose-200">
+                      Certified Healer
+                    </span>
+                    <span className="px-3 py-1 bg-gradient-to-r from-rose-100 to-orange-100 text-sm font-medium text-slate-700 rounded-full border border-rose-200">
+                      Motivational Speaker
+                    </span>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <Link href="/about">
+                      <Button className="gradient-bg text-white px-6 py-3" data-testid="founder-about-cta">
+                        Read Full Journey
+                      </Button>
+                    </Link>
+                    <Link href="/personal-consultancy">
+                      <Button variant="outline" className="border-2 border-rose-300 text-slate-700 px-6 py-3" data-testid="founder-consult-cta">
+                        Book Consultation
+                      </Button>
+                    </Link>
+                  </div>
+                </CardContent>
+              </div>
+            </Card>
+          </div>
+        </div>
+      </section>
+
       {/* Glassmorphism CTA Section */}
       <section className="py-6">
         <div className="max-w-6xl mx-auto px-8 lg:px-12">
