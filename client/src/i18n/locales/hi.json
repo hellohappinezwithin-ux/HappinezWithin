@@ -566,5 +566,42 @@
   "trust": {
     "title": "भरोसेमंद",
     "partners": ["मुंबई वेलनेस सेंटर", "दिल्ली हीलिंग हब", "बैंगलोर माइंडफुलनेस"]
+  },
+  "buttons": {
+    "learn_more": "और जानें",
+    "get_started": "शुरू करें",
+    "view_details": "विवरण देखें",
+    "book_now": "अभी बुक करें",
+    "read_more": "और पढ़ें",
+    "discover": "खोजें",
+    "explore": "अन्वेषण करें"
+  },
+  "profile": {
+    "certified_life_coach": "प्रमाणित जीवन कोच",
+    "spiritual_healer": "आध्यात्मिक हीलर",
+    "published_author": "प्रकाशित लेखक",
+    "motivational_speaker": "प्रेरणादायक वक्ता",
+    "wellness_expert": "कल्याण विशेषज्ञ"
+  },
+  "time": {
+    "minutes": "मिनट",
+    "duration": "अवधि",
+    "left": "बचे हैं",
+    "seats": "सीटें"
+  },
+  "location": {
+    "online": "ऑनलाइन",
+    "in_person": "व्यक्तिगत रूप से",
+    "hybrid": "हाइब्रिड"
+  },
+  "labels": {
+    "available_now": "अब उपलब्ध",
+    "buy_on_amazon": "अमेज़न पर खरीदें",
+    "buy_on_flipkart": "फ्लिपकार्ट पर खरीदें",
+    "also_available_in_gujarati": "गुजराती में भी उपलब्ध",
+    "image_placeholder": "इवेंट इमेज",
+    "seats_left": "सीटें बची हैं",
+    "duration": "अवधि",
+    "minutes": "मिनट"
   }
 }

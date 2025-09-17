@@ -18,10 +18,10 @@ const languages = [
 export default function LanguageSwitcher() {
   const { i18n, t } = useTranslation();
 
-  const handleLanguageChange = (languageCode: string) => {
-    i18n.changeLanguage(languageCode);
-    // Force a re-render to ensure all components update
-    window.location.reload();
+  const handleLanguageChange = async (languageCode: string) => {
+    await i18n.changeLanguage(languageCode);
+    // Store the language preference
+    localStorage.setItem('i18nextLng', languageCode);
   };
 
   const currentLanguage = languages.find(lang => lang.code === i18n.language) || languages[0];

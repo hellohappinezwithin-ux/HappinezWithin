@@ -362,7 +362,7 @@ export default function Landing() {
                     <div className="flex items-center justify-center h-full bg-gradient-to-br from-rose-200/30 to-orange-200/20">
                       <div className="text-center text-slate-500">
                         <Calendar className="h-12 w-12 mx-auto mb-2 opacity-50" />
-                        <p className="text-sm">{t('events.image_placeholder')}</p>
+                        <p className="text-sm">{t('labels.image_placeholder')}</p>
                       </div>
                     </div>
                   )}
@@ -401,7 +401,7 @@ export default function Landing() {
                     </div>
                     <div className="flex items-center text-sm text-slate-600">
                       <Clock className="h-4 w-4 mr-3" />
-                      {webinar.duration} minutes duration
+                      {webinar.duration} {t('time.minutes')} {t('time.duration')}
                     </div>
                     {webinar.location && (
                       <div className="flex items-center text-sm text-slate-600">

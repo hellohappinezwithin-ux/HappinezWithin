@@ -23,6 +23,7 @@ import EventRegistration from "@/pages/EventRegistration";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import RefundPolicy from "@/pages/RefundPolicy";
 import NotFound from "@/pages/not-found";
+import TranslationDebugger from "@/components/TranslationDebugger";
 import "./i18n";
 
 

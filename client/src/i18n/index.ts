@@ -19,12 +19,16 @@ i18n
     resources,
     fallbackLng: 'en',
     debug: false,
+    lng: 'en', // Set default language
     interpolation: {
       escapeValue: false,
     },
     detection: {
       order: ['localStorage', 'navigator', 'htmlTag'],
       caches: ['localStorage'],
+    },
+    react: {
+      useSuspense: false,
     },
   });
 

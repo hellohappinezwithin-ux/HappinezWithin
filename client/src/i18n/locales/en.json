@@ -635,5 +635,42 @@
   "founder": {
     "read_journey": "Read Full Journey",
     "book_consultation": "Book Consultation"
+  },
+  "buttons": {
+    "learn_more": "Learn More",
+    "get_started": "Get Started",
+    "view_details": "View Details",
+    "book_now": "Book Now",
+    "read_more": "Read More",
+    "discover": "Discover",
+    "explore": "Explore"
+  },
+  "profile": {
+    "certified_life_coach": "Certified Life Coach",
+    "spiritual_healer": "Spiritual Healer",
+    "published_author": "Published Author",
+    "motivational_speaker": "Motivational Speaker",
+    "wellness_expert": "Wellness Expert"
+  },
+  "time": {
+    "minutes": "minutes",
+    "duration": "duration",
+    "left": "left",
+    "seats": "seats"
+  },
+  "location": {
+    "online": "Online",
+    "in_person": "In Person",
+    "hybrid": "Hybrid"
+  },
+  "labels": {
+    "available_now": "Available Now",
+    "buy_on_amazon": "Buy on Amazon",
+    "buy_on_flipkart": "Buy on Flipkart",
+    "also_available_in_gujarati": "Also Available in Gujarati",
+    "image_placeholder": "Event Image",
+    "seats_left": "seats left",
+    "duration": "duration",
+    "minutes": "minutes"
   }
 }

@@ -569,5 +569,46 @@
   "founder": {
     "read_journey": "સંપૂર્ણ યાત્રા વાંચો",
     "book_consultation": "સલાહ બુક કરો"
+  },
+  "trust": {
+    "title": "વિશ્વાસપાત્ર",
+    "partners": ["મુંબઈ વેલનેસ સેન્ટર", "દિલ્હી હીલિંગ હબ", "બેંગલોર માઇન્ડફુલનેસ"]
+  },
+  "buttons": {
+    "learn_more": "વધુ જાણો",
+    "get_started": "શરૂ કરો",
+    "view_details": "વિગતો જુઓ",
+    "book_now": "હવે બુક કરો",
+    "read_more": "વધુ વાંચો",
+    "discover": "શોધો",
+    "explore": "અન્વેષણ કરો"
+  },
+  "profile": {
+    "certified_life_coach": "પ્રમાણિત જીવન કોચ",
+    "spiritual_healer": "આધ્યાત્મિક હીલર",
+    "published_author": "પ્રકાશિત લેખક",
+    "motivational_speaker": "પ્રેરણાદાયક વક્તા",
+    "wellness_expert": "કલ્યાણ નિષ્ણાત"
+  },
+  "time": {
+    "minutes": "મિનિટ",
+    "duration": "અવધિ",
+    "left": "બાકી છે",
+    "seats": "સીટો"
+  },
+  "location": {
+    "online": "ઓનલાઇન",
+    "in_person": "વ્યક્તિગત",
+    "hybrid": "હાઇબ્રિડ"
+  },
+  "labels": {
+    "available_now": "હવે ઉપલબ્ધ",
+    "buy_on_amazon": "એમેઝોન પર ખરીદો",
+    "buy_on_flipkart": "ફ્લિપકાર્ટ પર ખરીદો",
+    "also_available_in_gujarati": "ગુજરાતીમાં પણ ઉપલબ્ધ",
+    "image_placeholder": "ઇવેન્ટ છબી",
+    "seats_left": "સીટ બાકી છે",
+    "duration": "અવધિ",
+    "minutes": "મિનિટ"
   }
 }
