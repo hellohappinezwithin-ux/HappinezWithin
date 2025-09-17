@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useMemo } from "react";
 import { useTranslation } from 'react-i18next';
 import { useForm } from "react-hook-form";
@@ -102,8 +101,8 @@ export default function UnifiedRegistration() {
       if (registrationType === 'webinar') {
         // Free webinar - show success message
         toast({
-          title: t('forms.unified_registration.success.title'),
-          description: t('forms.unified_registration.success.message'),
+          title: "Registration Successful!",
+          description: "Welcome to the free webinar! Check your email for details.",
         });
         
         // Navigate to success page for free webinar
@@ -111,7 +110,7 @@ export default function UnifiedRegistration() {
       } else {
         // Paid service - redirect to payment page
         toast({
-          title: t('forms.unified_registration.success.title'),
+          title: "Registration Received!",
           description: "Please complete payment to confirm your booking.",
         });
         
@@ -168,10 +167,10 @@ export default function UnifiedRegistration() {
           
           <div className="space-y-4">
             <h1 className="text-3xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              {t('forms.unified_registration.header.title')}
+              Registration Form
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              {t('forms.unified_registration.header.subtitle')}
+              Complete your registration to begin your transformation journey with personalized healing and guidance
             </p>
           </div>
         </div>
@@ -202,7 +201,7 @@ export default function UnifiedRegistration() {
                     </div>
                     <div className="flex items-center gap-1">
                       <Clock className="h-4 w-4" />
-                      {selectedWebinar.duration} {t('time.minutes')}
+                      {selectedWebinar.duration} min
                     </div>
                     <div className="font-semibold text-green-600">
                       {selectedWebinar.price}

@@ -1,72 +1,91 @@
-
-import { Route, Switch } from "wouter";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Switch, Route } from "wouter";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { Suspense } from "react";
+import { queryClient } from "@/lib/queryClient";
 import { Toaster } from "@/components/ui/toaster";
-import { AuthProvider } from "@/contexts/AuthContext";
-import Layout from "@/components/Layout";
-
-// Pages
+import { AuthProvider, useAuthContext } from "@/contexts/AuthContext";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import Landing from "@/pages/Landing";
+import Homepage from "@/pages/Homepage";
 import About from "@/pages/About";
 import Services from "@/pages/Services";
 import Events from "@/pages/Events";
 import Contact from "@/pages/Contact";
-import UnifiedRegistration from "@/pages/UnifiedRegistration";
 import PersonalConsultancy from "@/pages/PersonalConsultancy";
 import WebinarRegistration from "@/pages/WebinarRegistration";
-import CourseInterest from "@/pages/CourseInterest";
-import RegistrationSuccess from "@/pages/RegistrationSuccess";
+import UnifiedRegistration from "@/pages/UnifiedRegistration";
 import PaymentPage from "@/pages/PaymentPage";
-import PrivacyPolicy from "@/pages/PrivacyPolicy";
-import RefundPolicy from "@/pages/RefundPolicy";
+import RegistrationSuccess from "@/pages/RegistrationSuccess";
 import UserDashboard from "@/pages/UserDashboard";
 import AdminDashboard from "@/pages/AdminDashboard";
-import AdminSetup from "@/pages/AdminSetup";
 import FormBuilder from "@/pages/FormBuilder";
+import EventRegistration from "@/pages/EventRegistration";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
+import RefundPolicy from "@/pages/RefundPolicy";
 import NotFound from "@/pages/not-found";
+import TranslationDebugger from "@/components/TranslationDebugger";
+import "./i18n";
 
-// Import i18n configuration
-import "@/i18n";
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 1000 * 60 * 5, // 5 minutes
-      retry: 1,
-    },
-  },
-});
+function Router() {
+  const { isAuthenticated, isLoading, user } = useAuthContext();
 
-function App() {
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-primary"></div>
+      </div>
+    );
+  }
+
   return (
-    <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <Layout>
+    <div className="min-h-screen flex flex-col">
+      <Suspense fallback={
+        <div className="min-h-screen flex items-center justify-center">
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-primary"></div>
+        </div>
+      }>
+        <Navbar />
+        <main className="flex-1">
           <Switch>
             <Route path="/" component={Landing} />
             <Route path="/about" component={About} />
             <Route path="/services" component={Services} />
             <Route path="/events" component={Events} />
             <Route path="/contact" component={Contact} />
-            <Route path="/register" component={UnifiedRegistration} />
             <Route path="/personal-consultancy" component={PersonalConsultancy} />
             <Route path="/webinar-registration" component={WebinarRegistration} />
-            <Route path="/course-interest" component={CourseInterest} />
-            <Route path="/registration-success" component={RegistrationSuccess} />
+            <Route path="/event-registration" component={EventRegistration} />
+            <Route path="/register" component={UnifiedRegistration} />
             <Route path="/payment" component={PaymentPage} />
+            <Route path="/registration-success" component={RegistrationSuccess} />
             <Route path="/privacy-policy" component={PrivacyPolicy} />
             <Route path="/refund-policy" component={RefundPolicy} />
-            <Route path="/dashboard" component={UserDashboard} />
-            <Route path="/admin" component={AdminDashboard} />
-            <Route path="/admin/setup" component={AdminSetup} />
-            <Route path="/admin/forms" component={FormBuilder} />
+            {isAuthenticated && (
+              <>
+                <Route path="/dashboard" component={UserDashboard} />
+                <Route path="/admin" component={AdminDashboard} />
+                <Route path="/admin/forms" component={FormBuilder} />
+              </>
+            )}
             <Route component={NotFound} />
           </Switch>
-        </Layout>
+        </main>
+        <Footer />
+        <TranslationDebugger />
+      </Suspense>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>
+        <Router />
         <Toaster />
       </AuthProvider>
     </QueryClientProvider>
   );
 }
-
-export default App;
