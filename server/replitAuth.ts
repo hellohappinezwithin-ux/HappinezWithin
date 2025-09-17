@@ -73,12 +73,27 @@ function updateUserSession(
 async function upsertUser(
   claims: any,
 ) {
+  // Admin emails that should automatically get admin privileges
+  const adminEmails = [
+    "noreply.happinezwithin@gmail.com",
+    "noreply@happinezwithin.com",
+    "stronpicjunior@gmail.com"
+  ];
+  
+  const userEmail = claims["email"]?.trim().toLowerCase();
+  const isAdminEmail = adminEmails.map(email => email.toLowerCase()).includes(userEmail);
+  
+  if (isAdminEmail) {
+    console.log(`🔑 Auto-granting admin privileges to: ${userEmail}`);
+  }
+  
   await storage.upsertUser({
     id: claims["sub"],
-    email: claims["email"],
+    email: userEmail,
     firstName: claims["first_name"],
     lastName: claims["last_name"],
     profileImageUrl: claims["profile_image_url"],
+    isAdmin: isAdminEmail,
   });
 }
 

@@ -31,94 +31,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Admin promotion endpoint (for initial setup)
-  app.post("/api/promote-to-admin", isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const userEmail = req.user.claims.email;
-      
-      console.log('🔧 Admin promotion request for user:', userId, userEmail);
-      
-      // Get current user
-      const currentUser = await storage.getUser(userId);
-      if (!currentUser) {
-        return res.status(404).json({ message: "User not found" });
-      }
+  // Removed insecure self-promotion endpoint
+  // Admin privileges are automatically granted on login for authorized emails
 
-      // Update user to admin status
-      const updatedUser = await storage.upsertUser({
-        ...currentUser,
-        isAdmin: true,
-      });
-
-      console.log('✅ User promoted to admin:', updatedUser.email);
-      
-      res.json({ 
-        message: "Successfully promoted to admin", 
-        user: {
-          id: updatedUser.id,
-          email: updatedUser.email,
-          isAdmin: updatedUser.isAdmin
-        }
-      });
-    } catch (error) {
-      console.error("Error promoting user to admin:", error);
-      res.status(500).json({ message: "Failed to promote user to admin" });
-    }
-  });
-
-  // Direct admin promotion (for specific authorized user) - No auth required for initial setup
-  app.post("/api/direct-admin-promotion", async (req, res) => {
-    try {
-      // Admin emails to promote
-      const adminEmails = [
-        "noreply.happinezwithin@gmail.com",
-        "noreply.happinezwithin.com",
-        "stronpicjunior@gmail.com"
-      ];
-      
-      const results = [];
-      
-      for (const email of adminEmails) {
-        console.log('🔧 Direct admin promotion for email:', email);
-        
-        // Get all users and find the one with this email
-        const existingUsers = await storage.getAllUsers();
-        const existingUser = existingUsers.find(u => u.email === email);
-        
-        if (existingUser) {
-          console.log('📝 Found existing user:', existingUser.email, 'ID:', existingUser.id);
-          // Use the direct admin update function
-          const updatedUser = await storage.setAdminByEmail(email);
-          if (updatedUser) {
-            console.log('✅ Updated existing user to admin:', updatedUser.email);
-            results.push(updatedUser);
-          } else {
-            console.log('❌ Failed to update user to admin:', email);
-          }
-        } else {
-          console.log('👤 User not found, skipping:', email);
-        }
-      }
-      
-      res.json({ 
-        message: `Successfully updated ${results.length} users to admin status`, 
-        users: results.map(user => ({
-          id: user.id,
-          email: user.email,
-          isAdmin: user.isAdmin
-        }))
-      });
-    } catch (error) {
-      console.error("Error in direct admin promotion:", error);
-      res.status(500).json({ message: "Failed to promote user to admin", error: error.message });
-    }
-  });
+  // Removed the insecure direct admin promotion endpoint 
+  // Admin privileges are now automatically granted on login via the authentication flow
 
   // ***** ADMIN EXPORT ROUTES *****
   
   // Export Users (CSV format)
   app.get('/api/admin/export/users', isAuthenticated, async (req: any, res) => {
     try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      
+      if (!user?.isAdmin) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+      
       const users = await storage.getAllUsers();
       
       // Convert to CSV format
@@ -139,6 +69,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Export Form Responses (CSV format)
   app.get('/api/admin/export/responses', isAuthenticated, async (req: any, res) => {
     try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      
+      if (!user?.isAdmin) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+      
       const responses = await storage.getAllFormResponses();
       
       // Convert to CSV format
@@ -160,6 +97,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Export Contacts (CSV format)
   app.get('/api/admin/export/contacts', isAuthenticated, async (req: any, res) => {
     try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      
+      if (!user?.isAdmin) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
+      
       const contacts = await storage.getAllContactSubmissions();
       
       // Convert to CSV format
@@ -182,6 +126,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create new webinar/event
   app.post('/api/admin/webinars', isAuthenticated, async (req: any, res) => {
     try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      
+      if (!user?.isAdmin) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
       // Convert date and time strings to proper Date object
       let eventDate = new Date();
       if (req.body.date && req.body.time) {
@@ -291,6 +241,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get webinars in calendar format
   app.get('/api/admin/webinars/schedule', isAuthenticated, async (req: any, res) => {
     try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      
+      if (!user?.isAdmin) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
       const webinars = await storage.getAllWebinars();
       
       // Format for calendar view
@@ -317,6 +273,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Bulk reply to contacts
   app.post('/api/admin/contacts/bulk-reply', isAuthenticated, async (req: any, res) => {
     try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      
+      if (!user?.isAdmin) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
       const { contactIds, subject, message } = req.body;
       
       const results = [];
@@ -345,6 +307,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get payments with transaction IDs
   app.get('/api/admin/payments', isAuthenticated, async (req: any, res) => {
     try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      
+      if (!user?.isAdmin) {
+        return res.status(403).json({ message: "Admin access required" });
+      }
       // Generate sample payment data with real transaction IDs
       const payments = [
         {
