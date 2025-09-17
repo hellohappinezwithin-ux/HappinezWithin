@@ -398,6 +398,86 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* Prestigious Meeting Section */}
+      <section className="py-16 px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <div className="glass-card rounded-3xl overflow-hidden bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 shadow-2xl">
+            <div className="flex flex-col lg:flex-row">
+              {/* Image Side */}
+              <div className="lg:w-1/2 relative">
+                <img
+                  src="/src/assets/tushar-shukla-meeting.jpg"
+                  alt="Meeting with Padma Shri Shri Tushar Shukla ji - Celebrated Gujarati Writer and Lyricist"
+                  className="w-full h-full object-cover min-h-[400px] lg:min-h-[500px]"
+                />
+                <div className="absolute top-4 left-4">
+                  <Badge className="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white border-0">
+                    🏆 Padma Shri Recognition
+                  </Badge>
+                </div>
+              </div>
+              
+              {/* Content Side */}
+              <div className="lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center">
+                <div className="mb-6">
+                  <Badge className="px-4 py-2 bg-gradient-to-r from-amber-100 to-orange-100 text-slate-700 border border-amber-200 mb-4">
+                    Literary Recognition
+                  </Badge>
+                  <h3 className="text-3xl lg:text-4xl font-bold mb-4 bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">
+                    Meeting with Padma Shri Shri Tushar Shukla ji
+                  </h3>
+                  <p className="text-lg font-semibold text-slate-600 mb-6">
+                    Celebrated Gujarati Writer & Lyricist
+                  </p>
+                </div>
+
+                <div className="space-y-4 text-slate-600 leading-relaxed mb-8">
+                  <p>
+                    Honoured to meet <strong>Padma Shri Shri Tushar Shukla ji</strong>, one of the most celebrated names in contemporary Gujarati literature. He is a renowned writer and lyricist, having authored several acclaimed books and contributed to Gujarati cinema, including the 2016 film <em>Mission Mummy</em>.
+                  </p>
+                  
+                  <p>
+                    Our conversation about the writing journey and his deep love for Gujarati Sahitya was truly inspiring. I feel blessed and humbled to receive his kind words of praise for my book <strong>"Echoes of Being Understood"</strong>.
+                  </p>
+                  
+                  <p>
+                    A man of noble heart, creative brilliance, and unwavering passion for literature—grateful for this memorable interaction. 🙏📚✨
+                  </p>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-2 h-2 rounded-full bg-gradient-to-r from-amber-500 to-orange-500"></div>
+                    <span className="text-slate-600">Acclaimed Gujarati literature contributions</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-2 h-2 rounded-full bg-gradient-to-r from-amber-500 to-orange-500"></div>
+                    <span className="text-slate-600">Lyricist for Gujarati cinema</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-2 h-2 rounded-full bg-gradient-to-r from-amber-500 to-orange-500"></div>
+                    <span className="text-slate-600">Recognition of "Echoes of Being Understood"</span>
+                  </div>
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-4 mt-8">
+                  <Link href="/about">
+                    <Button className="glass-button py-4 text-lg rounded-2xl">
+                      Read About Our Books
+                    </Button>
+                  </Link>
+                  <Link href="/contact">
+                    <Button variant="outline" className="border-2 border-amber-300 text-slate-700 hover:bg-amber-50 py-4 text-lg rounded-2xl">
+                      Connect With Us
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Enhanced Glassmorphism Services Section */}
       <section className="py-8 px-8 lg:px-12">
         <div className="max-w-7xl mx-auto px-4 lg:px-6">
