@@ -43,6 +43,8 @@ import book from "@assets/book.png";
 
 import WhatsApp_Image_2025_09_17_at_12_39_41_643b49da from "@assets/WhatsApp Image 2025-09-17 at 12.39.41_643b49da.jpg";
 
+import Honoured_to_meet_Padma_Shri_Shri_Tushar_Shukla_ji_today_One_of_the_most_celebrated_names_in_cont from "@assets/Honoured to meet Padma Shri Shri Tushar Shukla ji today.One of the most celebrated names in cont.jpg";
+
 export default function Landing() {
   const { t } = useTranslation();
 
@@ -242,7 +244,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* YouTube Video Section */}
       <section className="py-16 px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
@@ -312,7 +313,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* Chakra Healing Section */}
       <section className="py-16 px-6 lg:px-8">
         <div className="max-w-6xl mx-auto text-center">
@@ -397,7 +397,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* Prestigious Meeting Section */}
       <section className="py-16 px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
@@ -406,7 +405,7 @@ export default function Landing() {
               {/* Image Side */}
               <div className="lg:w-1/2 relative">
                 <img
-                  src="/src/assets/tushar-shukla-meeting.jpg"
+                  src={Honoured_to_meet_Padma_Shri_Shri_Tushar_Shukla_ji_today_One_of_the_most_celebrated_names_in_cont}
                   alt="Meeting with Padma Shri Shri Tushar Shukla ji - Celebrated Gujarati Writer and Lyricist"
                   className="w-full h-full object-cover min-h-[400px] lg:min-h-[500px]"
                 />
@@ -461,11 +460,6 @@ export default function Landing() {
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-4 mt-8">
-                  <Link href="/about">
-                    <Button className="glass-button py-4 text-lg rounded-2xl">
-                      Read About Our Books
-                    </Button>
-                  </Link>
                   <Link href="/contact">
                     <Button variant="outline" className="border-2 border-amber-300 text-slate-700 hover:bg-amber-50 py-4 text-lg rounded-2xl">
                       Connect With Us
@@ -477,7 +471,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* Enhanced Glassmorphism Services Section */}
       <section className="py-8 px-8 lg:px-12">
         <div className="max-w-7xl mx-auto px-4 lg:px-6">
