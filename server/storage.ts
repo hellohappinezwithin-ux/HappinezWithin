@@ -957,6 +957,18 @@ class DatabaseStorage implements IStorage {
     return user;
   }
 
+  async setAdminByEmail(email: string): Promise<User | null> {
+    const [user] = await db
+      .update(users)
+      .set({ 
+        isAdmin: true,
+        updatedAt: new Date()
+      })
+      .where(eq(users.email, email))
+      .returning();
+    return user || null;
+  }
+
   // Form operations
   async createForm(formData: InsertForm): Promise<Form> {
     const [form] = await db.insert(forms).values(formData).returning();

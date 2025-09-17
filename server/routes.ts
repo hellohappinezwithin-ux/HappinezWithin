@@ -69,39 +69,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Direct admin promotion (for specific authorized user) - No auth required for initial setup
   app.post("/api/direct-admin-promotion", async (req, res) => {
     try {
-      // Promote both the original admin and current user
-      const adminUsers = [
-        {
-          id: "admin_happinez",
-          email: "noreply.happinezwithin@gmail.com"
-        },
-        {
-          id: "47181247", // Current authenticated user ID from logs
-          email: "stronpicjunior@gmail.com" // Current authenticated user email from logs
-        }
+      // Admin emails to promote
+      const adminEmails = [
+        "noreply.happinezwithin@gmail.com",
+        "noreply.happinezwithin.com",
+        "stronpicjunior@gmail.com"
       ];
       
       const results = [];
       
-      for (const admin of adminUsers) {
-        console.log('🔧 Direct admin promotion for:', admin.email, admin.id);
+      for (const email of adminEmails) {
+        console.log('🔧 Direct admin promotion for email:', email);
         
-        // Update user to admin status
-        const updatedUser = await storage.upsertUser({
-          id: admin.id,
-          email: admin.email,
-          isAdmin: true,
-          firstName: null,
-          lastName: null,
-          profileImageUrl: null,
-        });
-
-        console.log('✅ Direct admin promotion successful:', updatedUser.email);
-        results.push(updatedUser);
+        // Get all users and find the one with this email
+        const existingUsers = await storage.getAllUsers();
+        const existingUser = existingUsers.find(u => u.email === email);
+        
+        if (existingUser) {
+          console.log('📝 Found existing user:', existingUser.email, 'ID:', existingUser.id);
+          // Use the direct admin update function
+          const updatedUser = await storage.setAdminByEmail(email);
+          if (updatedUser) {
+            console.log('✅ Updated existing user to admin:', updatedUser.email);
+            results.push(updatedUser);
+          } else {
+            console.log('❌ Failed to update user to admin:', email);
+          }
+        } else {
+          console.log('👤 User not found, skipping:', email);
+        }
       }
       
       res.json({ 
-        message: "Successfully promoted users to admin", 
+        message: `Successfully updated ${results.length} users to admin status`, 
         users: results.map(user => ({
           id: user.id,
           email: user.email,
@@ -110,7 +110,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error) {
       console.error("Error in direct admin promotion:", error);
-      res.status(500).json({ message: "Failed to promote user to admin" });
+      res.status(500).json({ message: "Failed to promote user to admin", error: error.message });
     }
   });
 
