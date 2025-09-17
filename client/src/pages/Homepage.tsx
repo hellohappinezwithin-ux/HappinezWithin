@@ -358,6 +358,93 @@ export default function Homepage() {
         </div>
       </section>
 
+      {/* Published Works Section */}
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4 gradient-text" data-testid="books-title">Published Works & Wisdom</h2>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+              Transformative books that guide you on your journey of self-discovery and healing
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+            {/* Book 1 */}
+            <Card className="shadow-card hover:shadow-soft transition-shadow overflow-hidden">
+              <div className="flex flex-col md:flex-row">
+                <div className="md:w-1/3 p-6 flex justify-center">
+                  <img 
+                    src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2011_05_43%20AM_1753940507199-CWi7jr0s.png"
+                    alt="Echoes of Being Understood"
+                    className="w-32 h-40 rounded-lg shadow-lg object-cover"
+                  />
+                </div>
+                <CardContent className="md:w-2/3 p-6">
+                  <h3 className="text-2xl font-bold mb-2 gradient-text">
+                    Echoes of Being Understood
+                  </h3>
+                  <p className="text-lg font-semibold text-muted-foreground mb-3">A Journey of Self-Discovery</p>
+                  <Badge className="px-3 py-1 bg-green-100 text-green-700 text-sm mb-4">
+                    Available Now
+                  </Badge>
+                  <p className="text-muted-foreground mb-6 leading-relaxed">
+                    A profound exploration of the human need to be truly understood and the transformative power of authentic connection.
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <Button className="gradient-bg text-white">
+                      📚 Buy on Amazon
+                    </Button>
+                    <Button variant="outline">
+                      🛒 Buy on Flipkart
+                    </Button>
+                  </div>
+                </CardContent>
+              </div>
+            </Card>
+
+            {/* Book 2 */}
+            <Card className="shadow-card hover:shadow-soft transition-shadow overflow-hidden">
+              <div className="flex flex-col md:flex-row">
+                <div className="md:w-1/3 p-6 flex justify-center">
+                  <img 
+                    src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=400"
+                    alt="Somebody Understands Me"
+                    className="w-32 h-40 rounded-lg shadow-lg object-cover"
+                  />
+                </div>
+                <CardContent className="md:w-2/3 p-6">
+                  <h3 className="text-2xl font-bold mb-2 gradient-text">
+                    Somebody Understands Me
+                  </h3>
+                  <p className="text-lg font-semibold text-muted-foreground mb-3">Finding Connection & Healing</p>
+                  <Badge className="px-3 py-1 bg-green-100 text-green-700 text-sm mb-4">
+                    Available Now
+                  </Badge>
+                  <p className="text-muted-foreground mb-6 leading-relaxed">
+                    A compassionate guide to overcoming isolation and building meaningful relationships that heal and transform.
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <a href="https://www.amazon.com/dp/1965413935" target="_blank" rel="noopener noreferrer">
+                      <Button className="gradient-bg text-white w-full sm:w-auto">
+                        📚 Get on Amazon
+                      </Button>
+                    </a>
+                  </div>
+                  
+                  {/* Gujarati Edition Info */}
+                  <div className="mt-4 p-3 bg-muted rounded-lg">
+                    <p className="text-sm font-semibold text-muted-foreground mb-1">Also Available in Gujarati</p>
+                    <p className="text-sm text-muted-foreground">
+                      <span className="font-medium">કોઈ મને સમજે છે</span> - Connect with your roots through healing wisdom
+                    </p>
+                  </div>
+                </CardContent>
+              </div>
+            </Card>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="gradient-bg text-white py-20">
         <div className="container mx-auto px-4 text-center">
