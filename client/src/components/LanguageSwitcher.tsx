@@ -1,6 +1,7 @@
 
 import { useTranslation } from 'react-i18next';
 import { Globe } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,14 +18,36 @@ const languages = [
 
 export default function LanguageSwitcher() {
   const { i18n, t } = useTranslation();
+  const [currentLang, setCurrentLang] = useState(i18n.language);
+
+  useEffect(() => {
+    const handleLanguageChange = (event: CustomEvent) => {
+      setCurrentLang(event.detail);
+    };
+
+    window.addEventListener('languageChanged', handleLanguageChange as EventListener);
+    
+    return () => {
+      window.removeEventListener('languageChanged', handleLanguageChange as EventListener);
+    };
+  }, []);
 
   const handleLanguageChange = async (languageCode: string) => {
-    await i18n.changeLanguage(languageCode);
-    // Store the language preference
-    localStorage.setItem('i18nextLng', languageCode);
+    try {
+      await i18n.changeLanguage(languageCode);
+      localStorage.setItem('i18nextLng', languageCode);
+      setCurrentLang(languageCode);
+      
+      // Force page reload to ensure all components re-render
+      setTimeout(() => {
+        window.location.reload();
+      }, 100);
+    } catch (error) {
+      console.error('Failed to change language:', error);
+    }
   };
 
-  const currentLanguage = languages.find(lang => lang.code === i18n.language) || languages[0];
+  const currentLanguage = languages.find(lang => lang.code === currentLang) || languages[0];
 
   return (
     <DropdownMenu>
@@ -41,7 +64,7 @@ export default function LanguageSwitcher() {
             key={language.code}
             onClick={() => handleLanguageChange(language.code)}
             className={`flex items-center gap-2 cursor-pointer ${
-              i18n.language === language.code ? 'bg-blue-50 font-medium' : ''
+              currentLang === language.code ? 'bg-blue-50 font-medium' : ''
             }`}
             data-testid={`language-option-${language.code}`}
           >
