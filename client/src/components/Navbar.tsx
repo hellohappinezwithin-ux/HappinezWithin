@@ -47,8 +47,8 @@ export default function Navbar() {
               <img 
                 src={logoUrl} 
                 alt="Happinez Within Logo" 
-                className="h-12 w-auto object-contain brightness-110 contrast-125 drop-shadow-sm"
-                style={{ maxWidth: '200px', minHeight: '48px' }}
+                className="h-14 w-auto object-contain"
+                style={{ maxWidth: '180px', minHeight: '56px' }}
                 onError={(e) => {
                   console.error('Logo failed to load:', logoUrl);
                   setLogoLoaded(false);
@@ -56,7 +56,7 @@ export default function Navbar() {
                 onLoad={() => console.log('Logo loaded successfully from:', logoUrl)}
               />
             ) : (
-              <div className="h-12 flex items-center px-4 py-2 bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold text-lg rounded-lg">
+              <div className="h-14 flex items-center px-4 py-2 bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold text-lg rounded-lg">
                 Happinez Within
               </div>
             )}
