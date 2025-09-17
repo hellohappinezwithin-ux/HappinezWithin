@@ -575,89 +575,118 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Published Works Section */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4 gradient-text" data-testid="books-title">{t('about.books.title')}</h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              {t('about.books.description')}
-            </p>
+      {/* Published Works Section - Enhanced with Larger Images */}
+      <section className="py-20 bg-gradient-to-br from-rose-50 via-pink-50 to-orange-50">
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
+          <div className="glass-card rounded-3xl p-8 mb-12">
+            <div className="text-center">
+              <h2 className="heading-primary text-4xl lg:text-5xl mb-6 bg-gradient-to-r from-rose-600 via-pink-600 to-orange-600 bg-clip-text text-transparent" data-testid="books-title">
+                {t('about.books.title')}
+              </h2>
+              <p className="text-body text-slate-600 max-w-4xl mx-auto text-lg">
+                {t('about.books.description')}
+              </p>
+            </div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
-            {/* Book 1 */}
-            <Card className="shadow-card hover:shadow-soft transition-shadow overflow-hidden">
-              <div className="flex flex-col md:flex-row">
-                <div className="md:w-1/3 p-6 flex justify-center">
-                  <img
-                    src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2011_05_43%20AM_1753940507199-CWi7jr0s.png"
-                    alt={t('about.books.book1.title')}
-                    className="w-32 h-40 rounded-lg shadow-lg object-cover"
-                  />
-                </div>
-                <CardContent className="md:w-2/3 p-6">
-                  <h3 className="text-2xl font-bold mb-2 gradient-text">
-                    {t('about.books.book1.title')}
-                  </h3>
-                  <p className="text-lg font-semibold text-muted-foreground mb-3">{t('about.books.book1.subtitle')}</p>
-                  <Badge className="px-3 py-1 bg-green-100 text-green-700 text-sm mb-4">
+          <div className="grid lg:grid-cols-2 gap-12 max-w-7xl mx-auto">
+            {/* Book 1 - Enhanced Layout */}
+            <div className="glass-card rounded-3xl overflow-hidden glass-hover bg-gradient-to-br from-rose-50 to-pink-50 border border-rose-200">
+              <div className="flex flex-col">
+                <div className="p-8 text-center">
+                  <div className="relative mb-8">
+                    <div className="absolute -inset-4 bg-gradient-to-r from-rose-500 via-pink-500 to-orange-500 rounded-2xl opacity-20 blur-xl"></div>
+                    <img
+                      src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2011_05_43%20AM_1753940507199-CWi7jr0s.png"
+                      alt={t('about.books.book1.title')}
+                      className="relative w-64 h-80 mx-auto rounded-2xl shadow-2xl object-cover border-4 border-white/70"
+                    />
+                  </div>
+                  <Badge className="px-4 py-2 bg-green-500/20 text-green-700 border border-green-300 mb-4">
                     {t('about.books.book1.available')}
                   </Badge>
-                  <p className="text-muted-foreground mb-6 leading-relaxed">
+                </div>
+                <div className="px-8 pb-8">
+                  <h3 className="text-3xl font-bold mb-3 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent text-center">
+                    {t('about.books.book1.title')}
+                  </h3>
+                  <p className="text-xl font-semibold text-slate-600 mb-4 text-center">{t('about.books.book1.subtitle')}</p>
+                  <p className="text-slate-600 mb-8 leading-relaxed text-center">
                     {t('about.books.book1.description')}
                   </p>
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <Button className="gradient-bg text-white">
+                  <div className="flex flex-col gap-4">
+                    <Button className="glass-button w-full py-4 text-lg rounded-2xl">
                       {t('about.books.book1.buy_amazon')}
                     </Button>
-                    <Button variant="outline">
+                    <Button variant="outline" className="w-full py-4 text-lg rounded-2xl border-2 border-rose-300 text-slate-700 hover:bg-rose-50">
                       {t('about.books.book1.buy_flipkart')}
                     </Button>
                   </div>
-                </CardContent>
-              </div>
-            </Card>
-
-            {/* Book 2 */}
-            <Card className="shadow-card hover:shadow-soft transition-shadow overflow-hidden">
-              <div className="flex flex-col md:flex-row">
-                <div className="md:w-1/3 p-6 flex justify-center">
-                  <img
-                    src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=400"
-                    alt={t('about.books.book2.title')}
-                    className="w-32 h-40 rounded-lg shadow-lg object-cover"
-                  />
                 </div>
-                <CardContent className="md:w-2/3 p-6">
-                  <h3 className="text-2xl font-bold mb-2 gradient-text">
-                    {t('about.books.book2.title')}
-                  </h3>
-                  <p className="text-lg font-semibold text-muted-foreground mb-3">{t('about.books.book2.subtitle')}</p>
-                  <Badge className="px-3 py-1 bg-green-100 text-green-700 text-sm mb-4">
+              </div>
+            </div>
+
+            {/* Book 2 - Enhanced Layout */}
+            <div className="glass-card rounded-3xl overflow-hidden glass-hover bg-gradient-to-br from-orange-50 to-rose-50 border border-orange-200">
+              <div className="flex flex-col">
+                <div className="p-8 text-center">
+                  <div className="relative mb-8">
+                    <div className="absolute -inset-4 bg-gradient-to-r from-orange-500 via-rose-500 to-pink-500 rounded-2xl opacity-20 blur-xl"></div>
+                    <img
+                      src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=400"
+                      alt={t('about.books.book2.title')}
+                      className="relative w-64 h-80 mx-auto rounded-2xl shadow-2xl object-cover border-4 border-white/70"
+                    />
+                  </div>
+                  <Badge className="px-4 py-2 bg-green-500/20 text-green-700 border border-green-300 mb-4">
                     {t('about.books.book2.available')}
                   </Badge>
-                  <p className="text-muted-foreground mb-6 leading-relaxed">
+                </div>
+                <div className="px-8 pb-8">
+                  <h3 className="text-3xl font-bold mb-3 bg-gradient-to-r from-orange-600 to-rose-600 bg-clip-text text-transparent text-center">
+                    {t('about.books.book2.title')}
+                  </h3>
+                  <p className="text-xl font-semibold text-slate-600 mb-4 text-center">{t('about.books.book2.subtitle')}</p>
+                  <p className="text-slate-600 mb-6 leading-relaxed text-center">
                     {t('about.books.book2.description')}
                   </p>
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <a href="https://www.amazon.com/dp/1965413935" target="_blank" rel="noopener noreferrer">
-                      <Button className="gradient-bg text-white w-full sm:w-auto">
+                  
+                  {/* Gujarati Edition Info */}
+                  <div className="glass-card rounded-2xl p-4 mb-6 bg-gradient-to-r from-orange-100 to-rose-100 border border-orange-200">
+                    <p className="text-sm font-semibold text-slate-700 mb-1">{t('about.books.book2.gujarati_note')}</p>
+                    <p className="text-sm text-slate-600">
+                      {t('about.books.book2.gujarati_desc')}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-col gap-4">
+                    <a href="https://www.amazon.com/dp/1965413935" target="_blank" rel="noopener noreferrer" className="w-full">
+                      <Button className="glass-button w-full py-4 text-lg rounded-2xl">
                         {t('about.books.book1.buy_amazon')}
                       </Button>
                     </a>
                   </div>
-
-                  {/* Gujarati Edition Info */}
-                  <div className="mt-4 p-3 bg-muted rounded-lg">
-                    <p className="text-sm font-semibold text-muted-foreground mb-1">{t('about.books.book2.gujarati_note')}</p>
-                    <p className="text-sm text-muted-foreground">
-                      {t('about.books.book2.gujarati_desc')}
-                    </p>
-                  </div>
-                </CardContent>
+                </div>
               </div>
-            </Card>
+            </div>
+          </div>
+
+          {/* Additional Featured Book Section */}
+          <div className="mt-16 text-center">
+            <div className="glass-card rounded-3xl p-12 bg-gradient-to-r from-rose-50 via-pink-50 to-orange-50 border border-rose-200">
+              <BookOpen className="h-16 w-16 text-rose-500 mx-auto mb-6" />
+              <h3 className="text-3xl font-bold mb-4 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent">
+                Transform Your Life Through Wisdom
+              </h3>
+              <p className="text-lg text-slate-600 max-w-2xl mx-auto mb-8">
+                Each book represents years of healing experience and spiritual insight, designed to guide you on your personal transformation journey.
+              </p>
+              <Link href="/about">
+                <Button className="glass-button px-8 py-4 rounded-2xl text-lg">
+                  Explore All Works
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
