@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Landing from "@/pages/Landing";
 import Home from "@/pages/Home";
+import Homepage from "@/pages/Homepage";
 import About from "@/pages/About";
 import Services from "@/pages/Services";
 import Events from "@/pages/Events";
@@ -18,7 +19,6 @@ import PaymentPage from "@/pages/PaymentPage";
 import RegistrationSuccess from "@/pages/RegistrationSuccess";
 import UserDashboard from "@/pages/UserDashboard";
 import AdminDashboard from "@/pages/AdminDashboard";
-import AdminSetup from "@/pages/AdminSetup";
 import FormBuilder from "@/pages/FormBuilder";
 import EventRegistration from "@/pages/EventRegistration";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
@@ -43,7 +43,8 @@ function Router() {
       <Navbar />
       <main className="flex-1">
         <Switch>
-          <Route path="/" component={Landing} />
+          <Route path="/" component={Homepage} />
+          <Route path="/landing" component={Landing} />
           <Route path="/about" component={About} />
           <Route path="/services" component={Services} />
           <Route path="/events" component={Events} />
@@ -60,7 +61,6 @@ function Router() {
             <>
               <Route path="/dashboard" component={UserDashboard} />
               <Route path="/admin" component={AdminDashboard} />
-              <Route path="/admin-setup" component={AdminSetup} />
               <Route path="/admin/forms" component={FormBuilder} />
             </>
           )}
