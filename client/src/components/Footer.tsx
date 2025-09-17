@@ -22,7 +22,7 @@ export default function Footer() {
             </p>
             <div className="flex gap-6">
               <a 
-                href="https://instagram.com/tusharmehta.official" 
+                href="https://www.instagram.com/happinezz_within/" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="glass-button flex items-center justify-center w-14 h-14 rounded-full hover:scale-110 transition-all duration-300"
@@ -31,7 +31,7 @@ export default function Footer() {
                 <FaInstagram className="h-6 w-6" />
               </a>
               <a 
-                href="https://facebook.com/tusharmehta.official" 
+                href="https://www.facebook.com/happinezwithin/" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="glass-button flex items-center justify-center w-14 h-14 rounded-full hover:scale-110 transition-all duration-300"
@@ -40,7 +40,7 @@ export default function Footer() {
                 <FaFacebook className="h-6 w-6" />
               </a>
               <a 
-                href="https://youtube.com/@tusharmehta.official" 
+                href="https://www.youtube.com/@Happinezwithin" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="glass-button flex items-center justify-center w-14 h-14 rounded-full hover:scale-110 transition-all duration-300"
@@ -49,7 +49,7 @@ export default function Footer() {
                 <FaYoutube className="h-6 w-6" />
               </a>
               <a 
-                href="https://linkedin.com/in/tusharmehta-official" 
+                href="https://www.linkedin.com/company/happinez-within/" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="glass-button flex items-center justify-center w-14 h-14 rounded-full hover:scale-110 transition-all duration-300"
@@ -58,7 +58,7 @@ export default function Footer() {
                 <FaLinkedin className="h-6 w-6" />
               </a>
               <a 
-                href="https://linktr.ee/tusharmehta.official" 
+                href="https://linktr.ee/happinezwithin" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="glass-button flex items-center justify-center w-14 h-14 rounded-full hover:scale-110 transition-all duration-300"
