@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import logoUrl from '../assets/logo.png';
+import logoUrl from '@assets/FEVIKON_1758093170270.png';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
