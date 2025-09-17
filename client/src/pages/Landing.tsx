@@ -242,6 +242,77 @@ export default function Landing() {
           </div>
         </div>
       </section>
+
+      {/* YouTube Video Section */}
+      <section className="py-16 px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <div className="glass-card rounded-3xl overflow-hidden glass-hover bg-gradient-to-br from-rose-50 to-orange-50 border border-rose-200">
+            <div className="flex flex-col lg:flex-row">
+              {/* Video Embed */}
+              <div className="lg:w-3/5 relative">
+                <div className="aspect-video">
+                  <iframe
+                    src="https://www.youtube.com/embed/Fjo7FHPfUzs"
+                    title="Happinez Within - Transformational Journey"
+                    className="w-full h-full rounded-t-3xl lg:rounded-l-3xl lg:rounded-tr-none"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </div>
+              
+              {/* Content Side */}
+              <div className="lg:w-2/5 p-8 lg:p-12 flex flex-col justify-center">
+                <div className="mb-6">
+                  <Badge className="px-4 py-2 bg-gradient-to-r from-rose-100 to-orange-100 text-slate-700 border border-rose-200 mb-4">
+                    Featured Video
+                  </Badge>
+                  <h3 className="text-3xl font-bold mb-4 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent">
+                    Discover Your Inner Transformation
+                  </h3>
+                  <p className="text-lg text-slate-600 mb-6 leading-relaxed">
+                    Watch this inspiring video to understand how Happinez Within can guide you on your journey to healing, growth, and discovering your authentic self.
+                  </p>
+                </div>
+
+                <div className="space-y-4 mb-8">
+                  <div className="flex items-center gap-3">
+                    <div className="w-2 h-2 rounded-full bg-gradient-to-r from-rose-500 to-orange-500"></div>
+                    <span className="text-slate-600">Personal transformation insights</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-2 h-2 rounded-full bg-gradient-to-r from-rose-500 to-orange-500"></div>
+                    <span className="text-slate-600">Real-life healing examples</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-2 h-2 rounded-full bg-gradient-to-r from-rose-500 to-orange-500"></div>
+                    <span className="text-slate-600">Guidance from Tushar Mehta</span>
+                  </div>
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <a 
+                    href="https://www.youtube.com/watch?v=Fjo7FHPfUzs" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="flex-1"
+                  >
+                    <Button className="w-full glass-button py-4 text-lg rounded-2xl">
+                      Watch Full Video
+                    </Button>
+                  </a>
+                  <Link href="/services" className="flex-1">
+                    <Button variant="outline" className="w-full border-2 border-rose-300 text-slate-700 hover:bg-rose-50 py-4 text-lg rounded-2xl">
+                      Explore Services
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Enhanced Glassmorphism Services Section */}
       <section className="py-8 px-8 lg:px-12">
         <div className="max-w-7xl mx-auto px-4 lg:px-6">
