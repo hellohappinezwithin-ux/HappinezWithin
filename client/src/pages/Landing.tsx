@@ -41,6 +41,8 @@ import photo from "@assets/photo.png";
 
 import book from "@assets/book.png";
 
+import WhatsApp_Image_2025_09_17_at_12_39_41_643b49da from "@assets/WhatsApp Image 2025-09-17 at 12.39.41_643b49da.jpg";
+
 export default function Landing() {
   const { t } = useTranslation();
 
@@ -633,7 +635,7 @@ export default function Landing() {
                   <div className="relative mb-8">
                     <div className="absolute -inset-4 bg-gradient-to-r from-orange-500 via-rose-500 to-pink-500 rounded-2xl opacity-20 blur-xl"></div>
                     <img
-                      src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=400"
+                      src={WhatsApp_Image_2025_09_17_at_12_39_41_643b49da}
                       alt={t('about.books.book2.title')}
                       className="relative w-[32rem] h-80 mx-auto rounded-2xl shadow-2xl object-cover border-4 border-white/70"
                     />
