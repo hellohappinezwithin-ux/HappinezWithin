@@ -316,14 +316,19 @@ export default function Landing() {
         </div>
       </section>
       {/* Chakra Chart Section */}
-      <section className="py-8">
-        <div className="max-w-6xl mx-auto px-6 lg:px-8">
+      <section className="py-16 px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
           <div className="flex justify-center">
-            <img 
-              src={CHAKRA}
-              alt="Seven Chakras Chart - Root, Sacral, Solar Plexus, Heart, Throat, Third Eye, and Crown Chakras"
-              className="w-full max-w-4xl h-auto rounded-2xl shadow-lg"
-            />
+            <div className="glass-card rounded-3xl overflow-hidden bg-gradient-to-br from-purple-50/80 via-pink-50/80 to-rose-50/80 border border-purple-200/50 shadow-2xl backdrop-blur-sm max-w-5xl">
+              <div className="relative">
+                <div className="absolute -inset-4 bg-gradient-to-r from-purple-500 via-pink-500 to-rose-500 rounded-3xl opacity-10 blur-xl"></div>
+                <img 
+                  src={CHAKRA}
+                  alt="Seven Chakras Chart - Root, Sacral, Solar Plexus, Heart, Throat, Third Eye, and Crown Chakras"
+                  className="relative w-full h-auto object-contain p-8"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
