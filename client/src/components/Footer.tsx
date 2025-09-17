@@ -13,8 +13,8 @@ export default function Footer() {
               <img 
                 src={logoUrl} 
                 alt="Happinez Within Logo" 
-                className="footer-logo h-16 w-auto object-contain brightness-110 contrast-110"
-                style={{ maxWidth: '200px' }}
+                className="footer-logo h-10 w-auto object-contain brightness-110 contrast-110"
+                style={{ maxWidth: '120px', maxHeight: '40px' }}
               />
             </div>
             <p className="text-body text-slate-300 mb-8 max-w-md leading-relaxed">
