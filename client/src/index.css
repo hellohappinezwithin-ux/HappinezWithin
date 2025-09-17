@@ -25,7 +25,7 @@
   --font-sans: 'Montserrat', 'Noto Sans Devanagari', 'Noto Sans Gujarati', system-ui, sans-serif;
   --font-serif: 'Raleway', 'Noto Sans Devanagari', 'Noto Sans Gujarati', serif;
   --font-mono: 'Montserrat', 'Noto Sans Devanagari', 'Noto Sans Gujarati', system-ui, sans-serif;
-  
+
   /* Modern Trendy Colors - Ruby Pink, Burgundy Red, Dark Orange Theme */
   --ruby-pink: 340 82% 52%;
   --burgundy-red: 345 87% 43%;
@@ -33,7 +33,7 @@
   --glass-bg: rgba(255, 255, 255, 0.1);
   --glass-border: rgba(255, 255, 255, 0.2);
   --glass-shadow: rgba(0, 0, 0, 0.1);
-  
+
   --gradient-logo: linear-gradient(90deg, hsl(var(--ruby-pink)) 0%, hsl(var(--burgundy-red)) 50%, hsl(var(--dark-orange)) 100%);
   --gradient-cta: linear-gradient(135deg, hsl(var(--ruby-pink)) 0%, hsl(var(--burgundy-red)) 100%);
   --gradient-cta-orange: linear-gradient(135deg, hsl(var(--dark-orange)) 0%, hsl(var(--ruby-pink)) 100%);
@@ -229,7 +229,7 @@ body {
 }
 
 .modern-gradient {
-  background: linear-gradient(135deg, #fb923c 0%, #fdba74 100%);
+  background: linear-gradient(135deg, #fb923c 0%, #ffba74 100%);
 }
 
 .text-gradient-modern {
@@ -393,12 +393,12 @@ body {
     padding-left: 1rem;
     padding-right: 1rem;
   }
-  
+
   .hero-text {
     font-size: 2.5rem;
     line-height: 1.2;
   }
-  
+
   .section-padding {
     padding-top: 3rem;
     padding-bottom: 3rem;
@@ -610,6 +610,24 @@ body {
 [data-testid="nav-logo"]:hover img {
   transform: scale(1.05);
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+}
+
+/* Logo styling */
+.logo-container img {
+  filter: brightness(1.1) contrast(1.1);
+  transition: all 0.3s ease;
+  background: transparent;
+}
+
+.logo-container img:hover {
+  filter: brightness(1.2) contrast(1.2);
+}
+
+/* Ensure logo has proper background for visibility */
+.navbar-logo, .footer-logo {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  padding: 4px;
 }
 
 /* Modern Glass Buttons */

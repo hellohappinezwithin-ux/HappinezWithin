@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import logoUrl from '@/assets/logo.png';
+import logoUrl from '../assets/logo.png';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -47,7 +47,7 @@ export default function Navbar() {
               <img 
                 src={logoUrl} 
                 alt="Happinez Within Logo" 
-                className="h-14 w-auto object-contain"
+                className="navbar-logo h-14 w-auto object-contain"
                 style={{ maxWidth: '180px', minHeight: '56px' }}
                 onError={(e) => {
                   console.error('Logo failed to load:', logoUrl);
