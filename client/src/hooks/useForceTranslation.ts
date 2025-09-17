@@ -12,12 +12,19 @@ export function useForceTranslation() {
       forceUpdate({});
     };
 
+    const handleCustomLanguageChange = () => {
+      // Force re-render on custom language change event
+      forceUpdate({});
+    };
+
     i18n.on('languageChanged', handleLanguageChange);
+    window.addEventListener('languagechange', handleCustomLanguageChange);
     
     return () => {
       i18n.off('languageChanged', handleLanguageChange);
+      window.removeEventListener('languagechange', handleCustomLanguageChange);
     };
   }, [i18n]);
 
-  return { t, i18n };
+  return { t, i18n, currentLanguage: i18n.language };
 }

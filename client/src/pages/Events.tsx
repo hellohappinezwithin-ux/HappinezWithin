@@ -1,9 +1,10 @@
+
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "wouter";
-import { useTranslation } from 'react-i18next';
 import { 
   Calendar,
   Clock,
@@ -26,9 +27,6 @@ export default function Events() {
     refetchOnWindowFocus: true,
     staleTime: 0, // Always refetch fresh data
   });
-
-
-
 
   if (isLoading) {
     return (
@@ -68,10 +66,10 @@ export default function Events() {
         {/* Hero Section */}
         <section className="text-center mb-6">
           <h1 className="text-5xl font-bold mb-6 gradient-text" data-testid="events-hero-title">
-            {t('events.hero.title')}
+            {t('events.title')}
           </h1>
           <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
-            {t('events.hero.description')}
+            {t('events.description')}
           </p>
           
           {/* Event Categories */}
@@ -115,7 +113,7 @@ export default function Events() {
                       <div className="flex items-center justify-center h-full bg-gradient-to-br from-primary/20 to-secondary/20">
                         <div className="text-center text-muted-foreground">
                           <Calendar className="h-12 w-12 mx-auto mb-2 opacity-50" />
-                          <p className="text-sm">Event Image</p>
+                          <p className="text-sm">{t('labels.image_placeholder')}</p>
                         </div>
                       </div>
                     )}
@@ -153,7 +151,7 @@ export default function Events() {
                       </div>
                       <div className="flex items-center gap-2 text-sm">
                         <Clock className="h-4 w-4 text-primary" />
-                        <span>{webinar.duration} minutes duration</span>
+                        <span>{webinar.duration} {t('time.minutes')} {t('time.duration')}</span>
                       </div>
                       {webinar.maxAttendees && (
                         <div className="flex items-center gap-2 text-sm">
@@ -180,7 +178,6 @@ export default function Events() {
             </div>
           </section>
         )}
-
 
         {/* Event Benefits */}
         <section className="mb-16">
@@ -228,7 +225,6 @@ export default function Events() {
           </Card>
         </section>
 
-        
       </div>
     </div>
   );

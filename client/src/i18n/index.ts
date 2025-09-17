@@ -1,3 +1,4 @@
+
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
@@ -18,7 +19,7 @@ i18n
   .init({
     resources,
     fallbackLng: 'en',
-    debug: process.env.NODE_ENV === 'development',
+    debug: false,
     lng: localStorage.getItem('i18nextLng') || 'en',
     interpolation: {
       escapeValue: false,
@@ -31,6 +32,11 @@ i18n
     },
     react: {
       useSuspense: false,
+      bindI18n: 'languageChanged',
+      bindI18nStore: 'added removed',
+      transEmptyNodeValue: '',
+      transSupportBasicHtmlNodes: true,
+      transKeepBasicHtmlNodesFor: ['br', 'strong', 'i'],
     },
     returnEmptyString: false,
     returnNull: false,
@@ -43,6 +49,8 @@ i18n
 i18n.on('languageChanged', (lng) => {
   localStorage.setItem('i18nextLng', lng);
   document.documentElement.lang = lng;
+  // Force a page refresh to ensure all components re-render
+  window.dispatchEvent(new Event('languagechange'));
 });
 
 export default i18n;
