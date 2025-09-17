@@ -66,7 +66,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Direct admin promotion (for specific authorized user)
+  // Direct admin promotion (for specific authorized user) - No auth required for initial setup
   app.post("/api/direct-admin-promotion", async (req, res) => {
     try {
       // Promote both the original admin and current user
