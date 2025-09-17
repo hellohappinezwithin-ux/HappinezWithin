@@ -326,7 +326,16 @@ export default function AdminDashboard() {
   };
 
   const handleUpdateEvent = async () => {
-    if (!editingEventId) return;
+    if (!editingEventId) {
+      toast({ 
+        title: "Error: No event selected", 
+        description: "Please try closing and reopening the edit dialog",
+        variant: "destructive" 
+      });
+      return;
+    }
+    
+    console.log('Updating event:', editingEventId, 'with data:', editEvent);
     
     try {
       await apiRequest(`/api/admin/webinars/${editingEventId}`, {
@@ -343,9 +352,10 @@ export default function AdminDashboard() {
       // Also refresh the cache immediately
       await queryClient.refetchQueries({ queryKey: ["/api/webinars"] });
     } catch (error: any) {
+      console.error('Event update failed:', error);
       toast({ 
         title: "Error updating event", 
-        description: error.message,
+        description: error.message || "Unknown error occurred",
         variant: "destructive" 
       });
     }
