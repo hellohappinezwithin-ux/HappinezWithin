@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import logoUrl from '../assets/logo.png';
+import logoUrl from '@/assets/logo.png';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -45,7 +45,7 @@ export default function Navbar() {
             <img 
               src={logoUrl} 
               alt="Happinez Within Logo" 
-              className="h-10 w-auto"
+              className="h-12 w-auto object-contain brightness-100 contrast-110"
             />
           </Link>
           
