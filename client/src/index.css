@@ -623,11 +623,11 @@ body {
   filter: brightness(1.2) contrast(1.2);
 }
 
-/* Ensure logo has proper background for visibility */
+/* Ensure logo displays properly */
 .navbar-logo, .footer-logo {
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 8px;
-  padding: 4px;
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 /* Modern Glass Buttons */

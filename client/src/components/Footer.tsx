@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { FaInstagram, FaFacebook, FaYoutube, FaLinkedin, FaEnvelope, FaPhone } from 'react-icons/fa';
 import { SiLinktree } from 'react-icons/si';
-import logoUrl from '@/assets/logo.png';
+import logoUrl from '../assets/logo.png';
 
 export default function Footer() {
   return (
