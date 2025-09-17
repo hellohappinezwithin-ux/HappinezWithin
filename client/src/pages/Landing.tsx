@@ -597,7 +597,7 @@ export default function Landing() {
                   <div className="relative mb-8">
                     <div className="absolute -inset-4 bg-gradient-to-r from-rose-500 via-pink-500 to-orange-500 rounded-2xl opacity-20 blur-xl"></div>
                     <img
-                      src="https://happinezwithin.com/assets/ChatGPT%20Image%20Jul%2031_%202025_%2011_05_43%20AM_1753940507199-CWi7jr0s.png"
+                      src="/attached_assets/echoes-of-being-understood-book-cover.jpg"
                       alt={t('about.books.book1.title')}
                       className="relative w-[32rem] h-80 mx-auto rounded-2xl shadow-2xl object-cover border-4 border-white/70"
                     />
