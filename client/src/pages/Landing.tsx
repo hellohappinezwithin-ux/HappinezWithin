@@ -808,36 +808,36 @@ export default function Landing() {
             </div>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-12 max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {/* Book 1 - Enhanced Layout */}
             <div className="glass-card rounded-3xl overflow-hidden glass-hover bg-gradient-to-br from-rose-50 to-pink-50 border border-rose-200">
               <div className="flex flex-col">
-                <div className="p-8 text-center">
-                  <div className="relative mb-8">
+                <div className="p-6 text-center">
+                  <div className="relative mb-6">
                     <div className="absolute -inset-4 bg-gradient-to-r from-rose-500 via-pink-500 to-orange-500 rounded-2xl opacity-20 blur-xl"></div>
                     <img
                       src={_12}
                       alt={t('about.books.book1.title')}
-                      className="relative w-[32rem] h-80 mx-auto rounded-2xl shadow-2xl object-cover border-4 border-white/70"
+                      className="relative w-48 h-64 mx-auto rounded-2xl shadow-2xl object-cover border-4 border-white/70"
                     />
                   </div>
-                  <Badge className="px-4 py-2 bg-green-500/20 text-green-700 border border-green-300 mb-4">
+                  <Badge className="px-3 py-1 bg-green-500/20 text-green-700 border border-green-300 mb-3 text-sm">
                     {t('about.books.book1.available')}
                   </Badge>
                 </div>
-                <div className="px-8 pb-8">
-                  <h3 className="text-3xl font-bold mb-3 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent text-center">
+                <div className="px-6 pb-6">
+                  <h3 className="text-2xl font-bold mb-2 bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent text-center">
                     {t('about.books.book1.title')}
                   </h3>
-                  <p className="text-xl font-semibold text-slate-600 mb-4 text-center">{t('about.books.book1.subtitle')}</p>
-                  <p className="text-slate-600 mb-8 leading-relaxed text-center">
+                  <p className="text-lg font-semibold text-slate-600 mb-3 text-center">{t('about.books.book1.subtitle')}</p>
+                  <p className="text-slate-600 mb-6 leading-relaxed text-center text-sm">
                     {t('about.books.book1.description')}
                   </p>
-                  <div className="flex flex-col gap-4">
-                    <Button className="glass-button w-full py-4 text-lg rounded-2xl">
+                  <div className="flex flex-col gap-3">
+                    <Button className="glass-button w-full py-3 text-sm rounded-2xl">
                       {t('about.books.book1.buy_amazon')}
                     </Button>
-                    <Button variant="outline" className="w-full py-4 text-lg rounded-2xl border-2 border-rose-300 text-slate-700 hover:bg-rose-50">
+                    <Button variant="outline" className="w-full py-3 text-sm rounded-2xl border-2 border-rose-300 text-slate-700 hover:bg-rose-50">
                       {t('about.books.book1.buy_flipkart')}
                     </Button>
                   </div>
@@ -848,40 +848,84 @@ export default function Landing() {
             {/* Book 2 - Enhanced Layout */}
             <div className="glass-card rounded-3xl overflow-hidden glass-hover bg-gradient-to-br from-orange-50 to-rose-50 border border-orange-200">
               <div className="flex flex-col">
-                <div className="p-8 text-center">
-                  <div className="relative mb-8">
+                <div className="p-6 text-center">
+                  <div className="relative mb-6">
                     <div className="absolute -inset-4 bg-gradient-to-r from-orange-500 via-rose-500 to-pink-500 rounded-2xl opacity-20 blur-xl"></div>
                     <img
                       src={_11}
                       alt={t('about.books.book2.title')}
-                      className="relative w-[32rem] h-80 mx-auto rounded-2xl shadow-2xl object-cover border-4 border-white/70"
+                      className="relative w-48 h-64 mx-auto rounded-2xl shadow-2xl object-cover border-4 border-white/70"
                     />
                   </div>
-                  <Badge className="px-4 py-2 bg-green-500/20 text-green-700 border border-green-300 mb-4">
+                  <Badge className="px-3 py-1 bg-green-500/20 text-green-700 border border-green-300 mb-3 text-sm">
                     {t('about.books.book2.available')}
                   </Badge>
                 </div>
-                <div className="px-8 pb-8">
-                  <h3 className="text-3xl font-bold mb-3 bg-gradient-to-r from-orange-600 to-rose-600 bg-clip-text text-transparent text-center">
+                <div className="px-6 pb-6">
+                  <h3 className="text-2xl font-bold mb-2 bg-gradient-to-r from-orange-600 to-rose-600 bg-clip-text text-transparent text-center">
                     {t('about.books.book2.title')}
                   </h3>
-                  <p className="text-xl font-semibold text-slate-600 mb-4 text-center">{t('about.books.book2.subtitle')}</p>
-                  <p className="text-slate-600 mb-6 leading-relaxed text-center">
+                  <p className="text-lg font-semibold text-slate-600 mb-3 text-center">{t('about.books.book2.subtitle')}</p>
+                  <p className="text-slate-600 mb-4 leading-relaxed text-center text-sm">
                     {t('about.books.book2.description')}
                   </p>
 
                   {/* Gujarati Edition Info */}
-                  <div className="glass-card rounded-2xl p-4 mb-6 bg-gradient-to-r from-orange-100 to-rose-100 border border-orange-200">
-                    <p className="text-sm font-semibold text-slate-700 mb-1">{t('about.books.book2.gujarati_note')}</p>
-                    <p className="text-sm text-slate-600">
+                  <div className="glass-card rounded-2xl p-3 mb-4 bg-gradient-to-r from-orange-100 to-rose-100 border border-orange-200">
+                    <p className="text-xs font-semibold text-slate-700 mb-1">{t('about.books.book2.gujarati_note')}</p>
+                    <p className="text-xs text-slate-600">
                       {t('about.books.book2.gujarati_desc')}
                     </p>
                   </div>
 
-                  <div className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-3">
                     <a href="https://www.amazon.com/dp/1965413935" target="_blank" rel="noopener noreferrer" className="w-full">
-                      <Button className="glass-button w-full py-4 text-lg rounded-2xl">
+                      <Button className="glass-button w-full py-3 text-sm rounded-2xl">
                         {t('about.books.book1.buy_amazon')}
+                      </Button>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Book 3 - New Gujarati Book */}
+            <div className="glass-card rounded-3xl overflow-hidden glass-hover bg-gradient-to-br from-green-50 to-teal-50 border border-green-200">
+              <div className="flex flex-col">
+                <div className="p-6 text-center">
+                  <div className="relative mb-6">
+                    <div className="absolute -inset-4 bg-gradient-to-r from-green-500 via-teal-500 to-emerald-500 rounded-2xl opacity-20 blur-xl"></div>
+                    <img
+                      src="https://rukminim2.flixcart.com/image/612/612/xif0q/book/z/h/c/koi-samjo-mane-anter-no-avaz-original-imaghxf2dnkqqzgz.jpeg?q=70"
+                      alt="કોઈ સમજો મને - અંતર નો અવાજ"
+                      className="relative w-48 h-64 mx-auto rounded-2xl shadow-2xl object-cover border-4 border-white/70"
+                    />
+                  </div>
+                  <Badge className="px-3 py-1 bg-green-500/20 text-green-700 border border-green-300 mb-3 text-sm">
+                    📖 Available Now
+                  </Badge>
+                </div>
+                <div className="px-6 pb-6">
+                  <h3 className="text-2xl font-bold mb-2 bg-gradient-to-r from-green-600 to-teal-600 bg-clip-text text-transparent text-center">
+                    કોઈ સમજો મને
+                  </h3>
+                  <p className="text-lg font-semibold text-slate-600 mb-3 text-center">અંતર નો અવાજ</p>
+                  <p className="text-slate-600 mb-6 leading-relaxed text-center text-sm">
+                    A heartfelt collection in Gujarati exploring the inner voice and the universal desire to be understood. This profound work connects deeply with Gujarati readers seeking emotional healing and self-discovery.
+                  </p>
+
+                  {/* Language Info */}
+                  <div className="glass-card rounded-2xl p-3 mb-4 bg-gradient-to-r from-green-100 to-teal-100 border border-green-200">
+                    <p className="text-xs font-semibold text-slate-700 mb-1">🌿 Original Gujarati Edition</p>
+                    <p className="text-xs text-slate-600">
+                      Connect with your cultural roots through transformative wisdom in your mother tongue
+                    </p>
+                  </div>
+
+                  <div className="flex flex-col gap-3">
+                    <a href="https://www.flipkart.com/koi-samjo-mane-anter-no-avaz/p/itm7bf7a79927fbb" target="_blank" rel="noopener noreferrer" className="w-full">
+                      <Button className="glass-button w-full py-3 text-sm rounded-2xl bg-gradient-to-r from-green-500 to-teal-500 text-white hover:shadow-lg">
+                        📱 Buy on Flipkart
                       </Button>
                     </a>
                   </div>
