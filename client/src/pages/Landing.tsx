@@ -53,6 +53,8 @@ import _12 from "@assets/12.png";
 
 import _11 from "@assets/11.png";
 
+import guj_book from "@assets/guj book.png";
+
 // Define the EventsSection component here
 function EventsSection() {
   const { t } = useTranslation();
@@ -896,7 +898,7 @@ export default function Landing() {
                   <div className="relative mb-6">
                     <div className="absolute -inset-4 bg-gradient-to-r from-green-500 via-teal-500 to-emerald-500 rounded-2xl opacity-20 blur-xl"></div>
                     <img
-                      src="https://rukminim2.flixcart.com/image/612/612/xif0q/book/z/h/c/koi-samjo-mane-anter-no-avaz-original-imaghxf2dnkqqzgz.jpeg?q=70"
+                      src={guj_book}
                       alt="કોઈ સમજો મને - અંતર નો અવાજ"
                       className="relative w-48 h-64 mx-auto rounded-2xl shadow-2xl object-cover border-4 border-white/70"
                     />
@@ -906,9 +908,7 @@ export default function Landing() {
                   </Badge>
                 </div>
                 <div className="px-6 pb-6">
-                  <h3 className="text-2xl font-bold mb-2 bg-gradient-to-r from-green-600 to-teal-600 bg-clip-text text-transparent text-center">
-                    કોઈ સમજો મને
-                  </h3>
+                  <h3 className="text-2xl font-bold mb-2 bg-gradient-to-r from-green-600 to-teal-600 bg-clip-text text-transparent text-center">કોઈ તો સમજો મને</h3>
                   <p className="text-lg font-semibold text-slate-600 mb-3 text-center">અંતર નો અવાજ</p>
                   <p className="text-slate-600 mb-6 leading-relaxed text-center text-sm">
                     A heartfelt collection in Gujarati exploring the inner voice and the universal desire to be understood. This profound work connects deeply with Gujarati readers seeking emotional healing and self-discovery.
