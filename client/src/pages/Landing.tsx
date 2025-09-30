@@ -896,7 +896,7 @@ export default function Landing() {
                   <div className="relative mb-6">
                     <div className="absolute -inset-4 bg-gradient-to-r from-green-500 via-teal-500 to-emerald-500 rounded-2xl opacity-20 blur-xl"></div>
                     <img
-                      src="https://rukminim2.flixcart.com/image/612/612/xif0q/book/z/h/c/koi-samjo-mane-anter-no-avaz-original-imaghxf2dnkqqzgz.jpeg?q=70"
+                      src="/api/serve/objects/guj_book_1759217210402.png"
                       alt="કોઈ સમજો મને - અંતર નો અવાજ"
                       className="relative w-48 h-64 mx-auto rounded-2xl shadow-2xl object-cover border-4 border-white/70"
                     />
